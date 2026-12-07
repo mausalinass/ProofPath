@@ -6,8 +6,8 @@ vi.mock('../components/ProgressPath', () => ({ ProgressPath: () => <div aria-lab
 describe('LandingPage', () => {
   it('explains the product and provides clear entry points', () => {
     render(<LandingPage />)
-    expect(screen.getByRole('heading', { name: /Tu trabajo\s*habla por ti\./ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Analizar mi perfil/ })).toHaveAttribute('href', '/signup')
-    expect(screen.getByRole('link', { name: /aviso de privacidad/ })).toHaveAttribute('href', '/privacy')
+    expect(screen.getByRole('heading', { name: /Tu próximo paso.*empieza con lo.*que ya construiste/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Construir mi perfil/ })).toHaveAttribute('href', '/signup')
+    expect(screen.getByRole('link', { name: /Conocer la privacidad/ })).toHaveAttribute('href', '/privacy')
   })
 })

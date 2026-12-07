@@ -224,3 +224,16 @@ After Session 5 report:
 - [ ] Resolve existing CI security dependency blocker before release approval.
 
 See `Phase_7_Rebranding.md`. Production is not authorized.
+
+## Approved Progress screen integration — local candidate
+
+- [x] Receive visual, motion and logo references and approve the navigable studio.
+- [x] Integrate the approved visual system and motion into React.
+- [x] Wire dashboard offers, employer links, profile navigation and history to existing APIs.
+- [x] Preserve upload/review/confirmation, repository selection and account controls.
+- [x] Validate local frontend compilation, lint, tests and synthetic API browser journeys.
+- [ ] Complete bilingual catalog and English preference UI.
+- [ ] Validate all changes against a running real backend and then staging with A/B synthetic data.
+- [ ] Obtain approval before any AWS deployment.
+
+See `Progress_Frontend_Integration.md` for the exact scope and recovery procedure. This is not a production release.

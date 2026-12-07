@@ -23,7 +23,7 @@ function ProfileForm({ initial }: { initial: Profile | null }) {
   } })
   function submit(event: FormEvent) { event.preventDefault(); mutation.mutate() }
   return <><div className="page-heading"><h1>Professional profile</h1><p className="muted">Keep your professional facts accurate. You can update them at any time.</p></div>
-    <section className="card form-card"><h2>{initial ? 'Edit your profile' : 'Set up your profile'}</h2>
+    <div className="account-links"><a href="/history">Ver mi historial ↗</a><a href="/sources">Gestionar evidencia ↗</a><a href="/settings">Configuración ↗</a></div><section className="card form-card"><h2>{initial ? 'Edit your profile' : 'Set up your profile'}</h2>
       <form onSubmit={submit}>
         <div className="form-grid">{(['firstName', 'lastName', 'headline', 'location', 'workAuthorization'] as const).map(field => {
           const labels = { firstName: 'First name', lastName: 'Last name', headline: 'Headline', location: 'Location', workAuthorization: 'Work authorization' }

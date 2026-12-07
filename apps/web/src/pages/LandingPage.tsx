@@ -1,14 +1,11 @@
 import { CollageArt } from '../components/CollageArt'
 import { ProgressPath } from '../components/ProgressPath'
-import './LandingPage.css'
-
 export function LandingPage() {
-  const destination = import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/login'
-  return <div className="landing">
-    <section className="landing-hero"><div className="landing-copy"><h1>Tu trabajo<br />habla por ti.</h1><p>Conecta GitHub y tu currículum. Descubre qué demuestra tu experiencia y cómo encaja con tu próxima oportunidad.</p><a className="button" href={destination}>Analizar mi perfil <span aria-hidden="true">↗</span></a><small>Para estudiantes y recién graduados de ingeniería.</small></div><div className="landing-collage"><CollageArt kind="evidence" /><CollageArt kind="github" /></div></section>
-    <ProgressPath />
-    <section className="landing-feature card yellow" id="how-it-works"><div><h2>Encuentra el encaje.<br />Entiende el porqué.</h2><p>Compara tu experiencia con una vacante. Identifica fortalezas, requisitos por cubrir y próximos pasos.</p><a className="button secondary" href="/jobs">Ver el proceso ↗</a></div><CollageArt kind="matching" /></section>
-    <section className="landing-privacy"><CollageArt kind="privacy" /><div><h2>Tu perfil.<br />Tus decisiones.</h2><p>Elige los proyectos y el currículum que quieres analizar. Revisa la información que representa tu trabajo.</p><a href="/privacy">Leer el aviso de privacidad ↗</a></div></section>
-    <section className="landing-close card green"><h2>Dale contexto a<br />lo que construiste.</h2><a className="button secondary" href={destination}>Comenzar ↗</a></section>
-  </div>
+ const destination = import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/login'
+ return <div className="landing"><section className="hero"><div className="eyebrow">TU TALENTO. CON EVIDENCIA.</div><h1>Tu próximo paso <br/>empieza con lo <br/><span>que ya construiste.</span></h1><p>Conecta tu currículum y GitHub. Entiende cómo encajas en la oportunidad que te interesa.</p><a className="button" href={destination}>Construir mi perfil ↗</a><p className="hero-note">Tú eliges qué compartir. El resultado te orienta; la decisión es tuya.</p><ProgressPath/></section><h2 className="section-title" id="how-it-works">Menos dudas.<br/>Más claridad para avanzar.</h2><div className="bento">{([
+ ['github','Tu código también habla.','Relaciona tus proyectos seleccionados con habilidades que puedes explicar.','/onboarding/github','Explorar conexión GitHub'],
+ ['evidence','Tu experiencia, en orden.','Revisa lo que extraemos de tu currículum antes de incorporarlo a tu perfil.','/onboarding/resume','Ver cómo funciona'],
+ ['matching','Un match que puedes entender.','Fortalezas, brechas y requisitos que aún no tienen suficiente evidencia.','/jobs','Explorar mis oportunidades'],
+ ['privacy','Tu camino. Tus permisos.','Elige repositorios y controla cuándo conectar, revocar o eliminar tus datos.','/privacy','Conocer la privacidad']
+ ] as const).map(([kind,title,text,href,label])=><article className="card" key={kind}><CollageArt kind={kind}/><h2>{title}</h2><p className="muted">{text}</p><a href={href}>{label} ↗</a></article>)}</div><h2 className="section-title">De tu trabajo a tu siguiente oportunidad.</h2><div className="steps">{[['Reúne tu evidencia.','Currículum y proyectos que tú seleccionas.'],['Elige una oportunidad.','Guarda la descripción de la oferta que te interesa.'],['Decide con contexto.','Revisa el match y elige si quieres aplicar.']].map(([title,text],i)=><div key={title}><strong className="num">0{i+1}</strong><h3>{title}</h3><p className="muted">{text}</p></div>)}</div><section className="cta"><h2>El siguiente paso es tuyo.</h2><a className="button" href={destination}>Empezar mi camino ↗</a></section><details><summary>¿Se envía mi candidatura?</summary><p>Tú decides si aplicar y completas la solicitud en el sitio del empleador.</p></details><details><summary>¿Un resultado bajo me impide aplicar?</summary><p>Puedes aplicar con cualquier resultado. La comparación describe la evidencia disponible.</p></details></div>
 }

@@ -55,6 +55,7 @@ export const jobs = {
   retry: (id: string) => request<void>('/api/v1/analysis-jobs/' + id + '/retry', 'POST'),
   calculateMatch: (id: string) => request<MatchView>('/api/v1/jobs/' + id + '/matches/', 'POST', {}),
   matches: (id: string) => request<MatchSummary[]>('/api/v1/jobs/' + id + '/matches/'),
+  match: (jobId: string, matchId: string) => request<MatchView>('/api/v1/jobs/' + jobId + '/matches/' + matchId),
   latestMatch: async (id: string) => { try { return await request<MatchView>('/api/v1/jobs/' + id + '/matches/latest') } catch (error) { if (error instanceof ApiError && error.status === 404) return null; throw error } },
   tracking: (id: string) => request<JobTracking>('/api/v1/jobs/' + id + '/tracking'),
   updateTracking: (id: string, input: JobTrackingInput) => request<JobTracking>('/api/v1/jobs/' + id + '/tracking', 'PUT', input),

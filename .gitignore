@@ -23,3 +23,9 @@ Thumbs.db
 # Test artifacts
 playwright-report/
 test-results/
+
+# Local visual review captures (the approved study sources remain tracked)
+output/progress-integration/
+output/progress-studio/desktop.png
+output/progress-studio/home.png
+output/progress-studio/mobile.png

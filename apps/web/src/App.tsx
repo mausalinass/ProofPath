@@ -1,5 +1,7 @@
+import { useMotionPreference } from './preferences'
+import { progressUxEnabled } from './features'
 import { BRAND_NAME } from './brand'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from './api/client'
 import { navigate, usePath } from './navigation'
@@ -15,12 +17,15 @@ import { SettingsPage } from './pages/SettingsPage'
 import { SourcesPage } from './pages/SourcesPage'
 import { AccountActionPage } from './pages/AccountActionPage'
 import { PrivacyPage } from './pages/PrivacyPage'
+import { Brand } from './components/Brand'
+import { HistoryPage } from './pages/HistoryPage'
 import './App.css'
+import './Progress.css'
 
 export default function App() {
   const location = usePath(), path = location.split('?')[0]
   const client = useQueryClient()
-  const [paused, setPaused] = useState(false)
+  const motionEnabled = useMotionPreference()
   const previousLocation = useRef(location)
   useEffect(() => {
     if (previousLocation.current !== location) document.getElementById('workspace-content')?.focus({ preventScroll: true })
@@ -28,7 +33,7 @@ export default function App() {
   }, [location])
   const session = useQuery({ queryKey: ['session'], queryFn: api.session, retry: false })
   const logout = useMutation({ mutationFn: api.logout, onSuccess: () => { client.clear(); navigate('/login') } })
-  useEffect(() => { document.title = BRAND_NAME + ' · ' + ({ '/': 'Tu trabajo habla por ti', '/home': 'Dossier profesional', '/jobs': 'Opportunity Matcher', '/settings': 'Privacidad', '/sources': 'Tus fuentes', '/login': 'Acceso', '/signup': 'Registro' }[path] ?? 'Tu espacio') }, [path])
+  useEffect(() => { document.title = BRAND_NAME + ' · ' + ({ '/': 'Tu trabajo habla por ti', '/home': 'Mi espacio', '/jobs': 'Oportunidades', '/settings': 'Configuración', '/history': 'Historial', '/profile': 'Perfil', '/sources': 'Tus fuentes', '/login': 'Acceso', '/signup': 'Registro' }[path] ?? 'Tu espacio') }, [path])
   useEffect(() => {
     function follow(event: globalThis.MouseEvent) {
       const target = event.target instanceof Element ? event.target : null
@@ -54,20 +59,21 @@ export default function App() {
   else if (!session.data) page = <AuthPage signup={false} />
   else if (path === '/settings') page = <SettingsPage session={session.data} />
   else if (path === '/sources') page = <SourcesPage />
-  else if (path === '/evidence' || path === '/onboarding/profile') page = <ProfilePage />
+  else if (path === '/history') page = <HistoryPage />
+  else if (path === '/profile' || path === '/evidence' || path === '/onboarding/profile') page = <ProfilePage />
   else if (path === '/onboarding/resume') page = <ResumePage key={location} />
   else if (path === '/onboarding/github') page = <GitHubPage />
   else if (path === '/jobs') page = <JobsPage key={location} />
   else if (path === '/home' || path === '/dashboard') page = <HomePage />
   else page = <section className="card"><h1>Página no encontrada.</h1><a href="/home">Volver a tu dossier ↗</a></section>
-  const nav = [{ href: '/', label: 'Inicio' }, { href: '/home', label: 'Dashboard' }, { href: '/jobs', label: 'Matcher' }, { href: '/settings', label: 'Privacidad' }]
-  return <div className="collage" data-paused={paused}>
+  const nav = publicPage ? [{ href: '/', label: 'Cómo funciona' }, { href: '/sources', label: 'Tu evidencia' }, { href: '/privacy', label: 'Privacidad' }] : [{ href: '/home', label: 'Mi espacio' }, { href: '/jobs', label: 'Oportunidades' }, { href: '/sources', label: 'Evidencia' }, ...(progressUxEnabled ? [{ href: '/history', label: 'Historial' }] : [])]
+  return <div className="collage" data-paused={!motionEnabled}>
     <a className="skip-link" href="#workspace-content">Saltar al contenido</a>
-    <header className="app-nav"><a className="brand" href="/" aria-label={`${BRAND_NAME}, inicio`}><span className="brand-mark" aria-hidden="true">✓</span>{BRAND_NAME}</a><nav aria-label="Main navigation">{nav.map(item => <a key={item.href} href={item.href} aria-current={path === item.href || item.href === '/home' && path === '/dashboard' ? 'page' : undefined}>{item.label}</a>)}</nav><div className="nav-account">{session.data ? <button className="secondary" onClick={() => logout.mutate()} disabled={logout.isPending}>Sign out</button> : <a className="nav-login" href="/login">Entrar ↗</a>}<button className="motion-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? 'Reanudar movimiento' : 'Pausar movimiento'}</button></div></header>
+    <header className="app-nav"><Brand /><nav aria-label="Main navigation">{nav.map(item => <a key={item.href} href={item.href} aria-current={path === item.href || item.href === '/home' && path === '/dashboard' ? 'page' : undefined}>{item.label}</a>)}</nav><div className="nav-account">{session.data ? <><a className="avatar" href="/profile" aria-label="Abrir mi perfil">{session.data.email.slice(0,1).toUpperCase()}</a><a className="nav-settings" href="/settings" aria-label="Configuración">⚙</a><button className="secondary logout-button" onClick={() => logout.mutate()} disabled={logout.isPending}>Salir</button></> : <><a className="button secondary" href="/login">Entrar</a><a className="button dark" href={import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/login'}>Empezar ↗</a></>}</div></header>
     <main className="content" id="workspace-content" tabIndex={-1} key={publicPage ? path : 'workspace'}>
       {logout.isError && <ErrorNotice message={logout.error.message} />}
       {!publicPage && session.data && (path === '/sources' || path === '/evidence' || path.startsWith('/onboarding/')) && <nav className="evidence-tabs" aria-label="Evidence sources">{[{ href: '/sources', label: 'Tus fuentes' }, { href: '/onboarding/profile', label: 'Perfil' }, { href: '/onboarding/resume', label: 'Currículum' }, { href: '/onboarding/github', label: 'GitHub' }].map(item => <a key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}</nav>}
       {page}
-    </main><footer className="app-footer"><strong>{BRAND_NAME}</strong><span>Tu trabajo, con contexto.</span><a href="/privacy">Aviso de privacidad</a></footer>
+    </main><footer className="app-footer"><Brand /><span>Tu trabajo, con contexto.</span><a href="/privacy">Privacidad</a><a href="/settings">Configuración</a></footer>
   </div>
 }

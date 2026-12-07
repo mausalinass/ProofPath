@@ -29,6 +29,7 @@ export function JobsPage() {
   const listing = useQuery({ queryKey: ['jobs'], queryFn: jobs.list, refetchInterval: query => query.state.data?.some(job => job.status === 'Processing') ? 1800 : false })
   const [selected, setSelected] = useState<string | null>(() => new URLSearchParams(window.location.search).get('job'))
   const [input, setInput] = useState<JobInput>(blank)
+  const [search,setSearch] = useState('')
   const create = useMutation({
     mutationFn: () => jobs.create(cleaned(input)),
     onSuccess: result => { setInput(blank); setSelected(result.job.id); void queryClient.invalidateQueries({ queryKey: ['jobs'] }) },
@@ -38,13 +39,13 @@ export function JobsPage() {
   if (listing.isPending) return <Loading message="Loading saved jobs…" />
   if (listing.isError) return <ErrorNotice message={listing.error.message} retry={() => void listing.refetch()} />
   return <section className="jobs-workspace" aria-labelledby="jobs-title">
-    <div className="page-heading"><p className="context-line">OPPORTUNITY MATCHER</p><h1 id="jobs-title">Encuentra el encaje.<br />Entiende el porqué.</h1><p className="muted">Tu experiencia frente a lo que pide el puesto. Revisa los requisitos extraídos antes de comparar tus evidencias.</p></div>
-    <details className="job-disclosure" open={listing.data.length === 0 ? true : undefined}><summary>Add an opportunity</summary>
+    <div className="page-heading"><p className="context-line">OPPORTUNITY MATCHER</p><h1 id="jobs-title">Oportunidades con contexto.</h1><p className="muted">Tu experiencia frente a lo que pide el puesto. Revisa los requisitos extraídos antes de comparar tus evidencias.</p></div>
+    <details className="job-disclosure" open={listing.data.length === 0 || new URLSearchParams(window.location.search).get('new')==='1' ? true : undefined}><summary>Add an opportunity</summary>
     <div className="matcher-entry"><JobForm title="La oportunidad." input={input} setInput={setInput} submit={() => create.mutate()} pending={create.isPending} error={create.error?.message} /><CandidateSnapshot title={input.title} /></div>
     </details>
-    <div className="jobs-layout">
+    <label className="job-search">Buscar ofertas guardadas<input type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Puesto o empresa…" /></label><div className="jobs-layout">
       <section className="card job-list" aria-label="Saved jobs"><div className="row-between"><h2>Saved jobs</h2><span className="hint">{listing.data.length} total</span></div>
-        {listing.data.length === 0 ? <p className="muted">No jobs saved yet.</p> : listing.data.map(job => <button key={job.id} className={'job-list-item ' + (job.id === selected ? 'selected' : '')} onClick={() => setSelected(job.id)}>
+        {listing.data.length === 0 ? <p className="muted">No jobs saved yet.</p> : listing.data.filter(job => ((job.title??'')+' '+(job.company??'')).toLowerCase().includes(search.toLowerCase())).map(job => <button key={job.id} className={'job-list-item ' + (job.id === selected ? 'selected' : '')} onClick={() => setSelected(job.id)}>
           <span><strong>{job.title || 'Untitled role'}</strong><small>{job.company || 'Company not specified'}</small></span><span className={'job-status ' + job.status.toLowerCase()}>{job.status === 'ReadyForReview' ? 'Ready for review' : job.status}</span>
         </button>)}
       </section>
@@ -71,14 +72,16 @@ function JobForm({ title, input, setInput, submit, pending, error, submitLabel =
 }
 
 function JobDetail({ job, refresh }: { job: JobSummary; refresh: () => void }) {
+  const safeSourceUrl = (()=>{ try { const url=new URL(job.sourceUrl??''); return ['https:','http:'].includes(url.protocol)?url.href:null } catch { return null } })()
   const [input, setInput] = useState<JobInput>({ company: job.company, title: job.title, description: job.description, sourceUrl: job.sourceUrl, descriptionVersion: job.descriptionVersion })
   const status = useQuery({ queryKey: ['job-analysis', job.analysisJobId], queryFn: () => jobs.status(job.analysisJobId!), enabled: Boolean(job.analysisJobId) && job.status === 'Processing', refetchInterval: query => terminal.includes(query.state.data?.state ?? '') ? false : 1500 })
   const update = useMutation({ mutationFn: () => jobs.update(job.id, cleaned(input)), onSuccess: refresh })
   const retry = useMutation({ mutationFn: () => jobs.retry(job.analysisJobId!), onSuccess: () => void status.refetch() })
   useEffect(() => { if (status.data && terminal.includes(status.data.state)) refresh() }, [status.data, refresh])
-  return <div className="job-detail"><div className="row-between"><div><h2>{job.title || 'Untitled role'}</h2><p className="muted">{job.company || 'Company not specified'}</p></div><span className="badge">{job.status === 'ReadyForReview' ? 'Ready for review' : job.status}</span></div><details className="job-disclosure"><summary>View or edit job description</summary><JobForm title={'Edit ' + (job.title || 'job')} input={input} setInput={setInput} submit={() => update.mutate()} pending={update.isPending} error={update.error?.message} submitLabel="Save changes" /></details>
+  return <div className="job-detail"><section className="card apply-panel"><h2>La decisión es tuya.</h2><p className="muted">Puedes aplicar con cualquier resultado. Completa tu solicitud en el sitio del empleador.</p>{safeSourceUrl ? <a className="button" href={safeSourceUrl} target="_blank" rel="noopener noreferrer">Abrir oferta del empleador ↗</a> : <p className="hint">Añade la URL de origen para abrir la oferta desde aquí.</p>}</section><div className="row-between"><div><h2>{job.title || 'Untitled role'}</h2><p className="muted">{job.company || 'Company not specified'}</p></div><span className="badge">{job.status === 'ReadyForReview' ? 'Ready for review' : job.status}</span></div><details className="job-disclosure"><summary>View or edit job description</summary><JobForm title={'Edit ' + (job.title || 'job')} input={input} setInput={setInput} submit={() => update.mutate()} pending={update.isPending} error={update.error?.message} submitLabel="Save changes" /></details>
     {job.status === 'Processing' && <section className="notice" role="status"><strong>Requirement extraction is running.</strong><p>{status.data ? 'Worker state: ' + status.data.state + (status.data.errorCode ? ' · ' + status.data.errorCode : '') : 'Waiting for the worker…'}</p>{status.isError && <ErrorNotice message={status.error.message} retry={() => void status.refetch()} />}{status.data?.state === 'Failed' && status.data.retryable && <button onClick={() => retry.mutate()} disabled={retry.isPending}>Retry extraction</button>}</section>}
     {job.status === 'ReadyForReview' && <RequirementReview job={job} refresh={refresh} />}
+    {job.status !== 'Confirmed' && new URLSearchParams(window.location.search).get('match') && <MatchPanel jobId={job.id} />}
     {job.status === 'Confirmed' && <><MatchPanel jobId={job.id} /><TrackingPanel jobId={job.id} /><details className="job-disclosure"><summary>Inspect confirmed requirements</summary><RequirementReview job={job} refresh={refresh} /></details></>}
   </div>
 }
@@ -151,7 +154,8 @@ function RequirementRow({ item, index, skills, locked, change }: { item: Require
 }
 function MatchPanel({ jobId }: { jobId: string }) {
   const queryClient = useQueryClient()
-  const latest = useQuery({ queryKey: ['job-match', jobId], queryFn: () => jobs.latestMatch(jobId) })
+  const requestedMatch = new URLSearchParams(window.location.search).get('match')
+  const latest = useQuery({ queryKey: requestedMatch ? ['job-match-snapshot', jobId, requestedMatch] : ['job-match', jobId], queryFn: () => requestedMatch ? jobs.match(jobId, requestedMatch) : jobs.latestMatch(jobId) })
   const history = useQuery({ queryKey: ['job-match-history', jobId], queryFn: () => jobs.matches(jobId) })
   const recommendations = useQuery({ queryKey: ['job-recommendations', jobId], queryFn: () => jobs.recommendations(jobId) })
   const scoreHistory = useQuery({ queryKey: ['job-score-history', jobId], queryFn: () => jobs.scoreHistory(jobId) })
@@ -159,6 +163,7 @@ function MatchPanel({ jobId }: { jobId: string }) {
     mutationFn: () => latest.data ? jobs.rescan(jobId) : jobs.calculateMatch(jobId),
     onSuccess: result => {
       queryClient.setQueryData(['job-match', jobId], result)
+      void queryClient.invalidateQueries({queryKey:['profile-history']})
       void queryClient.invalidateQueries({ queryKey: ['job-match-history', jobId] })
       void queryClient.invalidateQueries({ queryKey: ['job-recommendations', jobId] })
       void queryClient.invalidateQueries({ queryKey: ['job-score-history', jobId] })
@@ -167,7 +172,7 @@ function MatchPanel({ jobId }: { jobId: string }) {
   if (latest.isPending) return <Loading message="Loading latest match…" />
   if (latest.isError) return <ErrorNotice message={latest.error.message} retry={() => void latest.refetch()} />
   return <section className="card match-panel" aria-labelledby="match-title">
-    <div className="row-between"><div><h2 id="match-title">Candidate fit</h2></div><button onClick={() => calculate.mutate()} disabled={calculate.isPending}>{calculate.isPending ? 'Analyzing…' : latest.data ? 'Rescan evidence' : 'Calculate match'}</button></div>
+    <div className="row-between"><div><h2 id="match-title">Candidate fit</h2></div>{requestedMatch && <a href={'/jobs?job='+jobId}>Ver comparación actual ↗</a>}<button onClick={() => calculate.mutate()} disabled={calculate.isPending || !!requestedMatch}>{calculate.isPending ? 'Analyzing…' : latest.data ? 'Rescan evidence' : 'Calculate match'}</button></div>
     <p className="hint">Uses confirmed requirements and candidate evidence with matching-v1. AI does not set scores, gaps, or priorities.</p>
     {history.isError && <ErrorNotice message={history.error.message} retry={() => void history.refetch()} />}
     {calculate.isError && <ErrorNotice message={calculate.error.message} />}

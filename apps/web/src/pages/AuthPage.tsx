@@ -4,7 +4,7 @@ import type { FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { ErrorNotice } from '../components/Feedback'
-import { CollageArt } from '../components/CollageArt'
+import { ProgressPath } from '../components/ProgressPath'
 import { navigate } from '../navigation'
 
 export function AuthPage({ signup }: { signup: boolean }) {
@@ -39,6 +39,6 @@ export function AuthPage({ signup }: { signup: boolean }) {
       </form>}
       {!signup && <p className="auth-switch"><a href="/forgot-password">Forgot your password?</a></p>}
       <p className="auth-switch">{signup ? '¿Ya tienes una cuenta?' : '¿Es tu primera vez?'} <a href={signup ? '/login' : import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/privacy'}>{signup ? 'Sign in' : import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? 'Crear cuenta' : 'Consultar acceso y privacidad'}</a></p>
-    </section><aside className="auth-art"><h2>{signup ? <>Tu historia<br />tiene futuro.</> : <>Lo que hiciste.<br />Lo que viene.</>}</h2><CollageArt kind="evidence" /><p>Primero, tu cuenta. Después, tus proyectos y tu currículum. Un paso a la vez.</p></aside></div><p className="footnote">Tu trabajo, con contexto. Tu información, bajo tu control.</p>
+    </section><aside className="auth-art"><h2>{signup ? <>Tu historia<br />tiene futuro.</> : <>Lo que hiciste.<br />Lo que viene.</>}</h2><ProgressPath /><p>Primero, tu cuenta. Después, tus proyectos y tu currículum. Un paso a la vez.</p></aside></div><p className="footnote">Tu trabajo, con contexto. Tu información, bajo tu control.</p>
   </section>
 }
