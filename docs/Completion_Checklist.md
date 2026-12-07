@@ -217,8 +217,8 @@ After Session 5 report:
 - [x] Update visible brand and HTML metadata without changing technical identity.
 - [x] Add reproducible inventory and exact-line exception gate.
 - [x] Record Spanish default, English setting, and nonblocking match decisions.
-- [ ] Receive and approve screen references before new UX implementation.
-- [ ] Complete full bilingual UI and preference persistence with approved screens.
+- [x] Receive and approve screen references before new UX implementation.
+- [x] Complete bilingual UI and browser preference persistence with approved screens.
 - [ ] Obtain explicit approval for AWS staging deployment.
 - [ ] Validate deployed branding and synthetic authenticated journeys in staging.
 - [ ] Resolve existing CI security dependency blocker before release approval.
@@ -232,8 +232,19 @@ See `Phase_7_Rebranding.md`. Production is not authorized.
 - [x] Wire dashboard offers, employer links, profile navigation and history to existing APIs.
 - [x] Preserve upload/review/confirmation, repository selection and account controls.
 - [x] Validate local frontend compilation, lint, tests and synthetic API browser journeys.
-- [ ] Complete bilingual catalog and English preference UI.
-- [ ] Validate all changes against a running real backend and then staging with A/B synthetic data.
+- [x] Complete bilingual catalog and English preference UI.
+- [x] Validate frontend against a real isolated local API, PostgreSQL and Worker with synthetic data.
+- [ ] Validate deployed changes in staging with A/B synthetic data.
 - [ ] Obtain approval before any AWS deployment.
 
 See `Progress_Frontend_Integration.md` for the exact scope and recovery procedure. This is not a production release.
+
+## Bilingual validation — local, no AWS deployment
+
+- [x] Spanish default and persistent English selector in Settings.
+- [x] Preserve user data and API values when changing locale.
+- [x] 19 frontend tests, 117 backend tests and 5 real local API browser journeys passed.
+- [x] Add static ES/EN catalog gate to CI.
+- [ ] Live staging/provider verification and release approval.
+
+See `Progress_Bilingual_Validation.md` for fixtures, limitations and recovery.

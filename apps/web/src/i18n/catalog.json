@@ -1,0 +1,5418 @@
+{
+  "Return to sign in": [
+    "Volver al acceso",
+    "Return to sign in"
+  ],
+  "Volver al acceso": [
+    "Volver al acceso",
+    "Return to sign in"
+  ],
+  "Email": [
+    "Correo electrónico",
+    "Email"
+  ],
+  "Correo electrónico": [
+    "Correo electrónico",
+    "Email"
+  ],
+  "New password": [
+    "Nueva contraseña",
+    "New password"
+  ],
+  "Nueva contraseña": [
+    "Nueva contraseña",
+    "New password"
+  ],
+  "Evidence for your next step.": [
+    "Evidencia para tu siguiente paso.",
+    "Evidence for your next step."
+  ],
+  "Evidencia para tu siguiente paso.": [
+    "Evidencia para tu siguiente paso.",
+    "Evidence for your next step."
+  ],
+  "Use at least 12 characters with uppercase, lowercase, a number and a symbol.": [
+    "Usa al menos 12 caracteres, mayúscula, minúscula, número y símbolo.",
+    "Use at least 12 characters with uppercase, lowercase, a number and a symbol."
+  ],
+  "Usa al menos 12 caracteres, mayúscula, minúscula, número y símbolo.": [
+    "Usa al menos 12 caracteres, mayúscula, minúscula, número y símbolo.",
+    "Use at least 12 characters with uppercase, lowercase, a number and a symbol."
+  ],
+  "Check your email to verify the account before signing in.": [
+    "Revisa tu correo para verificar la cuenta antes de entrar.",
+    "Check your email to verify the account before signing in."
+  ],
+  "Revisa tu correo para verificar la cuenta antes de entrar.": [
+    "Revisa tu correo para verificar la cuenta antes de entrar.",
+    "Check your email to verify the account before signing in."
+  ],
+  "Password": [
+    "Contraseña",
+    "Password"
+  ],
+  "Contraseña": [
+    "Contraseña",
+    "Password"
+  ],
+  "Confirm password": [
+    "Confirmar contraseña",
+    "Confirm password"
+  ],
+  "Confirmar contraseña": [
+    "Confirmar contraseña",
+    "Confirm password"
+  ],
+  "Use at least 12 characters with uppercase, lowercase, a number and a symbol. Your profile is private.": [
+    "Usa al menos 12 caracteres, mayúscula, minúscula, número y símbolo. Tu perfil es privado.",
+    "Use at least 12 characters with uppercase, lowercase, a number and a symbol. Your profile is private."
+  ],
+  "Usa al menos 12 caracteres, mayúscula, minúscula, número y símbolo. Tu perfil es privado.": [
+    "Usa al menos 12 caracteres, mayúscula, minúscula, número y símbolo. Tu perfil es privado.",
+    "Use at least 12 characters with uppercase, lowercase, a number and a symbol. Your profile is private."
+  ],
+  "I have read and accept the": [
+    "He leído y acepto el",
+    "I have read and accept the"
+  ],
+  "He leído y acepto el": [
+    "He leído y acepto el",
+    "I have read and accept the"
+  ],
+  "Privacy Notice": [
+    "Aviso de privacidad",
+    "Privacy Notice"
+  ],
+  "Aviso de privacidad": [
+    "Aviso de privacidad",
+    "Privacy Notice"
+  ],
+  "Forgot your password?": [
+    "¿Olvidaste tu contraseña?",
+    "Forgot your password?"
+  ],
+  "¿Olvidaste tu contraseña?": [
+    "¿Olvidaste tu contraseña?",
+    "Forgot your password?"
+  ],
+  "First name": [
+    "Nombre",
+    "First name"
+  ],
+  "Nombre": [
+    "Nombre",
+    "First name"
+  ],
+  "Last name (optional)": [
+    "Apellidos (opcional)",
+    "Last name (optional)"
+  ],
+  "Apellidos (opcional)": [
+    "Apellidos (opcional)",
+    "Last name (optional)"
+  ],
+  "Please wait…": [
+    "Espera un momento…",
+    "Please wait…"
+  ],
+  "Espera un momento…": [
+    "Espera un momento…",
+    "Please wait…"
+  ],
+  "Create account": [
+    "Crear cuenta",
+    "Create account"
+  ],
+  "Crear cuenta": [
+    "Crear cuenta",
+    "Create an account"
+  ],
+  "Sign in": [
+    "Entrar",
+    "Sign in"
+  ],
+  "Entrar": [
+    "Entrar",
+    "Sign in"
+  ],
+  "Verify your email": [
+    "Verifica tu correo",
+    "Verify your email"
+  ],
+  "Verifica tu correo": [
+    "Verifica tu correo",
+    "Verify your email"
+  ],
+  "Reset your password": [
+    "Recupera tu contraseña",
+    "Reset your password"
+  ],
+  "Recupera tu contraseña": [
+    "Recupera tu contraseña",
+    "Reset your password"
+  ],
+  "Choose a new password": [
+    "Elige una nueva contraseña",
+    "Choose a new password"
+  ],
+  "Elige una nueva contraseña": [
+    "Elige una nueva contraseña",
+    "Choose a new password"
+  ],
+  "If that verified account exists, a reset link has been sent.": [
+    "Si esa cuenta verificada existe, se ha enviado un enlace de recuperación.",
+    "If that verified account exists, a reset link has been sent."
+  ],
+  "Si esa cuenta verificada existe, se ha enviado un enlace de recuperación.": [
+    "Si esa cuenta verificada existe, se ha enviado un enlace de recuperación.",
+    "If that verified account exists, a reset link has been sent."
+  ],
+  "Done. You can now sign in.": [
+    "Listo. Ya puedes entrar.",
+    "Done. You can now sign in."
+  ],
+  "Listo. Ya puedes entrar.": [
+    "Listo. Ya puedes entrar.",
+    "Done. You can now sign in."
+  ],
+  "Verify email": [
+    "Verificar correo",
+    "Verify email"
+  ],
+  "Verificar correo": [
+    "Verificar correo",
+    "Verify email"
+  ],
+  "Send reset link": [
+    "Enviar enlace de recuperación",
+    "Send reset link"
+  ],
+  "Enviar enlace de recuperación": [
+    "Enviar enlace de recuperación",
+    "Send reset link"
+  ],
+  "Reset password": [
+    "Cambiar contraseña",
+    "Reset password"
+  ],
+  "Cambiar contraseña": [
+    "Cambiar contraseña",
+    "Reset password"
+  ],
+  "GitHub evidence": [
+    "Evidencia de GitHub",
+    "GitHub evidence"
+  ],
+  "Evidencia de GitHub": [
+    "Evidencia de GitHub",
+    "GitHub evidence"
+  ],
+  "requests read-only Metadata and Contents access. Public repositories are never analyzed until you select them here.": [
+    "solicita acceso de solo lectura a Metadata y Contents. Los repositorios públicos solo se analizan si los seleccionas aquí.",
+    "requests read-only Metadata and Contents access. Public repositories are never analyzed until you select them here."
+  ],
+  "solicita acceso de solo lectura a Metadata y Contents. Los repositorios públicos solo se analizan si los seleccionas aquí.": [
+    "solicita acceso de solo lectura a Metadata y Contents. Los repositorios públicos solo se analizan si los seleccionas aquí.",
+    "requests read-only Metadata and Contents access. Public repositories are never analyzed until you select them here."
+  ],
+  "Connected as": [
+    "Conectado como",
+    "Connected as"
+  ],
+  "Conectado como": [
+    "Conectado como",
+    "Connected as"
+  ],
+  "Select repositories": [
+    "Seleccionar repositorios",
+    "Select repositories"
+  ],
+  "Seleccionar repositorios": [
+    "Seleccionar repositorios",
+    "Select repositories"
+  ],
+  "Choose up to 5. GitHub access alone never counts as consent.": [
+    "Elige hasta 5. Conectar GitHub no autoriza por sí solo el análisis.",
+    "Choose up to 5. GitHub access alone never counts as consent."
+  ],
+  "Elige hasta 5. Conectar GitHub no autoriza por sí solo el análisis.": [
+    "Elige hasta 5. Conectar GitHub no autoriza por sí solo el análisis.",
+    "Choose up to 5. GitHub access alone never counts as consent."
+  ],
+  "Search repositories": [
+    "Buscar repositorios",
+    "Search repositories"
+  ],
+  "Buscar repositorios": [
+    "Buscar repositorios",
+    "Search repositories"
+  ],
+  "of 5 selected": [
+    "de 5 seleccionados",
+    "of 5 selected"
+  ],
+  "de 5 seleccionados": [
+    "de 5 seleccionados",
+    "of 5 selected"
+  ],
+  "Analysis progress": [
+    "Progreso del análisis",
+    "Analysis progress"
+  ],
+  "Progreso del análisis": [
+    "Progreso del análisis",
+    "Analysis progress"
+  ],
+  "Retry": [
+    "Reintentar",
+    "Retry"
+  ],
+  "Reintentar": [
+    "Reintentar",
+    "Try again"
+  ],
+  "No repository evidence yet. Save a selection and run analysis.": [
+    "Todavía no hay evidencia de repositorios. Guarda tu selección e inicia el análisis.",
+    "No repository evidence yet. Save a selection and run analysis."
+  ],
+  "Todavía no hay evidencia de repositorios. Guarda tu selección e inicia el análisis.": [
+    "Todavía no hay evidencia de repositorios. Guarda tu selección e inicia el análisis.",
+    "No repository evidence yet. Save a selection and run analysis."
+  ],
+  "Disconnect GitHub": [
+    "Desconectar GitHub",
+    "Disconnect GitHub"
+  ],
+  "Desconectar GitHub": [
+    "Desconectar GitHub",
+    "Disconnect GitHub"
+  ],
+  "New access and scans stop. Historical evidence remains marked stale until you delete your": [
+    "Se detienen las nuevas lecturas y análisis. La evidencia histórica se conserva como obsoleta hasta que elimines tu cuenta de",
+    "New access and scans stop. Historical evidence remains marked stale until you delete your"
+  ],
+  "Se detienen las nuevas lecturas y análisis. La evidencia histórica se conserva como obsoleta hasta que elimines tu cuenta de": [
+    "Se detienen las nuevas lecturas y análisis. La evidencia histórica se conserva como obsoleta hasta que elimines tu cuenta de",
+    "New access and scans stop. Historical evidence remains marked stale until you delete your"
+  ],
+  "account.": [
+    ".",
+    "account."
+  ],
+  ".": [
+    ".",
+    "account."
+  ],
+  "Checking GitHub connection…": [
+    "Comprobando conexión GitHub…",
+    "Checking GitHub connection…"
+  ],
+  "Comprobando conexión GitHub…": [
+    "Comprobando conexión GitHub…",
+    "Checking GitHub connection…"
+  ],
+  "Preparing GitHub…": [
+    "Preparando GitHub…",
+    "Preparing GitHub…"
+  ],
+  "Preparando GitHub…": [
+    "Preparando GitHub…",
+    "Preparing GitHub…"
+  ],
+  "Connect GitHub": [
+    "Conectar GitHub",
+    "Connect GitHub"
+  ],
+  "Conectar GitHub": [
+    "Conectar GitHub",
+    "Connect GitHub"
+  ],
+  "Refreshing…": [
+    "Actualizando…",
+    "Refreshing…"
+  ],
+  "Actualizando…": [
+    "Actualizando…",
+    "Refreshing…"
+  ],
+  "Refresh": [
+    "Actualizar",
+    "Refresh"
+  ],
+  "Actualizar": [
+    "Actualizar",
+    "Refresh"
+  ],
+  "Loading authorized repositories…": [
+    "Cargando repositorios autorizados…",
+    "Loading authorized repositories…"
+  ],
+  "Cargando repositorios autorizados…": [
+    "Cargando repositorios autorizados…",
+    "Loading authorized repositories…"
+  ],
+  "Private": [
+    "Privado",
+    "Private"
+  ],
+  "Privado": [
+    "Privado",
+    "Private"
+  ],
+  "Public": [
+    "Público",
+    "Public"
+  ],
+  "Público": [
+    "Público",
+    "Public"
+  ],
+  "Saving…": [
+    "Guardando…",
+    "Saving…"
+  ],
+  "Guardando…": [
+    "Guardando…",
+    "Saving…"
+  ],
+  "Save selection": [
+    "Guardar selección",
+    "Save selection"
+  ],
+  "Guardar selección": [
+    "Guardar selección",
+    "Save selection"
+  ],
+  "Queueing…": [
+    "Preparando análisis…",
+    "Queueing…"
+  ],
+  "Preparando análisis…": [
+    "Preparando análisis…",
+    "Queueing…"
+  ],
+  "Analyze selected": [
+    "Analizar seleccionados",
+    "Analyze selected"
+  ],
+  "Analizar seleccionados": [
+    "Analizar seleccionados",
+    "Analyze selected"
+  ],
+  "Waiting to retry": [
+    "Esperando reintento",
+    "Waiting to retry"
+  ],
+  "Esperando reintento": [
+    "Esperando reintento",
+    "Waiting to retry"
+  ],
+  "Loading…": [
+    "Cargando…",
+    "Loading…"
+  ],
+  "Cargando…": [
+    "Cargando…",
+    "Loading…"
+  ],
+  "OPPORTUNITY MATCHER": [
+    "COMPARADOR DE OPORTUNIDADES",
+    "OPPORTUNITY MATCHER"
+  ],
+  "COMPARADOR DE OPORTUNIDADES": [
+    "COMPARADOR DE OPORTUNIDADES",
+    "OPPORTUNITY MATCHER"
+  ],
+  "Add an opportunity": [
+    "Agregar oferta",
+    "Add an opportunity"
+  ],
+  "Agregar oferta": [
+    "Agregar oferta",
+    "Add an opportunity"
+  ],
+  "Saved jobs": [
+    "Ofertas guardadas",
+    "Saved jobs"
+  ],
+  "Ofertas guardadas": [
+    "Ofertas guardadas",
+    "Saved jobs"
+  ],
+  "No jobs saved yet.": [
+    "Todavía no hay ofertas guardadas.",
+    "No jobs saved yet."
+  ],
+  "Todavía no hay ofertas guardadas.": [
+    "Todavía no hay ofertas guardadas.",
+    "No jobs saved yet."
+  ],
+  "Select a saved job": [
+    "Selecciona una oferta guardada",
+    "Select a saved job"
+  ],
+  "Selecciona una oferta guardada": [
+    "Selecciona una oferta guardada",
+    "Select a saved job"
+  ],
+  "You can update its source text, monitor extraction, review grouped requirements, and confirm an immutable requirement set.": [
+    "Actualiza el texto, consulta el análisis y revisa los requisitos antes de confirmarlos.",
+    "You can update its source text, monitor extraction, review grouped requirements, and confirm an immutable requirement set."
+  ],
+  "Actualiza el texto, consulta el análisis y revisa los requisitos antes de confirmarlos.": [
+    "Actualiza el texto, consulta el análisis y revisa los requisitos antes de confirmarlos.",
+    "You can update its source text, monitor extraction, review grouped requirements, and confirm an immutable requirement set."
+  ],
+  "User snapshot": [
+    "Tu perfil",
+    "User snapshot"
+  ],
+  "Tu perfil": [
+    "Tu perfil",
+    "User snapshot"
+  ],
+  "Job requirements": [
+    "Requisitos del puesto",
+    "Job requirements"
+  ],
+  "Requisitos del puesto": [
+    "Requisitos del puesto",
+    "Job requirements"
+  ],
+  "Company": [
+    "Empresa",
+    "Company"
+  ],
+  "Empresa": [
+    "Empresa",
+    "Company"
+  ],
+  "Recommended": [
+    "Recomendado",
+    "Recommended"
+  ],
+  "Recomendado": [
+    "Recomendado",
+    "Recommended"
+  ],
+  "Role title": [
+    "Puesto",
+    "Role title"
+  ],
+  "Puesto": [
+    "Puesto",
+    "Role title"
+  ],
+  "Source URL": [
+    "Enlace de origen",
+    "Source URL"
+  ],
+  "Enlace de origen": [
+    "Enlace de origen",
+    "Source URL"
+  ],
+  "Optional metadata;": [
+    "Referencia opcional;",
+    "Optional metadata;"
+  ],
+  "Referencia opcional;": [
+    "Referencia opcional;",
+    "Optional metadata;"
+  ],
+  "does not scrape this page.": [
+    "no extrae el contenido de esta página.",
+    "does not scrape this page."
+  ],
+  "no extrae el contenido de esta página.": [
+    "no extrae el contenido de esta página.",
+    "does not scrape this page."
+  ],
+  "Job description": [
+    "Descripción de la oferta",
+    "Job description"
+  ],
+  "Descripción de la oferta": [
+    "Descripción de la oferta",
+    "Job description"
+  ],
+  "Required · 100–50,000 characters": [
+    "Obligatoria · Entre 100 y 50.000 caracteres",
+    "Required · 100–50,000 characters"
+  ],
+  "Obligatoria · Entre 100 y 50.000 caracteres": [
+    "Obligatoria · Entre 100 y 50.000 caracteres",
+    "Required · 100–50,000 characters"
+  ],
+  "Save and analyze": [
+    "Guardar y analizar",
+    "Save and analyze"
+  ],
+  "Guardar y analizar": [
+    "Guardar y analizar",
+    "Save and analyze"
+  ],
+  "Untitled role": [
+    "Oferta sin título",
+    "Untitled role"
+  ],
+  "Oferta sin título": [
+    "Oferta sin título",
+    "Untitled opportunity"
+  ],
+  "Company not specified": [
+    "Empresa no indicada",
+    "Company not specified"
+  ],
+  "Empresa no indicada": [
+    "Empresa no indicada",
+    "Company not specified"
+  ],
+  "Ready for review": [
+    "Lista para revisar",
+    "Ready for review"
+  ],
+  "Lista para revisar": [
+    "Lista para revisar",
+    "ReadyForReview"
+  ],
+  "View or edit job description": [
+    "Ver o editar descripción",
+    "View or edit job description"
+  ],
+  "Ver o editar descripción": [
+    "Ver o editar descripción",
+    "View or edit job description"
+  ],
+  "Requirement extraction is running.": [
+    "El análisis de requisitos está en curso.",
+    "Requirement extraction is running."
+  ],
+  "El análisis de requisitos está en curso.": [
+    "El análisis de requisitos está en curso.",
+    "Requirement extraction is running."
+  ],
+  "Retry extraction": [
+    "Reintentar extracción",
+    "Retry extraction"
+  ],
+  "Reintentar extracción": [
+    "Reintentar extracción",
+    "Retry extraction"
+  ],
+  "Inspect confirmed requirements": [
+    "Consultar requisitos confirmados",
+    "Inspect confirmed requirements"
+  ],
+  "Consultar requisitos confirmados": [
+    "Consultar requisitos confirmados",
+    "Inspect confirmed requirements"
+  ],
+  "Keep the next step visible": [
+    "Mantén visible tu siguiente paso",
+    "Keep the next step visible"
+  ],
+  "Mantén visible tu siguiente paso": [
+    "Mantén visible tu siguiente paso",
+    "Keep the next step visible"
+  ],
+  "Status": [
+    "Estado",
+    "Status"
+  ],
+  "Estado": [
+    "Estado",
+    "State"
+  ],
+  "Next action date": [
+    "Fecha de la próxima acción",
+    "Next action date"
+  ],
+  "Fecha de la próxima acción": [
+    "Fecha de la próxima acción",
+    "Next action date"
+  ],
+  "Notes": [
+    "Notas",
+    "Notes"
+  ],
+  "Notas": [
+    "Notas",
+    "Notes"
+  ],
+  "Application tracking saved.": [
+    "Seguimiento guardado.",
+    "Application tracking saved."
+  ],
+  "Seguimiento guardado.": [
+    "Seguimiento guardado.",
+    "Application tracking saved."
+  ],
+  "Save tracking": [
+    "Guardar seguimiento",
+    "Save tracking"
+  ],
+  "Guardar seguimiento": [
+    "Guardar seguimiento",
+    "Save tracking"
+  ],
+  "Version": [
+    "Versión",
+    "Version"
+  ],
+  "Versión": [
+    "Versión",
+    "Version"
+  ],
+  "Confirmed set": [
+    "Requisitos confirmados",
+    "Confirmed set"
+  ],
+  "Requisitos confirmados": [
+    "Requisitos confirmados",
+    "Confirmed set"
+  ],
+  "Review required": [
+    "Revisión necesaria",
+    "Review required"
+  ],
+  "Revisión necesaria": [
+    "Revisión necesaria",
+    "Review required"
+  ],
+  "This requirement set is confirmed and immutable. Edit the job description to create a new version.": [
+    "Estos requisitos están confirmados y son inmutables. Edita la descripción para crear otra versión.",
+    "This requirement set is confirmed and immutable. Edit the job description to create a new version."
+  ],
+  "Estos requisitos están confirmados y son inmutables. Edita la descripción para crear otra versión.": [
+    "Estos requisitos están confirmados y son inmutables. Edita la descripción para crear otra versión.",
+    "This requirement set is confirmed and immutable. Edit the job description to create a new version."
+  ],
+  "Required/preferred and importance are separate. “Any of” records alternatives; “all of” records combined requirements. Excluded and unresolved items remain auditable and do not score.": [
+    "La obligatoriedad y la importancia se evalúan por separado. «Cualquiera» registra alternativas y «Todos» requisitos combinados. Los elementos excluidos o sin resolver conservan trazabilidad y no puntúan.",
+    "Required/preferred and importance are separate. “Any of” records alternatives; “all of” records combined requirements. Excluded and unresolved items remain auditable and do not score."
+  ],
+  "La obligatoriedad y la importancia se evalúan por separado. «Cualquiera» registra alternativas y «Todos» requisitos combinados. Los elementos excluidos o sin resolver conservan trazabilidad y no puntúan.": [
+    "La obligatoriedad y la importancia se evalúan por separado. «Cualquiera» registra alternativas y «Todos» requisitos combinados. Los elementos excluidos o sin resolver conservan trazabilidad y no puntúan.",
+    "Required/preferred and importance are separate. “Any of” records alternatives; “all of” records combined requirements. Excluded and unresolved items remain auditable and do not score."
+  ],
+  "Visible for review, but behavioral scoring is disabled.": [
+    "Visible para revisión. La puntuación de comportamiento está desactivada.",
+    "Visible for review, but behavioral scoring is disabled."
+  ],
+  "Visible para revisión. La puntuación de comportamiento está desactivada.": [
+    "Visible para revisión. La puntuación de comportamiento está desactivada.",
+    "Visible for review, but behavioral scoring is disabled."
+  ],
+  "Context is retained without treating it as a candidate requirement.": [
+    "El contexto se conserva sin tratarlo como requisito del candidato.",
+    "Context is retained without treating it as a candidate requirement."
+  ],
+  "El contexto se conserva sin tratarlo como requisito del candidato.": [
+    "El contexto se conserva sin tratarlo como requisito del candidato.",
+    "Context is retained without treating it as a candidate requirement."
+  ],
+  "I reviewed the source wording, alternatives, exclusions, and unresolved skills.": [
+    "Revisé el texto original, las alternativas, exclusiones y habilidades sin resolver.",
+    "I reviewed the source wording, alternatives, exclusions, and unresolved skills."
+  ],
+  "Revisé el texto original, las alternativas, exclusiones y habilidades sin resolver.": [
+    "Revisé el texto original, las alternativas, exclusiones y habilidades sin resolver.",
+    "I reviewed the source wording, alternatives, exclusions, and unresolved skills."
+  ],
+  "Level": [
+    "Nivel",
+    "Level"
+  ],
+  "Nivel": [
+    "Nivel",
+    "Level"
+  ],
+  "Importance": [
+    "Importancia",
+    "Importance"
+  ],
+  "Importancia": [
+    "Importancia",
+    "Importance"
+  ],
+  "State": [
+    "Estado",
+    "State"
+  ],
+  "Extracted": [
+    "Extraído",
+    "Extracted"
+  ],
+  "Extraído": [
+    "Extraído",
+    "Extracted"
+  ],
+  "Excluded": [
+    "Excluido",
+    "Excluded"
+  ],
+  "Excluido": [
+    "Excluido",
+    "Excluded"
+  ],
+  "Canonical skill": [
+    "Habilidad del catálogo",
+    "Canonical skill"
+  ],
+  "Habilidad del catálogo": [
+    "Habilidad del catálogo",
+    "Canonical skill"
+  ],
+  "Unresolved / not evaluated": [
+    "Sin resolver / no evaluado",
+    "Unresolved / not evaluated"
+  ],
+  "Sin resolver / no evaluado": [
+    "Sin resolver / no evaluado",
+    "Unresolved / not evaluated"
+  ],
+  "Unresolved · not evaluated": [
+    "Sin resolver · no evaluado",
+    "Unresolved · not evaluated"
+  ],
+  "Sin resolver · no evaluado": [
+    "Sin resolver · no evaluado",
+    "Unresolved · not evaluated"
+  ],
+  "Relationship": [
+    "Relación",
+    "Relationship"
+  ],
+  "Relación": [
+    "Relación",
+    "Relationship"
+  ],
+  "Group key": [
+    "Clave de grupo",
+    "Group key"
+  ],
+  "Clave de grupo": [
+    "Clave de grupo",
+    "Group key"
+  ],
+  "Qualifiers:": [
+    "Condiciones:",
+    "Qualifiers:"
+  ],
+  "Condiciones:": [
+    "Condiciones:",
+    "Qualifiers:"
+  ],
+  "Candidate fit": [
+    "Tu encaje con el puesto",
+    "Candidate fit"
+  ],
+  "Tu encaje con el puesto": [
+    "Tu encaje con el puesto",
+    "Candidate fit"
+  ],
+  "Uses confirmed requirements and candidate evidence with matching-v1. AI does not set scores, gaps, or priorities.": [
+    "Utiliza requisitos confirmados y evidencia con matching-v1. La IA no decide puntajes, brechas ni prioridades.",
+    "Uses confirmed requirements and candidate evidence with matching-v1. AI does not set scores, gaps, or priorities."
+  ],
+  "Utiliza requisitos confirmados y evidencia con matching-v1. La IA no decide puntajes, brechas ni prioridades.": [
+    "Utiliza requisitos confirmados y evidencia con matching-v1. La IA no decide puntajes, brechas ni prioridades.",
+    "Uses confirmed requirements and candidate evidence with matching-v1. AI does not set scores, gaps, or priorities."
+  ],
+  "Analyzing…": [
+    "Analizando…",
+    "Analyzing…"
+  ],
+  "Analizando…": [
+    "Analizando…",
+    "Analyzing…"
+  ],
+  "Rescan evidence": [
+    "Volver a comparar evidencia",
+    "Rescan evidence"
+  ],
+  "Volver a comparar evidencia": [
+    "Volver a comparar evidencia",
+    "Rescan evidence"
+  ],
+  "Calculate match": [
+    "Calcular match",
+    "Calculate match"
+  ],
+  "Calcular match": [
+    "Calcular match",
+    "Calculate match"
+  ],
+  "Loading latest match…": [
+    "Cargando comparación…",
+    "Loading latest match…"
+  ],
+  "Cargando comparación…": [
+    "Cargando comparación…",
+    "Loading latest match…"
+  ],
+  "No comparison yet": [
+    "Aún no hay comparación",
+    "No comparison yet"
+  ],
+  "Aún no hay comparación": [
+    "Aún no hay comparación",
+    "No comparison yet"
+  ],
+  "Confirm the requirement set and calculate a match. The result is an immutable snapshot so future evidence or requirement changes do not rewrite history.": [
+    "Confirma los requisitos y calcula un match. El resultado conserva su versión aunque cambien las fuentes o la oferta.",
+    "Confirm the requirement set and calculate a match. The result is an immutable snapshot so future evidence or requirement changes do not rewrite history."
+  ],
+  "Confirma los requisitos y calcula un match. El resultado conserva su versión aunque cambien las fuentes o la oferta.": [
+    "Confirma los requisitos y calcula un match. El resultado conserva su versión aunque cambien las fuentes o la oferta.",
+    "Confirm the requirement set and calculate a match. The result is an immutable snapshot so future evidence or requirement changes do not rewrite history."
+  ],
+  "Next best actions": [
+    "Próximas acciones recomendadas",
+    "Next best actions"
+  ],
+  "Próximas acciones recomendadas": [
+    "Próximas acciones recomendadas",
+    "Next best actions"
+  ],
+  "Ranked from the latest match": [
+    "Priorizadas según el último match",
+    "Ranked from the latest match"
+  ],
+  "Priorizadas según el último match": [
+    "Priorizadas según el último match",
+    "Ranked from the latest match"
+  ],
+  "Loading recommendations…": [
+    "Cargando recomendaciones…",
+    "Loading recommendations…"
+  ],
+  "Cargando recomendaciones…": [
+    "Cargando recomendaciones…",
+    "Loading recommendations…"
+  ],
+  "Calculate a match to generate recommendations.": [
+    "Calcula un match para generar recomendaciones.",
+    "Calculate a match to generate recommendations."
+  ],
+  "Calcula un match para generar recomendaciones.": [
+    "Calcula un match para generar recomendaciones.",
+    "Calculate a match to generate recommendations."
+  ],
+  "Score history": [
+    "Historial de puntajes",
+    "Score history"
+  ],
+  "Historial de puntajes": [
+    "Historial de puntajes",
+    "Score history"
+  ],
+  "Immutable comparisons": [
+    "Comparaciones inmutables",
+    "Immutable comparisons"
+  ],
+  "Comparaciones inmutables": [
+    "Comparaciones inmutables",
+    "Immutable comparisons"
+  ],
+  "Loading score history…": [
+    "Cargando historial de puntajes…",
+    "Loading score history…"
+  ],
+  "Cargando historial de puntajes…": [
+    "Cargando historial de puntajes…",
+    "Loading score history…"
+  ],
+  "No saved results yet.": [
+    "Todavía no hay resultados guardados.",
+    "No saved results yet."
+  ],
+  "Todavía no hay resultados guardados.": [
+    "Todavía no hay resultados guardados.",
+    "No saved results yet."
+  ],
+  "Latest": [
+    "Más reciente",
+    "Latest"
+  ],
+  "Más reciente": [
+    "Más reciente",
+    "Latest"
+  ],
+  "Limited": [
+    "Limitado",
+    "Limited"
+  ],
+  "Limitado": [
+    "Limitado",
+    "Limited"
+  ],
+  "Baseline": [
+    "Referencia inicial",
+    "Baseline"
+  ],
+  "Referencia inicial": [
+    "Referencia inicial",
+    "Baseline"
+  ],
+  "Overall result": [
+    "Resultado general",
+    "Overall result"
+  ],
+  "Resultado general": [
+    "Resultado general",
+    "Overall result"
+  ],
+  "Confidence": [
+    "Confianza",
+    "Confidence"
+  ],
+  "Confianza": [
+    "Confianza",
+    "Confidence"
+  ],
+  "Coverage": [
+    "Cobertura",
+    "Coverage"
+  ],
+  "Cobertura": [
+    "Cobertura",
+    "Coverage"
+  ],
+  "Required coverage": [
+    "Cobertura de requisitos obligatorios",
+    "Required coverage"
+  ],
+  "Cobertura de requisitos obligatorios": [
+    "Cobertura de requisitos obligatorios",
+    "Required coverage"
+  ],
+  "Requirement trace": [
+    "Trazabilidad de requisitos",
+    "Requirement trace"
+  ],
+  "Trazabilidad de requisitos": [
+    "Trazabilidad de requisitos",
+    "Requirement trace"
+  ],
+  "Gaps and verification": [
+    "Brechas y comprobaciones",
+    "Gaps and verification"
+  ],
+  "Brechas y comprobaciones": [
+    "Brechas y comprobaciones",
+    "Gaps and verification"
+  ],
+  "No scored gaps in this snapshot.": [
+    "No hay brechas puntuadas en este resultado.",
+    "No scored gaps in this snapshot."
+  ],
+  "No hay brechas puntuadas en este resultado.": [
+    "No hay brechas puntuadas en este resultado.",
+    "No scored gaps in this snapshot."
+  ],
+  "Coverage is partial; review uncertain requirements before acting on this result.": [
+    "La cobertura es parcial. Revisa los requisitos inciertos antes de usar este resultado.",
+    "Coverage is partial; review uncertain requirements before acting on this result."
+  ],
+  "La cobertura es parcial. Revisa los requisitos inciertos antes de usar este resultado.": [
+    "La cobertura es parcial. Revisa los requisitos inciertos antes de usar este resultado.",
+    "Coverage is partial; review uncertain requirements before acting on this result."
+  ],
+  "Professional profile": [
+    "Tu perfil profesional",
+    "Professional profile"
+  ],
+  "Tu perfil profesional": [
+    "Tu perfil profesional",
+    "Professional profile"
+  ],
+  "Keep your professional facts accurate. You can update them at any time.": [
+    "Mantén tus datos profesionales actualizados. Puedes modificarlos cuando quieras.",
+    "Keep your professional facts accurate. You can update them at any time."
+  ],
+  "Mantén tus datos profesionales actualizados. Puedes modificarlos cuando quieras.": [
+    "Mantén tus datos profesionales actualizados. Puedes modificarlos cuando quieras.",
+    "Keep your professional facts accurate. You can update them at any time."
+  ],
+  "Education summary": [
+    "Formación",
+    "Education summary"
+  ],
+  "Formación": [
+    "Formación",
+    "Education"
+  ],
+  "Work authorization is a contextual fact. It does not establish a technical skill.": [
+    "La autorización laboral es un dato contextual. No demuestra una habilidad técnica.",
+    "Work authorization is a contextual fact. It does not establish a technical skill."
+  ],
+  "La autorización laboral es un dato contextual. No demuestra una habilidad técnica.": [
+    "La autorización laboral es un dato contextual. No demuestra una habilidad técnica.",
+    "Work authorization is a contextual fact. It does not establish a technical skill."
+  ],
+  "Profile saved. Your changes are private and persistent.": [
+    "Perfil guardado. Tus cambios son privados y se conservan.",
+    "Profile saved. Your changes are private and persistent."
+  ],
+  "Perfil guardado. Tus cambios son privados y se conservan.": [
+    "Perfil guardado. Tus cambios son privados y se conservan.",
+    "Profile saved. Your changes are private and persistent."
+  ],
+  "Save profile": [
+    "Guardar perfil",
+    "Save profile"
+  ],
+  "Guardar perfil": [
+    "Guardar perfil",
+    "Save profile"
+  ],
+  "Edit your profile": [
+    "Editar perfil",
+    "Edit your profile"
+  ],
+  "Editar perfil": [
+    "Editar perfil",
+    "Edit your profile"
+  ],
+  "Set up your profile": [
+    "Completar perfil",
+    "Set up your profile"
+  ],
+  "Completar perfil": [
+    "Completar perfil",
+    "Set up your profile"
+  ],
+  "Last name": [
+    "Apellidos",
+    "Last name"
+  ],
+  "Apellidos": [
+    "Apellidos",
+    "Last name"
+  ],
+  "Headline": [
+    "Titular profesional",
+    "Headline"
+  ],
+  "Titular profesional": [
+    "Titular profesional",
+    "Headline"
+  ],
+  "Location": [
+    "Ubicación",
+    "Location"
+  ],
+  "Ubicación": [
+    "Ubicación",
+    "Location"
+  ],
+  "Work authorization": [
+    "Autorización laboral",
+    "Work authorization"
+  ],
+  "Autorización laboral": [
+    "Autorización laboral",
+    "Work authorization"
+  ],
+  "Résumé evidence": [
+    "Tu experiencia, bien contada.",
+    "Résumé evidence"
+  ],
+  "Tu experiencia, bien contada.": [
+    "Tu experiencia, bien contada.",
+    "Résumé evidence"
+  ],
+  "Upload, review and confirm. Only the facts you confirm become active evidence.": [
+    "Carga, revisa y confirma. Solo los hechos que confirmes se incorporan a tu evidencia activa.",
+    "Upload, review and confirm. Only the facts you confirm become active evidence."
+  ],
+  "Carga, revisa y confirma. Solo los hechos que confirmes se incorporan a tu evidencia activa.": [
+    "Carga, revisa y confirma. Solo los hechos que confirmes se incorporan a tu evidencia activa.",
+    "Upload, review and confirm. Only the facts you confirm become active evidence."
+  ],
+  "Add a résumé": [
+    "Agregar currículum",
+    "Add a résumé"
+  ],
+  "Agregar currículum": [
+    "Agregar currículum",
+    "Add a résumé"
+  ],
+  "Private PDF or DOCX · up to 10 MB · text-based documents only": [
+    "PDF o DOCX privado · Hasta 10 MB · Documento con texto",
+    "Private PDF or DOCX · up to 10 MB · text-based documents only"
+  ],
+  "PDF o DOCX privado · Hasta 10 MB · Documento con texto": [
+    "PDF o DOCX privado · Hasta 10 MB · Documento con texto",
+    "Private PDF or DOCX · up to 10 MB · text-based documents only"
+  ],
+  "Résumé file": [
+    "Archivo de currículum",
+    "Résumé file"
+  ],
+  "Archivo de currículum": [
+    "Archivo de currículum",
+    "Résumé file"
+  ],
+  "Confirming a new version replaces the active résumé facts. Earlier versions remain in your private history until you delete your account.": [
+    "Confirmar una versión reemplaza los hechos activos del currículum. Las versiones anteriores se conservan en tu historial privado hasta eliminar tu cuenta.",
+    "Confirming a new version replaces the active résumé facts. Earlier versions remain in your private history until you delete your account."
+  ],
+  "Confirmar una versión reemplaza los hechos activos del currículum. Las versiones anteriores se conservan en tu historial privado hasta eliminar tu cuenta.": [
+    "Confirmar una versión reemplaza los hechos activos del currículum. Las versiones anteriores se conservan en tu historial privado hasta eliminar tu cuenta.",
+    "Confirming a new version replaces the active résumé facts. Earlier versions remain in your private history until you delete your account."
+  ],
+  "No résumé yet": [
+    "Todavía no hay currículum",
+    "No résumé yet"
+  ],
+  "Todavía no hay currículum": [
+    "Todavía no hay currículum",
+    "No résumé yet"
+  ],
+  "Start with your latest résumé. You will be able to correct the extracted facts before confirming them.": [
+    "Comienza con tu currículum más reciente. Podrás corregir los hechos extraídos antes de confirmarlos.",
+    "Start with your latest résumé. You will be able to correct the extracted facts before confirming them."
+  ],
+  "Comienza con tu currículum más reciente. Podrás corregir los hechos extraídos antes de confirmarlos.": [
+    "Comienza con tu currículum más reciente. Podrás corregir los hechos extraídos antes de confirmarlos.",
+    "Start with your latest résumé. You will be able to correct the extracted facts before confirming them."
+  ],
+  "Your versions": [
+    "Tus versiones",
+    "Your versions"
+  ],
+  "Tus versiones": [
+    "Tus versiones",
+    "Your versions"
+  ],
+  "Download original": [
+    "Descargar original",
+    "Download original"
+  ],
+  "Descargar original": [
+    "Descargar original",
+    "Download original"
+  ],
+  "The upload did not complete. Upload the file again.": [
+    "La carga no se completó. Vuelve a subir el archivo.",
+    "The upload did not complete. Upload the file again."
+  ],
+  "La carga no se completó. Vuelve a subir el archivo.": [
+    "La carga no se completó. Vuelve a subir el archivo.",
+    "The upload did not complete. Upload the file again."
+  ],
+  "Cancel analysis": [
+    "Cancelar análisis",
+    "Cancel analysis"
+  ],
+  "Cancelar análisis": [
+    "Cancelar análisis",
+    "Cancel analysis"
+  ],
+  "Retry analysis": [
+    "Reintentar análisis",
+    "Retry analysis"
+  ],
+  "Reintentar análisis": [
+    "Reintentar análisis",
+    "Retry analysis"
+  ],
+  "Source citation": [
+    "Cita de origen",
+    "Source citation"
+  ],
+  "Cita de origen": [
+    "Cita de origen",
+    "Source citation"
+  ],
+  "Source passage": [
+    "Fragmento original",
+    "Source passage"
+  ],
+  "Fragmento original": [
+    "Fragmento original",
+    "Source passage"
+  ],
+  "Exact supporting quote": [
+    "Cita textual de respaldo",
+    "Exact supporting quote"
+  ],
+  "Cita textual de respaldo": [
+    "Cita textual de respaldo",
+    "Exact supporting quote"
+  ],
+  "Check names, dates and source citations. Unknown dates can stay empty. These facts are not active until you confirm them.": [
+    "Revisa nombres, fechas y citas. Puedes dejar vacías las fechas desconocidas. Los hechos no se activan hasta confirmarlos.",
+    "Check names, dates and source citations. Unknown dates can stay empty. These facts are not active until you confirm them."
+  ],
+  "Revisa nombres, fechas y citas. Puedes dejar vacías las fechas desconocidas. Los hechos no se activan hasta confirmarlos.": [
+    "Revisa nombres, fechas y citas. Puedes dejar vacías las fechas desconocidas. Los hechos no se activan hasta confirmarlos.",
+    "Check names, dates and source citations. Unknown dates can stay empty. These facts are not active until you confirm them."
+  ],
+  "Experience, education, projects and credentials": [
+    "Experiencia, formación, proyectos y credenciales",
+    "Experience, education, projects and credentials"
+  ],
+  "Experiencia, formación, proyectos y credenciales": [
+    "Experiencia, formación, proyectos y credenciales",
+    "Experience, education, projects and credentials"
+  ],
+  "Fact type": [
+    "Tipo de hecho",
+    "Fact type"
+  ],
+  "Tipo de hecho": [
+    "Tipo de hecho",
+    "Fact type"
+  ],
+  "Name / role / degree": [
+    "Nombre / puesto / titulación",
+    "Name / role / degree"
+  ],
+  "Nombre / puesto / titulación": [
+    "Nombre / puesto / titulación",
+    "Name / role / degree"
+  ],
+  "Organization / institution": [
+    "Organización / institución",
+    "Organization / institution"
+  ],
+  "Organización / institución": [
+    "Organización / institución",
+    "Organization / institution"
+  ],
+  "Status, if stated": [
+    "Estado, si se indica",
+    "Status, if stated"
+  ],
+  "Estado, si se indica": [
+    "Estado, si se indica",
+    "Status, if stated"
+  ],
+  "Start date, as stated": [
+    "Fecha inicial, como aparece en el documento",
+    "Start date, as stated"
+  ],
+  "Fecha inicial, como aparece en el documento": [
+    "Fecha inicial, como aparece en el documento",
+    "Start date, as stated"
+  ],
+  "End / expected date, as stated": [
+    "Fecha final / prevista, como aparece en el documento",
+    "End / expected date, as stated"
+  ],
+  "Fecha final / prevista, como aparece en el documento": [
+    "Fecha final / prevista, como aparece en el documento",
+    "End / expected date, as stated"
+  ],
+  "Responsibilities / details": [
+    "Responsabilidades / detalles",
+    "Responsibilities / details"
+  ],
+  "Responsabilidades / detalles": [
+    "Responsabilidades / detalles",
+    "Responsibilities / details"
+  ],
+  "Remove fact": [
+    "Quitar hecho",
+    "Remove fact"
+  ],
+  "Quitar hecho": [
+    "Quitar hecho",
+    "Remove fact"
+  ],
+  "Add missing fact": [
+    "Agregar hecho",
+    "Add missing fact"
+  ],
+  "Agregar hecho": [
+    "Agregar hecho",
+    "Add missing fact"
+  ],
+  "Technical skill mentions": [
+    "Habilidades técnicas mencionadas",
+    "Technical skill mentions"
+  ],
+  "Habilidades técnicas mencionadas": [
+    "Habilidades técnicas mencionadas",
+    "Technical skill mentions"
+  ],
+  "A résumé mention is a self-reported claim; repetition does not establish stronger proof.": [
+    "Una mención en el currículum es una declaración del candidato. Repetirla no demuestra un mayor dominio.",
+    "A résumé mention is a self-reported claim; repetition does not establish stronger proof."
+  ],
+  "Una mención en el currículum es una declaración del candidato. Repetirla no demuestra un mayor dominio.": [
+    "Una mención en el currículum es una declaración del candidato. Repetirla no demuestra un mayor dominio.",
+    "A résumé mention is a self-reported claim; repetition does not establish stronger proof."
+  ],
+  "Skill term": [
+    "Habilidad",
+    "Skill term"
+  ],
+  "Habilidad": [
+    "Habilidad",
+    "Skill term"
+  ],
+  "Where it was mentioned": [
+    "Dónde se menciona",
+    "Where it was mentioned"
+  ],
+  "Dónde se menciona": [
+    "Dónde se menciona",
+    "Where it was mentioned"
+  ],
+  "Remove skill": [
+    "Quitar habilidad",
+    "Remove skill"
+  ],
+  "Quitar habilidad": [
+    "Quitar habilidad",
+    "Remove skill"
+  ],
+  "Add missing skill": [
+    "Agregar habilidad",
+    "Add missing skill"
+  ],
+  "Agregar habilidad": [
+    "Agregar habilidad",
+    "Add missing skill"
+  ],
+  "Professional behavior statements": [
+    "Declaraciones de comportamiento profesional",
+    "Professional behavior statements"
+  ],
+  "Declaraciones de comportamiento profesional": [
+    "Declaraciones de comportamiento profesional",
+    "Professional behavior statements"
+  ],
+  "These statements are shown separately. They do not affect matching scores or establish personality traits.": [
+    "Estas declaraciones se muestran por separado. No modifican los puntajes del match ni determinan rasgos de personalidad.",
+    "These statements are shown separately. They do not affect matching scores or establish personality traits."
+  ],
+  "Estas declaraciones se muestran por separado. No modifican los puntajes del match ni determinan rasgos de personalidad.": [
+    "Estas declaraciones se muestran por separado. No modifican los puntajes del match ni determinan rasgos de personalidad.",
+    "These statements are shown separately. They do not affect matching scores or establish personality traits."
+  ],
+  "No supported statements were extracted.": [
+    "No se extrajeron declaraciones con respaldo.",
+    "No supported statements were extracted."
+  ],
+  "No se extrajeron declaraciones con respaldo.": [
+    "No se extrajeron declaraciones con respaldo.",
+    "No supported statements were extracted."
+  ],
+  "Theme": [
+    "Tema",
+    "Theme"
+  ],
+  "Tema": [
+    "Tema",
+    "Theme"
+  ],
+  "Professional statement": [
+    "Declaración profesional",
+    "Professional statement"
+  ],
+  "Declaración profesional": [
+    "Declaración profesional",
+    "Professional statement"
+  ],
+  "Remove statement": [
+    "Quitar declaración",
+    "Remove statement"
+  ],
+  "Quitar declaración": [
+    "Quitar declaración",
+    "Remove statement"
+  ],
+  "Corrections saved.": [
+    "Correcciones guardadas.",
+    "Corrections saved."
+  ],
+  "Correcciones guardadas.": [
+    "Correcciones guardadas.",
+    "Corrections saved."
+  ],
+  "I reviewed these facts. Confirming replaces my active résumé facts and preserves older versions.": [
+    "Revisé estos hechos. Confirmarlos reemplaza mi evidencia activa y conserva las versiones anteriores.",
+    "I reviewed these facts. Confirming replaces my active résumé facts and preserves older versions."
+  ],
+  "Revisé estos hechos. Confirmarlos reemplaza mi evidencia activa y conserva las versiones anteriores.": [
+    "Revisé estos hechos. Confirmarlos reemplaza mi evidencia activa y conserva las versiones anteriores.",
+    "I reviewed these facts. Confirming replaces my active résumé facts and preserves older versions."
+  ],
+  "Save your corrections before confirming.": [
+    "Guarda las correcciones antes de confirmar.",
+    "Save your corrections before confirming."
+  ],
+  "Guarda las correcciones antes de confirmar.": [
+    "Guarda las correcciones antes de confirmar.",
+    "Save your corrections before confirming."
+  ],
+  "Upload résumé": [
+    "Subir currículum",
+    "Upload résumé"
+  ],
+  "Subir currículum": [
+    "Subir currículum",
+    "Upload résumé"
+  ],
+  "Confirm résumé": [
+    "Confirmar currículum",
+    "Confirm résumé"
+  ],
+  "Confirmar currículum": [
+    "Confirmar currículum",
+    "Confirm résumé"
+  ],
+  "Save corrections": [
+    "Guardar correcciones",
+    "Save corrections"
+  ],
+  "Guardar correcciones": [
+    "Guardar correcciones",
+    "Save corrections"
+  ],
+  "Confirming…": [
+    "Confirmando…",
+    "Confirming…"
+  ],
+  "Confirmando…": [
+    "Confirmando…",
+    "Confirming…"
+  ],
+  "Cancelling…": [
+    "Cancelando…",
+    "Cancelling…"
+  ],
+  "Cancelando…": [
+    "Cancelando…",
+    "Cancelling…"
+  ],
+  "Retrying…": [
+    "Reintentando…",
+    "Retrying…"
+  ],
+  "Reintentando…": [
+    "Reintentando…",
+    "Retrying…"
+  ],
+  "Uploading…": [
+    "Subiendo…",
+    "Uploading…"
+  ],
+  "Subiendo…": [
+    "Subiendo…",
+    "Uploading…"
+  ],
+  "PRIVACY & DATA CONTROL": [
+    "PRIVACIDAD Y CONTROL DE DATOS",
+    "PRIVACY & DATA CONTROL"
+  ],
+  "PRIVACIDAD Y CONTROL DE DATOS": [
+    "PRIVACIDAD Y CONTROL DE DATOS",
+    "PRIVACY & DATA CONTROL"
+  ],
+  "Delete my account": [
+    "Eliminar mi cuenta",
+    "Delete my account"
+  ],
+  "Eliminar mi cuenta": [
+    "Eliminar mi cuenta",
+    "Delete my account"
+  ],
+  "Current password": [
+    "Contraseña actual",
+    "Current password"
+  ],
+  "Contraseña actual": [
+    "Contraseña actual",
+    "Current password"
+  ],
+  "Cancel": [
+    "Cancelar",
+    "Cancel"
+  ],
+  "Cancelar": [
+    "Cancelar",
+    "Cancel"
+  ],
+  "Deleting…": [
+    "Eliminando…",
+    "Deleting…"
+  ],
+  "Eliminando…": [
+    "Eliminando…",
+    "Deleting…"
+  ],
+  "Permanently delete account": [
+    "Eliminar cuenta permanentemente",
+    "Permanently delete account"
+  ],
+  "Eliminar cuenta permanentemente": [
+    "Eliminar cuenta permanentemente",
+    "Permanently delete account"
+  ],
+  "Loading your workspace…": [
+    "Cargando tu espacio…",
+    "Loading your workspace…"
+  ],
+  "Cargando tu espacio…": [
+    "Cargando tu espacio…",
+    "Loading your workspace…"
+  ],
+  "Try again": [
+    "Reintentar",
+    "Try again"
+  ],
+  "Could not secure the form. Please retry.": [
+    "No pudimos proteger el formulario. Intenta de nuevo.",
+    "Could not secure the form. Please retry."
+  ],
+  "No pudimos proteger el formulario. Intenta de nuevo.": [
+    "No pudimos proteger el formulario. Intenta de nuevo.",
+    "Could not secure the form. Please retry."
+  ],
+  "Request failed. Please retry.": [
+    "La solicitud falló. Intenta de nuevo.",
+    "Request failed. Please retry."
+  ],
+  "La solicitud falló. Intenta de nuevo.": [
+    "La solicitud falló. Intenta de nuevo.",
+    "Request failed. Please retry."
+  ],
+  "Loading saved jobs…": [
+    "Cargando ofertas guardadas…",
+    "Loading saved jobs…"
+  ],
+  "Cargando ofertas guardadas…": [
+    "Cargando ofertas guardadas…",
+    "Loading saved jobs…"
+  ],
+  "Loading your professional profile…": [
+    "Cargando tu perfil profesional…",
+    "Loading your professional profile…"
+  ],
+  "Cargando tu perfil profesional…": [
+    "Cargando tu perfil profesional…",
+    "Loading your professional profile…"
+  ],
+  "Loading your résumés…": [
+    "Cargando tus currículums…",
+    "Loading your résumés…"
+  ],
+  "Cargando tus currículums…": [
+    "Cargando tus currículums…",
+    "Loading your résumés…"
+  ],
+  "Loading extracted requirements…": [
+    "Cargando requisitos extraídos…",
+    "Loading extracted requirements…"
+  ],
+  "Cargando requisitos extraídos…": [
+    "Cargando requisitos extraídos…",
+    "Loading extracted requirements…"
+  ],
+  "Loading application tracking…": [
+    "Cargando seguimiento…",
+    "Loading application tracking…"
+  ],
+  "Cargando seguimiento…": [
+    "Cargando seguimiento…",
+    "Loading application tracking…"
+  ],
+  "Loading your résumé…": [
+    "Cargando tu currículum…",
+    "Loading your résumé…"
+  ],
+  "Cargando tu currículum…": [
+    "Cargando tu currículum…",
+    "Loading your résumé…"
+  ],
+  "Loading extraction…": [
+    "Cargando extracción…",
+    "Loading extraction…"
+  ],
+  "Cargando extracción…": [
+    "Cargando extracción…",
+    "Loading extraction…"
+  ],
+  "Required": [
+    "Obligatorio",
+    "Required"
+  ],
+  "Obligatorio": [
+    "Obligatorio",
+    "Required"
+  ],
+  "Preferred": [
+    "Deseable",
+    "Preferred"
+  ],
+  "Deseable": [
+    "Deseable",
+    "Preferred"
+  ],
+  "Unspecified": [
+    "Sin especificar",
+    "Unspecified"
+  ],
+  "Sin especificar": [
+    "Sin especificar",
+    "Unspecified"
+  ],
+  "Critical": [
+    "Crítica",
+    "Critical"
+  ],
+  "Crítica": [
+    "Crítica",
+    "Critical"
+  ],
+  "High": [
+    "Alta",
+    "High"
+  ],
+  "Alta": [
+    "Alta",
+    "High"
+  ],
+  "Medium": [
+    "Media",
+    "Medium"
+  ],
+  "Media": [
+    "Media",
+    "Medium"
+  ],
+  "Low": [
+    "Baja",
+    "Low"
+  ],
+  "Baja": [
+    "Baja",
+    "Low"
+  ],
+  "None": [
+    "Ninguna",
+    "None"
+  ],
+  "Ninguna": [
+    "Ninguna",
+    "None"
+  ],
+  "AnyOf": [
+    "Cualquiera",
+    "AnyOf"
+  ],
+  "Cualquiera": [
+    "Cualquiera",
+    "AnyOf"
+  ],
+  "AllOf": [
+    "Todos",
+    "AllOf"
+  ],
+  "Todos": [
+    "Todos",
+    "AllOf"
+  ],
+  "Saved": [
+    "Guardada",
+    "Saved"
+  ],
+  "Guardada": [
+    "Guardada",
+    "Saved"
+  ],
+  "Preparing": [
+    "Preparando",
+    "Preparing"
+  ],
+  "Preparando": [
+    "Preparando",
+    "Preparing"
+  ],
+  "Applied": [
+    "Aplicada",
+    "Applied"
+  ],
+  "Aplicada": [
+    "Aplicada",
+    "Applied"
+  ],
+  "Interviewing": [
+    "Entrevistas",
+    "Interviewing"
+  ],
+  "Entrevistas": [
+    "Entrevistas",
+    "Interviewing"
+  ],
+  "Offer": [
+    "Oferta recibida",
+    "Offer"
+  ],
+  "Oferta recibida": [
+    "Oferta recibida",
+    "Offer"
+  ],
+  "Rejected": [
+    "Rechazada",
+    "Rejected"
+  ],
+  "Rechazada": [
+    "Rechazada",
+    "Rejected"
+  ],
+  "Withdrawn": [
+    "Retirada",
+    "Withdrawn"
+  ],
+  "Retirada": [
+    "Retirada",
+    "Withdrawn"
+  ],
+  "Open": [
+    "Pendiente",
+    "Open"
+  ],
+  "Pendiente": [
+    "Pendiente",
+    "Pending"
+  ],
+  "InProgress": [
+    "En curso",
+    "InProgress"
+  ],
+  "En curso": [
+    "En curso",
+    "InProgress"
+  ],
+  "Completed": [
+    "Completado",
+    "Completed"
+  ],
+  "Completado": [
+    "Completado",
+    "Completed"
+  ],
+  "Dismissed": [
+    "Descartada",
+    "Dismissed"
+  ],
+  "Descartada": [
+    "Descartada",
+    "Dismissed"
+  ],
+  "Pending": [
+    "Pendiente",
+    "Pending"
+  ],
+  "Processing": [
+    "En proceso",
+    "Processing"
+  ],
+  "En proceso": [
+    "En proceso",
+    "Processing"
+  ],
+  "PartiallyCompleted": [
+    "Completado parcialmente",
+    "PartiallyCompleted"
+  ],
+  "Completado parcialmente": [
+    "Completado parcialmente",
+    "PartiallyCompleted"
+  ],
+  "Failed": [
+    "Fallido",
+    "Failed"
+  ],
+  "Fallido": [
+    "Fallido",
+    "Failed"
+  ],
+  "Cancelled": [
+    "Cancelado",
+    "Cancelled"
+  ],
+  "Cancelado": [
+    "Cancelado",
+    "Cancelled"
+  ],
+  "NeverScanned": [
+    "Sin analizar",
+    "NeverScanned"
+  ],
+  "Sin analizar": [
+    "Sin analizar",
+    "NeverScanned"
+  ],
+  "FailedRetriable": [
+    "Fallo con reintento",
+    "FailedRetriable"
+  ],
+  "Fallo con reintento": [
+    "Fallo con reintento",
+    "FailedRetriable"
+  ],
+  "Confirmed": [
+    "Confirmado",
+    "Confirmed"
+  ],
+  "Confirmado": [
+    "Confirmado",
+    "Confirmed"
+  ],
+  "ReadyForReview": [
+    "Lista para revisar",
+    "ReadyForReview"
+  ],
+  "Strong": [
+    "Fuerte",
+    "Strong"
+  ],
+  "Fuerte": [
+    "Fuerte",
+    "Strong"
+  ],
+  "Moderate": [
+    "Moderado",
+    "Moderate"
+  ],
+  "Moderado": [
+    "Moderado",
+    "Moderate"
+  ],
+  "Weak": [
+    "Débil",
+    "Weak"
+  ],
+  "Débil": [
+    "Débil",
+    "Weak"
+  ],
+  "Missing": [
+    "Falta evidencia",
+    "Missing"
+  ],
+  "Falta evidencia": [
+    "Falta evidencia",
+    "Missing"
+  ],
+  "Uncertain": [
+    "Incierto",
+    "Uncertain"
+  ],
+  "Incierto": [
+    "Incierto",
+    "Uncertain"
+  ],
+  "NotEvaluated": [
+    "No evaluado",
+    "NotEvaluated"
+  ],
+  "No evaluado": [
+    "No evaluado",
+    "NotEvaluated"
+  ],
+  "Complete": [
+    "Completo",
+    "Complete"
+  ],
+  "Completo": [
+    "Completo",
+    "Complete"
+  ],
+  "CoverageWarning": [
+    "Cobertura parcial",
+    "CoverageWarning"
+  ],
+  "Cobertura parcial": [
+    "Cobertura parcial",
+    "CoverageWarning"
+  ],
+  "Experience": [
+    "Experiencia",
+    "Experience"
+  ],
+  "Experiencia": [
+    "Experiencia",
+    "ExperienceStatement"
+  ],
+  "Education": [
+    "Formación",
+    "Education"
+  ],
+  "Project": [
+    "Proyecto",
+    "Project"
+  ],
+  "Proyecto": [
+    "Proyecto",
+    "ProjectStatement"
+  ],
+  "Credential": [
+    "Credencial",
+    "Credential"
+  ],
+  "Credencial": [
+    "Credencial",
+    "Credential"
+  ],
+  "SkillsSection": [
+    "Sección de habilidades",
+    "SkillsSection"
+  ],
+  "Sección de habilidades": [
+    "Sección de habilidades",
+    "SkillsSection"
+  ],
+  "ExperienceStatement": [
+    "Experiencia",
+    "ExperienceStatement"
+  ],
+  "ProjectStatement": [
+    "Proyecto",
+    "ProjectStatement"
+  ],
+  "Certification": [
+    "Certificación",
+    "Certification"
+  ],
+  "Certificación": [
+    "Certificación",
+    "Certification"
+  ],
+  "Other": [
+    "Otro",
+    "Other"
+  ],
+  "Otro": [
+    "Otro",
+    "Other"
+  ],
+  "Technical skills": [
+    "Habilidades técnicas",
+    "Technical skills"
+  ],
+  "Habilidades técnicas": [
+    "Habilidades técnicas",
+    "Technical skills"
+  ],
+  "Education & credentials": [
+    "Formación y credenciales",
+    "Education & credentials"
+  ],
+  "Formación y credenciales": [
+    "Formación y credenciales",
+    "EducationCredential"
+  ],
+  "Behavioral evidence": [
+    "Evidencia de comportamiento",
+    "Behavioral evidence"
+  ],
+  "Evidencia de comportamiento": [
+    "Evidencia de comportamiento",
+    "Behavioral evidence"
+  ],
+  "Context only": [
+    "Solo contexto",
+    "Context only"
+  ],
+  "Solo contexto": [
+    "Solo contexto",
+    "Context only"
+  ],
+  "Your next step": [
+    "Tu siguiente paso",
+    "Your next step"
+  ],
+  "Tu siguiente paso": [
+    "Tu siguiente paso",
+    "Your next step"
+  ],
+  "Your work, with context.": [
+    "Tu trabajo, con contexto.",
+    "Your work, with context."
+  ],
+  "Tu trabajo, con contexto.": [
+    "Tu trabajo, con contexto.",
+    "Your work, with context."
+  ],
+  "How it works": [
+    "Cómo funciona",
+    "How it works"
+  ],
+  "Cómo funciona": [
+    "Cómo funciona",
+    "How it works"
+  ],
+  "Your evidence": [
+    "Tu evidencia",
+    "Your evidence"
+  ],
+  "Tu evidencia": [
+    "Tu evidencia",
+    "Your evidence"
+  ],
+  "Privacy": [
+    "Privacidad",
+    "Privacy"
+  ],
+  "Privacidad": [
+    "Privacidad",
+    "Privacy"
+  ],
+  "My workspace": [
+    "Mi espacio",
+    "My workspace"
+  ],
+  "Mi espacio": [
+    "Mi espacio",
+    "My workspace"
+  ],
+  "Opportunities": [
+    "Oportunidades",
+    "Opportunities"
+  ],
+  "Oportunidades": [
+    "Oportunidades",
+    "Opportunities"
+  ],
+  "Evidence": [
+    "Evidencia",
+    "Evidence"
+  ],
+  "Evidencia": [
+    "Evidencia",
+    "Evidence"
+  ],
+  "History": [
+    "Historial",
+    "History"
+  ],
+  "Historial": [
+    "Historial",
+    "History"
+  ],
+  "Settings": [
+    "Configuración",
+    "Settings"
+  ],
+  "Configuración": [
+    "Configuración",
+    "Settings"
+  ],
+  "Sign out": [
+    "Salir",
+    "Sign out"
+  ],
+  "Salir": [
+    "Salir",
+    "Sign out"
+  ],
+  "Get started ↗": [
+    "Empezar ↗",
+    "Get started ↗"
+  ],
+  "Empezar ↗": [
+    "Empezar ↗",
+    "Get started ↗"
+  ],
+  "Skip to content": [
+    "Saltar al contenido",
+    "Skip to content"
+  ],
+  "Saltar al contenido": [
+    "Saltar al contenido",
+    "Skip to content"
+  ],
+  "Open my profile": [
+    "Abrir mi perfil",
+    "Open my profile"
+  ],
+  "Abrir mi perfil": [
+    "Abrir mi perfil",
+    "Open my profile"
+  ],
+  "Profile": [
+    "Perfil",
+    "Profile"
+  ],
+  "Perfil": [
+    "Perfil",
+    "Profile"
+  ],
+  "Sources": [
+    "Tus fuentes",
+    "Sources"
+  ],
+  "Tus fuentes": [
+    "Tus fuentes",
+    "Sources"
+  ],
+  "Access": [
+    "Acceso",
+    "Access"
+  ],
+  "Acceso": [
+    "Acceso",
+    "Access"
+  ],
+  "Registration": [
+    "Registro",
+    "Registration"
+  ],
+  "Registro": [
+    "Registro",
+    "Registration"
+  ],
+  "Your workspace": [
+    "Tu espacio",
+    "Your workspace"
+  ],
+  "Tu espacio": [
+    "Tu espacio",
+    "Your workspace"
+  ],
+  "YOUR TALENT. WITH EVIDENCE.": [
+    "TU TALENTO. CON EVIDENCIA.",
+    "YOUR TALENT. WITH EVIDENCE."
+  ],
+  "TU TALENTO. CON EVIDENCIA.": [
+    "TU TALENTO. CON EVIDENCIA.",
+    "YOUR TALENT. WITH EVIDENCE."
+  ],
+  "Tu próximo paso": [
+    "Tu próximo paso",
+    "Your next step"
+  ],
+  "starts with what": [
+    "empieza con lo",
+    "starts with what"
+  ],
+  "empieza con lo": [
+    "empieza con lo",
+    "starts with what"
+  ],
+  "you have already built.": [
+    "que ya construiste.",
+    "you have already built."
+  ],
+  "que ya construiste.": [
+    "que ya construiste.",
+    "you have already built."
+  ],
+  "Connect your résumé and GitHub. Understand how you fit the opportunity that interests you.": [
+    "Conecta tu currículum y GitHub. Entiende cómo encajas en la oportunidad que te interesa.",
+    "Connect your résumé and GitHub. Understand how you fit the opportunity that interests you."
+  ],
+  "Conecta tu currículum y GitHub. Entiende cómo encajas en la oportunidad que te interesa.": [
+    "Conecta tu currículum y GitHub. Entiende cómo encajas en la oportunidad que te interesa.",
+    "Connect your résumé and GitHub. Understand how you fit the opportunity that interests you."
+  ],
+  "Build my profile ↗": [
+    "Construir mi perfil ↗",
+    "Build my profile ↗"
+  ],
+  "Construir mi perfil ↗": [
+    "Construir mi perfil ↗",
+    "Build my profile ↗"
+  ],
+  "You choose what to share. The result informs you; the decision is yours.": [
+    "Tú eliges qué compartir. El resultado te orienta; la decisión es tuya.",
+    "You choose what to share. The result informs you; the decision is yours."
+  ],
+  "Tú eliges qué compartir. El resultado te orienta; la decisión es tuya.": [
+    "Tú eliges qué compartir. El resultado te orienta; la decisión es tuya.",
+    "You choose what to share. The result informs you; the decision is yours."
+  ],
+  "Your résumé": [
+    "Tu currículum",
+    "Your résumé"
+  ],
+  "Tu currículum": [
+    "Tu currículum",
+    "Your résumé"
+  ],
+  "What you know and have done.": [
+    "Lo que sabes y has hecho.",
+    "What you know and have done."
+  ],
+  "Lo que sabes y has hecho.": [
+    "Lo que sabes y has hecho.",
+    "What you know and have done."
+  ],
+  "Your projects": [
+    "Tus proyectos",
+    "Your projects"
+  ],
+  "Tus proyectos": [
+    "Tus proyectos",
+    "Your projects"
+  ],
+  "What your code supports.": [
+    "Lo que respalda tu código.",
+    "What your code supports."
+  ],
+  "Lo que respalda tu código.": [
+    "Lo que respalda tu código.",
+    "What your code supports."
+  ],
+  "An opportunity with context.": [
+    "Una oportunidad con contexto.",
+    "An opportunity with context."
+  ],
+  "Una oportunidad con contexto.": [
+    "Una oportunidad con contexto.",
+    "An opportunity with context."
+  ],
+  "Fewer doubts.": [
+    "Menos dudas.",
+    "Fewer doubts."
+  ],
+  "Menos dudas.": [
+    "Menos dudas.",
+    "Fewer doubts."
+  ],
+  "More clarity to move forward.": [
+    "Más claridad para avanzar.",
+    "More clarity to move forward."
+  ],
+  "Más claridad para avanzar.": [
+    "Más claridad para avanzar.",
+    "More clarity to move forward."
+  ],
+  "Your code tells a story too.": [
+    "Tu código también habla.",
+    "Your code tells a story too."
+  ],
+  "Tu código también habla.": [
+    "Tu código también habla.",
+    "Your code tells a story too."
+  ],
+  "Connect your selected projects with skills you can explain.": [
+    "Relaciona tus proyectos seleccionados con habilidades que puedes explicar.",
+    "Connect your selected projects with skills you can explain."
+  ],
+  "Relaciona tus proyectos seleccionados con habilidades que puedes explicar.": [
+    "Relaciona tus proyectos seleccionados con habilidades que puedes explicar.",
+    "Connect your selected projects with skills you can explain."
+  ],
+  "Explore GitHub connection": [
+    "Explorar conexión GitHub",
+    "Explore GitHub connection"
+  ],
+  "Explorar conexión GitHub": [
+    "Explorar conexión GitHub",
+    "Explore GitHub connection"
+  ],
+  "Your experience, organized.": [
+    "Tu experiencia, en orden.",
+    "Your experience, organized."
+  ],
+  "Tu experiencia, en orden.": [
+    "Tu experiencia, en orden.",
+    "Your experience, organized."
+  ],
+  "Review what we extract from your résumé before adding it to your profile.": [
+    "Revisa lo que extraemos de tu currículum antes de incorporarlo a tu perfil.",
+    "Review what we extract from your résumé before adding it to your profile."
+  ],
+  "Revisa lo que extraemos de tu currículum antes de incorporarlo a tu perfil.": [
+    "Revisa lo que extraemos de tu currículum antes de incorporarlo a tu perfil.",
+    "Review what we extract from your résumé before adding it to your profile."
+  ],
+  "See how it works": [
+    "Ver cómo funciona",
+    "See how it works"
+  ],
+  "Ver cómo funciona": [
+    "Ver cómo funciona",
+    "See how it works"
+  ],
+  "A match you can understand.": [
+    "Un match que puedes entender.",
+    "A match you can understand."
+  ],
+  "Un match que puedes entender.": [
+    "Un match que puedes entender.",
+    "A match you can understand."
+  ],
+  "Strengths, gaps and requirements without enough evidence yet.": [
+    "Fortalezas, brechas y requisitos que aún no tienen suficiente evidencia.",
+    "Strengths, gaps and requirements without enough evidence yet."
+  ],
+  "Fortalezas, brechas y requisitos que aún no tienen suficiente evidencia.": [
+    "Fortalezas, brechas y requisitos que aún no tienen suficiente evidencia.",
+    "Strengths, gaps and requirements without enough evidence yet."
+  ],
+  "Explore my opportunities": [
+    "Explorar mis oportunidades",
+    "Explore my opportunities"
+  ],
+  "Explorar mis oportunidades": [
+    "Explorar mis oportunidades",
+    "Explore my opportunities"
+  ],
+  "Your path. Your permissions.": [
+    "Tu camino. Tus permisos.",
+    "Your path. Your permissions."
+  ],
+  "Tu camino. Tus permisos.": [
+    "Tu camino. Tus permisos.",
+    "Your path. Your permissions."
+  ],
+  "Choose repositories and control when to connect, revoke or delete your data.": [
+    "Elige repositorios y controla cuándo conectar, revocar o eliminar tus datos.",
+    "Choose repositories and control when to connect, revoke or delete your data."
+  ],
+  "Elige repositorios y controla cuándo conectar, revocar o eliminar tus datos.": [
+    "Elige repositorios y controla cuándo conectar, revocar o eliminar tus datos.",
+    "Choose repositories and control when to connect, revoke or delete your data."
+  ],
+  "Learn about privacy": [
+    "Conocer la privacidad",
+    "Learn about privacy"
+  ],
+  "Conocer la privacidad": [
+    "Conocer la privacidad",
+    "Learn about privacy"
+  ],
+  "From your work to your next opportunity.": [
+    "De tu trabajo a tu siguiente oportunidad.",
+    "From your work to your next opportunity."
+  ],
+  "De tu trabajo a tu siguiente oportunidad.": [
+    "De tu trabajo a tu siguiente oportunidad.",
+    "From your work to your next opportunity."
+  ],
+  "Gather your evidence.": [
+    "Reúne tu evidencia.",
+    "Gather your evidence."
+  ],
+  "Reúne tu evidencia.": [
+    "Reúne tu evidencia.",
+    "Gather your evidence."
+  ],
+  "Your résumé and projects, selected by you.": [
+    "Currículum y proyectos que tú seleccionas.",
+    "Your résumé and projects, selected by you."
+  ],
+  "Currículum y proyectos que tú seleccionas.": [
+    "Currículum y proyectos que tú seleccionas.",
+    "Your résumé and projects, selected by you."
+  ],
+  "Choose an opportunity.": [
+    "Elige una oportunidad.",
+    "Choose an opportunity."
+  ],
+  "Elige una oportunidad.": [
+    "Elige una oportunidad.",
+    "Choose an opportunity."
+  ],
+  "Save the description of a role that interests you.": [
+    "Guarda la descripción de la oferta que te interesa.",
+    "Save the description of a role that interests you."
+  ],
+  "Guarda la descripción de la oferta que te interesa.": [
+    "Guarda la descripción de la oferta que te interesa.",
+    "Save the description of a role that interests you."
+  ],
+  "Decide with context.": [
+    "Decide con contexto.",
+    "Decide with context."
+  ],
+  "Decide con contexto.": [
+    "Decide con contexto.",
+    "Decide with context."
+  ],
+  "Review the match and choose whether to apply.": [
+    "Revisa el match y elige si quieres aplicar.",
+    "Review the match and choose whether to apply."
+  ],
+  "Revisa el match y elige si quieres aplicar.": [
+    "Revisa el match y elige si quieres aplicar.",
+    "Review the match and choose whether to apply."
+  ],
+  "The next step is yours.": [
+    "El siguiente paso es tuyo.",
+    "The next step is yours."
+  ],
+  "El siguiente paso es tuyo.": [
+    "El siguiente paso es tuyo.",
+    "The next step is yours."
+  ],
+  "Start my journey ↗": [
+    "Empezar mi camino ↗",
+    "Start my journey ↗"
+  ],
+  "Empezar mi camino ↗": [
+    "Empezar mi camino ↗",
+    "Start my journey ↗"
+  ],
+  "Will my application be submitted?": [
+    "¿Se envía mi candidatura?",
+    "Will my application be submitted?"
+  ],
+  "¿Se envía mi candidatura?": [
+    "¿Se envía mi candidatura?",
+    "Will my application be submitted?"
+  ],
+  "You decide whether to apply and complete your application on the employer’s site.": [
+    "Tú decides si aplicar y completas la solicitud en el sitio del empleador.",
+    "You decide whether to apply and complete your application on the employer’s site."
+  ],
+  "Tú decides si aplicar y completas la solicitud en el sitio del empleador.": [
+    "Tú decides si aplicar y completas la solicitud en el sitio del empleador.",
+    "You decide whether to apply and complete your application on the employer’s site."
+  ],
+  "Does a low result stop me from applying?": [
+    "¿Un resultado bajo me impide aplicar?",
+    "Does a low result stop me from applying?"
+  ],
+  "¿Un resultado bajo me impide aplicar?": [
+    "¿Un resultado bajo me impide aplicar?",
+    "Does a low result stop me from applying?"
+  ],
+  "You can apply with any result. The comparison describes the available evidence.": [
+    "Puedes aplicar con cualquier resultado. La comparación describe la evidencia disponible.",
+    "You can apply with any result. The comparison describes the available evidence."
+  ],
+  "Puedes aplicar con cualquier resultado. La comparación describe la evidencia disponible.": [
+    "Puedes aplicar con cualquier resultado. La comparación describe la evidencia disponible.",
+    "You can apply with any result. The comparison describes the available evidence."
+  ],
+  "Get started": [
+    "Empieza",
+    "Get started"
+  ],
+  "Empieza": [
+    "Empieza",
+    "Get started"
+  ],
+  "with you.": [
+    "por ti.",
+    "with you."
+  ],
+  "por ti.": [
+    "por ti.",
+    "with you."
+  ],
+  "Welcome back to": [
+    "Vuelve a",
+    "Welcome back to"
+  ],
+  "Vuelve a": [
+    "Vuelve a",
+    "Welcome back to"
+  ],
+  "your path.": [
+    "tu camino.",
+    "your path."
+  ],
+  "tu camino.": [
+    "tu camino.",
+    "your path."
+  ],
+  "Your story": [
+    "Tu historia",
+    "Your story"
+  ],
+  "Tu historia": [
+    "Tu historia",
+    "Your story"
+  ],
+  "has a future.": [
+    "tiene futuro.",
+    "has a future."
+  ],
+  "tiene futuro.": [
+    "tiene futuro.",
+    "has a future."
+  ],
+  "What you did.": [
+    "Lo que hiciste.",
+    "What you did."
+  ],
+  "Lo que hiciste.": [
+    "Lo que hiciste.",
+    "What you did."
+  ],
+  "What comes next.": [
+    "Lo que viene.",
+    "What comes next."
+  ],
+  "Lo que viene.": [
+    "Lo que viene.",
+    "What comes next."
+  ],
+  "First, your account. Then, your projects and résumé. One step at a time.": [
+    "Primero, tu cuenta. Después, tus proyectos y tu currículum. Un paso a la vez.",
+    "First, your account. Then, your projects and résumé. One step at a time."
+  ],
+  "Primero, tu cuenta. Después, tus proyectos y tu currículum. Un paso a la vez.": [
+    "Primero, tu cuenta. Después, tus proyectos y tu currículum. Un paso a la vez.",
+    "First, your account. Then, your projects and résumé. One step at a time."
+  ],
+  "Your work, with context. Your information, under your control.": [
+    "Tu trabajo, con contexto. Tu información, bajo tu control.",
+    "Your work, with context. Your information, under your control."
+  ],
+  "Tu trabajo, con contexto. Tu información, bajo tu control.": [
+    "Tu trabajo, con contexto. Tu información, bajo tu control.",
+    "Your work, with context. Your information, under your control."
+  ],
+  "Already have an account?": [
+    "¿Ya tienes una cuenta?",
+    "Already have an account?"
+  ],
+  "¿Ya tienes una cuenta?": [
+    "¿Ya tienes una cuenta?",
+    "Already have an account?"
+  ],
+  "Is this your first visit?": [
+    "¿Es tu primera vez?",
+    "Is this your first visit?"
+  ],
+  "¿Es tu primera vez?": [
+    "¿Es tu primera vez?",
+    "Is this your first visit?"
+  ],
+  "Create an account": [
+    "Crear cuenta",
+    "Create an account"
+  ],
+  "Your next opportunity starts with what you have already built.": [
+    "Tu próxima oportunidad empieza con lo que ya construiste.",
+    "Your next opportunity starts with what you have already built."
+  ],
+  "Tu próxima oportunidad empieza con lo que ya construiste.": [
+    "Tu próxima oportunidad empieza con lo que ya construiste.",
+    "Your next opportunity starts with what you have already built."
+  ],
+  "Sign in and keep building your next opportunity.": [
+    "Entra a tu espacio y sigue construyendo tu próxima oportunidad.",
+    "Sign in and keep building your next opportunity."
+  ],
+  "Entra a tu espacio y sigue construyendo tu próxima oportunidad.": [
+    "Entra a tu espacio y sigue construyendo tu próxima oportunidad.",
+    "Sign in and keep building your next opportunity."
+  ],
+  "Show": [
+    "Mostrar",
+    "Show"
+  ],
+  "Mostrar": [
+    "Mostrar",
+    "Show"
+  ],
+  "Hide": [
+    "Ocultar",
+    "Hide"
+  ],
+  "Ocultar": [
+    "Ocultar",
+    "Hide"
+  ],
+  "Passwords do not match.": [
+    "Las contraseñas no coinciden.",
+    "Passwords do not match."
+  ],
+  "Las contraseñas no coinciden.": [
+    "Las contraseñas no coinciden.",
+    "Passwords do not match."
+  ],
+  "Review access and privacy": [
+    "Consultar acceso y privacidad",
+    "Review access and privacy"
+  ],
+  "Consultar acceso y privacidad": [
+    "Consultar acceso y privacidad",
+    "Review access and privacy"
+  ],
+  "Your journey, saved.": [
+    "Tu recorrido, guardado.",
+    "Your journey, saved."
+  ],
+  "Tu recorrido, guardado.": [
+    "Tu recorrido, guardado.",
+    "Your journey, saved."
+  ],
+  "Your account’s evaluations and comparisons, with their source versions.": [
+    "Evaluaciones y comparaciones de tu cuenta, con sus versiones de origen.",
+    "Your account’s evaluations and comparisons, with their source versions."
+  ],
+  "Evaluaciones y comparaciones de tu cuenta, con sus versiones de origen.": [
+    "Evaluaciones y comparaciones de tu cuenta, con sus versiones de origen.",
+    "Your account’s evaluations and comparisons, with their source versions."
+  ],
+  "Evaluations": [
+    "Evaluaciones",
+    "Evaluations"
+  ],
+  "Evaluaciones": [
+    "Evaluaciones",
+    "Evaluations"
+  ],
+  "View details ↗": [
+    "Ver detalle ↗",
+    "View details ↗"
+  ],
+  "Ver detalle ↗": [
+    "Ver detalle ↗",
+    "View details ↗"
+  ],
+  "Your journey starts here.": [
+    "Tu recorrido comienza aquí.",
+    "Your journey starts here."
+  ],
+  "Tu recorrido comienza aquí.": [
+    "Tu recorrido comienza aquí.",
+    "Your journey starts here."
+  ],
+  "Your source analyses and matches will appear here.": [
+    "Cuando analices tus fuentes o calcules un match, aparecerán aquí.",
+    "Your source analyses and matches will appear here."
+  ],
+  "Cuando analices tus fuentes o calcules un match, aparecerán aquí.": [
+    "Cuando analices tus fuentes o calcules un match, aparecerán aquí.",
+    "Your source analyses and matches will appear here."
+  ],
+  "Connect my sources ↗": [
+    "Conectar mis fuentes ↗",
+    "Connect my sources ↗"
+  ],
+  "Conectar mis fuentes ↗": [
+    "Conectar mis fuentes ↗",
+    "Connect my sources ↗"
+  ],
+  "Load more": [
+    "Cargar más",
+    "Load more"
+  ],
+  "Cargar más": [
+    "Cargar más",
+    "Load more"
+  ],
+  "Could not load the next page.": [
+    "No se pudo cargar la siguiente página.",
+    "Could not load the next page."
+  ],
+  "No se pudo cargar la siguiente página.": [
+    "No se pudo cargar la siguiente página.",
+    "Could not load the next page."
+  ],
+  "Untitled opportunity": [
+    "Oferta sin título",
+    "Untitled opportunity"
+  ],
+  "Résumé analysis": [
+    "Análisis de currículum",
+    "Résumé analysis"
+  ],
+  "Análisis de currículum": [
+    "Análisis de currículum",
+    "Résumé analysis"
+  ],
+  "GitHub analysis": [
+    "Análisis de GitHub",
+    "GitHub analysis"
+  ],
+  "Análisis de GitHub": [
+    "Análisis de GitHub",
+    "GitHub analysis"
+  ],
+  "Job analysis": [
+    "Análisis de oferta",
+    "Job analysis"
+  ],
+  "Análisis de oferta": [
+    "Análisis de oferta",
+    "Job analysis"
+  ],
+  "Limited result": [
+    "Resultado limitado",
+    "Limited result"
+  ],
+  "Resultado limitado": [
+    "Resultado limitado",
+    "Limited result"
+  ],
+  "Add a job +": [
+    "Agregar oferta +",
+    "Add a job +"
+  ],
+  "Agregar oferta +": [
+    "Agregar oferta +",
+    "Add a job +"
+  ],
+  "Saved opportunities": [
+    "Oportunidades guardadas",
+    "Saved opportunities"
+  ],
+  "Oportunidades guardadas": [
+    "Oportunidades guardadas",
+    "Saved opportunities"
+  ],
+  "View all ↗": [
+    "Ver todas ↗",
+    "View all ↗"
+  ],
+  "Ver todas ↗": [
+    "Ver todas ↗",
+    "View all ↗"
+  ],
+  "Save your first job to compare your evidence.": [
+    "Guarda tu primera oferta para comparar tu evidencia.",
+    "Save your first job to compare your evidence."
+  ],
+  "Guarda tu primera oferta para comparar tu evidencia.": [
+    "Guarda tu primera oferta para comparar tu evidencia.",
+    "Save your first job to compare your evidence."
+  ],
+  "Add a job ↗": [
+    "Agregar oferta ↗",
+    "Add a job ↗"
+  ],
+  "Agregar oferta ↗": [
+    "Agregar oferta ↗",
+    "Add a job ↗"
+  ],
+  "View match": [
+    "Ver match",
+    "View match"
+  ],
+  "Ver match": [
+    "Ver match",
+    "View match"
+  ],
+  "Continue": [
+    "Continuar",
+    "Continue"
+  ],
+  "Continuar": [
+    "Continuar",
+    "Continue"
+  ],
+  "Ready to compare": [
+    "Lista para comparar",
+    "Ready to compare"
+  ],
+  "Lista para comparar": [
+    "Lista para comparar",
+    "Ready to compare"
+  ],
+  "Review requirements": [
+    "Revisar requisitos",
+    "Review requirements"
+  ],
+  "Revisar requisitos": [
+    "Revisar requisitos",
+    "Review requirements"
+  ],
+  "Review analysis": [
+    "Revisar análisis",
+    "Review analysis"
+  ],
+  "Revisar análisis": [
+    "Revisar análisis",
+    "Review analysis"
+  ],
+  "GitHub signals.": [
+    "GitHub Signals.",
+    "GitHub signals."
+  ],
+  "GitHub Signals.": [
+    "GitHub Signals.",
+    "GitHub signals."
+  ],
+  "Connect GitHub to get signals. Historical evidence is not shown as active.": [
+    "Conecta GitHub para obtener señales. Las evidencias históricas no se presentan como activas.",
+    "Connect GitHub to get signals. Historical evidence is not shown as active."
+  ],
+  "Conecta GitHub para obtener señales. Las evidencias históricas no se presentan como activas.": [
+    "Conecta GitHub para obtener señales. Las evidencias históricas no se presentan como activas.",
+    "Connect GitHub to get signals. Historical evidence is not shown as active."
+  ],
+  "Revision:": [
+    "Revisión:",
+    "Revision:"
+  ],
+  "Revisión:": [
+    "Revisión:",
+    "Revision:"
+  ],
+  "Review evidence and selection ↗": [
+    "Revisar evidencia y selección ↗",
+    "Review evidence and selection ↗"
+  ],
+  "Revisar evidencia y selección ↗": [
+    "Revisar evidencia y selección ↗",
+    "Review evidence and selection ↗"
+  ],
+  "Select the repositories you want to analyze.": [
+    "Selecciona los repositorios que quieres analizar.",
+    "Select the repositories you want to analyze."
+  ],
+  "Selecciona los repositorios que quieres analizar.": [
+    "Selecciona los repositorios que quieres analizar.",
+    "Select the repositories you want to analyze."
+  ],
+  "Manage repositories ↗": [
+    "Gestionar repositorios ↗",
+    "Manage repositories ↗"
+  ],
+  "Gestionar repositorios ↗": [
+    "Gestionar repositorios ↗",
+    "Manage repositories ↗"
+  ],
+  "From résumé to evidence.": [
+    "Del CV a la evidencia.",
+    "From résumé to evidence."
+  ],
+  "Del CV a la evidencia.": [
+    "Del CV a la evidencia.",
+    "From résumé to evidence."
+  ],
+  "Declared skills and code signals retain their source. A résumé mention alone does not demonstrate skill proficiency.": [
+    "Las habilidades declaradas y las señales del código conservan su fuente. Una mención en el currículum no demuestra por sí sola el dominio de una habilidad.",
+    "Declared skills and code signals retain their source. A résumé mention alone does not demonstrate skill proficiency."
+  ],
+  "Las habilidades declaradas y las señales del código conservan su fuente. Una mención en el currículum no demuestra por sí sola el dominio de una habilidad.": [
+    "Las habilidades declaradas y las señales del código conservan su fuente. Una mención en el currículum no demuestra por sí sola el dominio de una habilidad.",
+    "Declared skills and code signals retain their source. A résumé mention alone does not demonstrate skill proficiency."
+  ],
+  "Your experience, with context.": [
+    "Tu experiencia, con contexto.",
+    "Your experience, with context."
+  ],
+  "Tu experiencia, con contexto.": [
+    "Tu experiencia, con contexto.",
+    "Your experience, with context."
+  ],
+  "Edit profile ↗": [
+    "Editar perfil ↗",
+    "Edit profile ↗"
+  ],
+  "Editar perfil ↗": [
+    "Editar perfil ↗",
+    "Edit profile ↗"
+  ],
+  "Review my sources ↗": [
+    "Revisar mis fuentes ↗",
+    "Review my sources ↗"
+  ],
+  "Revisar mis fuentes ↗": [
+    "Revisar mis fuentes ↗",
+    "Review my sources ↗"
+  ],
+  "Control my data ↗": [
+    "Controlar mis datos ↗",
+    "Control my data ↗"
+  ],
+  "Controlar mis datos ↗": [
+    "Controlar mis datos ↗",
+    "Control my data ↗"
+  ],
+  "What your sources say": [
+    "Lo que dicen tus fuentes",
+    "What your sources say"
+  ],
+  "Lo que dicen tus fuentes": [
+    "Lo que dicen tus fuentes",
+    "What your sources say"
+  ],
+  "Your strengths.": [
+    "Tus puntos fuertes.",
+    "Your strengths."
+  ],
+  "Tus puntos fuertes.": [
+    "Tus puntos fuertes.",
+    "Your strengths."
+  ],
+  "Signals with their source, not a proficiency certification.": [
+    "Señales con su fuente, no una certificación de dominio.",
+    "Signals with their source, not a proficiency certification."
+  ],
+  "Señales con su fuente, no una certificación de dominio.": [
+    "Señales con su fuente, no una certificación de dominio.",
+    "Signals with their source, not a proficiency certification."
+  ],
+  "Extraction confidence:": [
+    "Confianza de extracción:",
+    "Extraction confidence:"
+  ],
+  "Confianza de extracción:": [
+    "Confianza de extracción:",
+    "Extraction confidence:"
+  ],
+  "No active GitHub signals yet.": [
+    "Todavía no hay señales activas de GitHub.",
+    "No active GitHub signals yet."
+  ],
+  "Todavía no hay señales activas de GitHub.": [
+    "Todavía no hay señales activas de GitHub.",
+    "No active GitHub signals yet."
+  ],
+  "Résumé · version": [
+    "Currículum · versión",
+    "Résumé · version"
+  ],
+  "Currículum · versión": [
+    "Currículum · versión",
+    "Résumé · version"
+  ],
+  "Self-reported": [
+    "Declarado",
+    "Self-reported"
+  ],
+  "Declarado": [
+    "Declarado",
+    "Self-reported"
+  ],
+  "Confirm your résumé to review the declared skills.": [
+    "Confirma tu currículum para revisar las habilidades declaradas.",
+    "Confirm your résumé to review the declared skills."
+  ],
+  "Confirma tu currículum para revisar las habilidades declaradas.": [
+    "Confirma tu currículum para revisar las habilidades declaradas.",
+    "Confirm your résumé to review the declared skills."
+  ],
+  "Where you can grow.": [
+    "Dónde puedes crecer.",
+    "Where you can grow."
+  ],
+  "Dónde puedes crecer.": [
+    "Dónde puedes crecer.",
+    "Where you can grow."
+  ],
+  "Compare with a job ↗": [
+    "Comparar con una vacante ↗",
+    "Compare with a job ↗"
+  ],
+  "Comparar con una vacante ↗": [
+    "Comparar con una vacante ↗",
+    "Compare with a job ↗"
+  ],
+  "Your next step,": [
+    "Tu próximo paso,",
+    "Your next step,"
+  ],
+  "Tu próximo paso,": [
+    "Tu próximo paso,",
+    "Your next step,"
+  ],
+  "tailored to you.": [
+    "a tu medida.",
+    "tailored to you."
+  ],
+  "a tu medida.": [
+    "a tu medida.",
+    "tailored to you."
+  ],
+  "Once you calculate your first match, you can save the recommendations you want to work on here.": [
+    "Cuando calcules tu primer match, podrás guardar aquí las recomendaciones que quieres trabajar.",
+    "Once you calculate your first match, you can save the recommendations you want to work on here."
+  ],
+  "Cuando calcules tu primer match, podrás guardar aquí las recomendaciones que quieres trabajar.": [
+    "Cuando calcules tu primer match, podrás guardar aquí las recomendaciones que quieres trabajar.",
+    "Once you calculate your first match, you can save the recommendations you want to work on here."
+  ],
+  "Opportunities with context.": [
+    "Oportunidades con contexto.",
+    "Opportunities with context."
+  ],
+  "Oportunidades con contexto.": [
+    "Oportunidades con contexto.",
+    "Opportunities with context."
+  ],
+  "Your experience against what the role asks for. Review extracted requirements before comparing your evidence.": [
+    "Tu experiencia frente a lo que pide el puesto. Revisa los requisitos extraídos antes de comparar tus evidencias.",
+    "Your experience against what the role asks for. Review extracted requirements before comparing your evidence."
+  ],
+  "Tu experiencia frente a lo que pide el puesto. Revisa los requisitos extraídos antes de comparar tus evidencias.": [
+    "Tu experiencia frente a lo que pide el puesto. Revisa los requisitos extraídos antes de comparar tus evidencias.",
+    "Your experience against what the role asks for. Review extracted requirements before comparing your evidence."
+  ],
+  "Search saved jobs": [
+    "Buscar ofertas guardadas",
+    "Search saved jobs"
+  ],
+  "Buscar ofertas guardadas": [
+    "Buscar ofertas guardadas",
+    "Search saved jobs"
+  ],
+  "Role or company…": [
+    "Puesto o empresa…",
+    "Role or company…"
+  ],
+  "Puesto o empresa…": [
+    "Puesto o empresa…",
+    "Role or company…"
+  ],
+  "Review dossier ↗": [
+    "Revisar dossier ↗",
+    "Review dossier ↗"
+  ],
+  "Revisar dossier ↗": [
+    "Revisar dossier ↗",
+    "Review dossier ↗"
+  ],
+  "Original text → reviewed requirements → explainable comparison.": [
+    "Texto original → requisitos revisados → comparación explicable.",
+    "Original text → reviewed requirements → explainable comparison."
+  ],
+  "Texto original → requisitos revisados → comparación explicable.": [
+    "Texto original → requisitos revisados → comparación explicable.",
+    "Original text → reviewed requirements → explainable comparison."
+  ],
+  "Confidence describes the evidence support. It is not a hiring probability.": [
+    "La confianza describe el respaldo de la evidencia. No es una probabilidad de contratación.",
+    "Confidence describes the evidence support. It is not a hiring probability."
+  ],
+  "La confianza describe el respaldo de la evidencia. No es una probabilidad de contratación.": [
+    "La confianza describe el respaldo de la evidencia. No es una probabilidad de contratación.",
+    "Confidence describes the evidence support. It is not a hiring probability."
+  ],
+  "The decision is yours.": [
+    "La decisión es tuya.",
+    "The decision is yours."
+  ],
+  "La decisión es tuya.": [
+    "La decisión es tuya.",
+    "The decision is yours."
+  ],
+  "You can apply with any result. Complete your application on the employer’s site.": [
+    "Puedes aplicar con cualquier resultado. Completa tu solicitud en el sitio del empleador.",
+    "You can apply with any result. Complete your application on the employer’s site."
+  ],
+  "Puedes aplicar con cualquier resultado. Completa tu solicitud en el sitio del empleador.": [
+    "Puedes aplicar con cualquier resultado. Completa tu solicitud en el sitio del empleador.",
+    "You can apply with any result. Complete your application on the employer’s site."
+  ],
+  "Open employer’s job ↗": [
+    "Abrir oferta del empleador ↗",
+    "Open employer’s job ↗"
+  ],
+  "Abrir oferta del empleador ↗": [
+    "Abrir oferta del empleador ↗",
+    "Open employer’s job ↗"
+  ],
+  "Add the source URL to open the job from here.": [
+    "Añade la URL de origen para abrir la oferta desde aquí.",
+    "Add the source URL to open the job from here."
+  ],
+  "Añade la URL de origen para abrir la oferta desde aquí.": [
+    "Añade la URL de origen para abrir la oferta desde aquí.",
+    "Add the source URL to open the job from here."
+  ],
+  "Save changes before confirming requirements.": [
+    "Guarda los cambios antes de confirmar los requisitos.",
+    "Save changes before confirming requirements."
+  ],
+  "Guarda los cambios antes de confirmar los requisitos.": [
+    "Guarda los cambios antes de confirmar los requisitos.",
+    "Save changes before confirming requirements."
+  ],
+  "View current comparison ↗": [
+    "Ver comparación actual ↗",
+    "View current comparison ↗"
+  ],
+  "Ver comparación actual ↗": [
+    "Ver comparación actual ↗",
+    "View current comparison ↗"
+  ],
+  "Supported": [
+    "Respaldado",
+    "Supported"
+  ],
+  "Respaldado": [
+    "Respaldado",
+    "Supported"
+  ],
+  "View my history ↗": [
+    "Ver mi historial ↗",
+    "View my history ↗"
+  ],
+  "Ver mi historial ↗": [
+    "Ver mi historial ↗",
+    "View my history ↗"
+  ],
+  "Manage evidence ↗": [
+    "Gestionar evidencia ↗",
+    "Manage evidence ↗"
+  ],
+  "Gestionar evidencia ↗": [
+    "Gestionar evidencia ↗",
+    "Manage evidence ↗"
+  ],
+  "Settings ↗": [
+    "Configuración ↗",
+    "Settings ↗"
+  ],
+  "Configuración ↗": [
+    "Configuración ↗",
+    "Settings ↗"
+  ],
+  "Your profile.": [
+    "Tu perfil.",
+    "Your profile."
+  ],
+  "Tu perfil.": [
+    "Tu perfil.",
+    "Your profile."
+  ],
+  "Your choices.": [
+    "Tus decisiones.",
+    "Your choices."
+  ],
+  "Tus decisiones.": [
+    "Tus decisiones.",
+    "Your choices."
+  ],
+  "Review your sources, understand what is retained and decide when to close access.": [
+    "Revisa tus fuentes, entiende qué se conserva y decide cuándo cerrar el acceso.",
+    "Review your sources, understand what is retained and decide when to close access."
+  ],
+  "Revisa tus fuentes, entiende qué se conserva y decide cuándo cerrar el acceso.": [
+    "Revisa tus fuentes, entiende qué se conserva y decide cuándo cerrar el acceso.",
+    "Review your sources, understand what is retained and decide when to close access."
+  ],
+  "Preferences": [
+    "Preferencias",
+    "Preferences"
+  ],
+  "Preferencias": [
+    "Preferencias",
+    "Preferences"
+  ],
+  "Illustration motion": [
+    "Movimiento de las ilustraciones",
+    "Illustration motion"
+  ],
+  "Movimiento de las ilustraciones": [
+    "Movimiento de las ilustraciones",
+    "Illustration motion"
+  ],
+  "This preference is remembered in this browser. We also respect your device’s reduced-motion setting.": [
+    "La preferencia se recuerda en este navegador. También respetamos el movimiento reducido de tu dispositivo.",
+    "This preference is remembered in this browser. We also respect your device’s reduced-motion setting."
+  ],
+  "La preferencia se recuerda en este navegador. También respetamos el movimiento reducido de tu dispositivo.": [
+    "La preferencia se recuerda en este navegador. También respetamos el movimiento reducido de tu dispositivo.",
+    "This preference is remembered in this browser. We also respect your device’s reduced-motion setting."
+  ],
+  "Edit my profile ↗": [
+    "Editar mi perfil ↗",
+    "Edit my profile ↗"
+  ],
+  "Editar mi perfil ↗": [
+    "Editar mi perfil ↗",
+    "Edit my profile ↗"
+  ],
+  "Your GitHub connection.": [
+    "Tu conexión GitHub.",
+    "Your GitHub connection."
+  ],
+  "Tu conexión GitHub.": [
+    "Tu conexión GitHub.",
+    "Your GitHub connection."
+  ],
+  "Read-only.": [
+    "Solo lectura.",
+    "Read-only."
+  ],
+  "Solo lectura.": [
+    "Solo lectura.",
+    "Read-only."
+  ],
+  "Metadata and contents of the repositories you authorize and select.": [
+    "Metadata y contenido de los repositorios que autorizas y seleccionas.",
+    "Metadata and contents of the repositories you authorize and select."
+  ],
+  "Metadata y contenido de los repositorios que autorizas y seleccionas.": [
+    "Metadata y contenido de los repositorios que autorizas y seleccionas.",
+    "Metadata and contents of the repositories you authorize and select."
+  ],
+  "does not write code or create commits in your account.": [
+    "no escribe código ni crea commits en tu cuenta.",
+    "does not write code or create commits in your account."
+  ],
+  "no escribe código ni crea commits en tu cuenta.": [
+    "no escribe código ni crea commits en tu cuenta.",
+    "does not write code or create commits in your account."
+  ],
+  "Revoking is not deleting.": [
+    "Revocar no es borrar.",
+    "Revoking is not deleting."
+  ],
+  "Revocar no es borrar.": [
+    "Revocar no es borrar.",
+    "Revoking is not deleting."
+  ],
+  "Disconnecting stops new reads and analyses. Historical evidence is retained as stale until you delete your account.": [
+    "Desconectar detiene nuevas lecturas y análisis. La evidencia histórica se conserva marcada como obsoleta hasta que elimines tu cuenta.",
+    "Disconnecting stops new reads and analyses. Historical evidence is retained as stale until you delete your account."
+  ],
+  "Desconectar detiene nuevas lecturas y análisis. La evidencia histórica se conserva marcada como obsoleta hasta que elimines tu cuenta.": [
+    "Desconectar detiene nuevas lecturas y análisis. La evidencia histórica se conserva marcada como obsoleta hasta que elimines tu cuenta.",
+    "Disconnecting stops new reads and analyses. Historical evidence is retained as stale until you delete your account."
+  ],
+  "Revoke access": [
+    "Revocar acceso",
+    "Revoke access"
+  ],
+  "Revocar acceso": [
+    "Revocar acceso",
+    "Revoke access"
+  ],
+  "View repositories ↗": [
+    "Ver repositorios ↗",
+    "View repositories ↗"
+  ],
+  "Ver repositorios ↗": [
+    "Ver repositorios ↗",
+    "View repositories ↗"
+  ],
+  "Revoke access?": [
+    "¿Revocar el acceso?",
+    "Revoke access?"
+  ],
+  "¿Revocar el acceso?": [
+    "¿Revocar el acceso?",
+    "Revoke access?"
+  ],
+  "The real GitHub connection will stop. Your repositories will not be modified.": [
+    "Se detendrá la conexión real con GitHub. Tus repositorios no se modificarán.",
+    "The real GitHub connection will stop. Your repositories will not be modified."
+  ],
+  "Se detendrá la conexión real con GitHub. Tus repositorios no se modificarán.": [
+    "Se detendrá la conexión real con GitHub. Tus repositorios no se modificarán.",
+    "The real GitHub connection will stop. Your repositories will not be modified."
+  ],
+  "Keep connection": [
+    "Conservar conexión",
+    "Keep connection"
+  ],
+  "Conservar conexión": [
+    "Conservar conexión",
+    "Keep connection"
+  ],
+  "Access revoked. Previous evidence is marked stale.": [
+    "Acceso revocado. La evidencia anterior queda marcada como obsoleta.",
+    "Access revoked. Previous evidence is marked stale."
+  ],
+  "Acceso revocado. La evidencia anterior queda marcada como obsoleta.": [
+    "Acceso revocado. La evidencia anterior queda marcada como obsoleta.",
+    "Access revoked. Previous evidence is marked stale."
+  ],
+  "Your data history.": [
+    "La historia de tus datos.",
+    "Your data history."
+  ],
+  "La historia de tus datos.": [
+    "La historia de tus datos.",
+    "Your data history."
+  ],
+  "Real résumé versions. Code revisions and comparisons retain their own snapshots.": [
+    "Versiones reales de tu currículum. Las revisiones del código y las comparaciones conservan sus propios snapshots.",
+    "Real résumé versions. Code revisions and comparisons retain their own snapshots."
+  ],
+  "Versiones reales de tu currículum. Las revisiones del código y las comparaciones conservan sus propios snapshots.": [
+    "Versiones reales de tu currículum. Las revisiones del código y las comparaciones conservan sus propios snapshots.",
+    "Real résumé versions. Code revisions and comparisons retain their own snapshots."
+  ],
+  "Review version ↗": [
+    "Revisar versión ↗",
+    "Review version ↗"
+  ],
+  "Revisar versión ↗": [
+    "Revisar versión ↗",
+    "Review version ↗"
+  ],
+  "No saved versions.": [
+    "No hay versiones guardadas.",
+    "No saved versions."
+  ],
+  "No hay versiones guardadas.": [
+    "No hay versiones guardadas.",
+    "No saved versions."
+  ],
+  "Add your first source.": [
+    "Añade tu primera fuente.",
+    "Add your first source."
+  ],
+  "Añade tu primera fuente.": [
+    "Añade tu primera fuente.",
+    "Add your first source."
+  ],
+  "Comparison history ↗": [
+    "Historial de comparaciones ↗",
+    "Comparison history ↗"
+  ],
+  "Historial de comparaciones ↗": [
+    "Historial de comparaciones ↗",
+    "Comparison history ↗"
+  ],
+  "Retention and privacy ↗": [
+    "Retención y privacidad ↗",
+    "Retention and privacy ↗"
+  ],
+  "Retención y privacidad ↗": [
+    "Retención y privacidad ↗",
+    "Retention and privacy ↗"
+  ],
+  "Delete my account and information.": [
+    "Borrar mi cuenta e información.",
+    "Delete my account and information."
+  ],
+  "Borrar mi cuenta e información.": [
+    "Borrar mi cuenta e información.",
+    "Delete my account and information."
+  ],
+  "Permanently deletes your account, profile, résumés, evidence, comparisons and tracking. Private files are cleaned up automatically; backups expire under their retention policy. This cannot be undone.": [
+    "Elimina permanentemente tu cuenta, perfil, currículums, evidencias, comparaciones y seguimiento. La limpieza de los archivos privados se procesa automáticamente; las copias de seguridad expiran según su política de retención. No se puede deshacer.",
+    "Permanently deletes your account, profile, résumés, evidence, comparisons and tracking. Private files are cleaned up automatically; backups expire under their retention policy. This cannot be undone."
+  ],
+  "Elimina permanentemente tu cuenta, perfil, currículums, evidencias, comparaciones y seguimiento. La limpieza de los archivos privados se procesa automáticamente; las copias de seguridad expiran según su política de retención. No se puede deshacer.": [
+    "Elimina permanentemente tu cuenta, perfil, currículums, evidencias, comparaciones y seguimiento. La limpieza de los archivos privados se procesa automáticamente; las copias de seguridad expiran según su política de retención. No se puede deshacer.",
+    "Permanently deletes your account, profile, résumés, evidence, comparisons and tracking. Private files are cleaned up automatically; backups expire under their retention policy. This cannot be undone."
+  ],
+  "Confirm permanent deletion with your current password.": [
+    "Confirma la eliminación permanente con tu contraseña actual.",
+    "Confirm permanent deletion with your current password."
+  ],
+  "Confirma la eliminación permanente con tu contraseña actual.": [
+    "Confirma la eliminación permanente con tu contraseña actual.",
+    "Confirm permanent deletion with your current password."
+  ],
+  "YOUR ACCOUNT → YOUR SOURCES → YOUR ANALYSIS": [
+    "TU CUENTA → TUS FUENTES → TU ANÁLISIS",
+    "YOUR ACCOUNT → YOUR SOURCES → YOUR ANALYSIS"
+  ],
+  "TU CUENTA → TUS FUENTES → TU ANÁLISIS": [
+    "TU CUENTA → TUS FUENTES → TU ANÁLISIS",
+    "YOUR ACCOUNT → YOUR SOURCES → YOUR ANALYSIS"
+  ],
+  "Your potential": [
+    "Tu potencial",
+    "Your potential"
+  ],
+  "Tu potencial": [
+    "Tu potencial",
+    "Your potential"
+  ],
+  "starts here.": [
+    "empieza aquí.",
+    "starts here."
+  ],
+  "empieza aquí.": [
+    "empieza aquí.",
+    "starts here."
+  ],
+  "Two pieces of your story. Connect your projects and add your résumé to review what you can demonstrate.": [
+    "Dos piezas de tu historia. Conecta tus proyectos y añade tu currículum para revisar lo que puedes demostrar.",
+    "Two pieces of your story. Connect your projects and add your résumé to review what you can demonstrate."
+  ],
+  "Dos piezas de tu historia. Conecta tus proyectos y añade tu currículum para revisar lo que puedes demostrar.": [
+    "Dos piezas de tu historia. Conecta tus proyectos y añade tu currículum para revisar lo que puedes demostrar.",
+    "Two pieces of your story. Connect your projects and add your résumé to review what you can demonstrate."
+  ],
+  "Your GitHub.": [
+    "Tu GitHub.",
+    "Your GitHub."
+  ],
+  "Tu GitHub.": [
+    "Tu GitHub.",
+    "Your GitHub."
+  ],
+  "What you built tells your story too.": [
+    "Lo que construiste también cuenta tu historia.",
+    "What you built tells your story too."
+  ],
+  "Lo que construiste también cuenta tu historia.": [
+    "Lo que construiste también cuenta tu historia.",
+    "What you built tells your story too."
+  ],
+  "Connected ·": [
+    "Conectado ·",
+    "Connected ·"
+  ],
+  "Conectado ·": [
+    "Conectado ·",
+    "Connected ·"
+  ],
+  "Explicitly select the repositories you want to analyze.": [
+    "Selecciona explícitamente los repositorios que quieres analizar.",
+    "Explicitly select the repositories you want to analyze."
+  ],
+  "Selecciona explícitamente los repositorios que quieres analizar.": [
+    "Selecciona explícitamente los repositorios que quieres analizar.",
+    "Explicitly select the repositories you want to analyze."
+  ],
+  "Choose repositories ↗": [
+    "Elegir repositorios ↗",
+    "Choose repositories ↗"
+  ],
+  "Elegir repositorios ↗": [
+    "Elegir repositorios ↗",
+    "Choose repositories ↗"
+  ],
+  "Connection with the GitHub App of": [
+    "Conexión con la GitHub App de",
+    "Connection with the GitHub App of"
+  ],
+  "Conexión con la GitHub App de": [
+    "Conexión con la GitHub App de",
+    "Connection with the GitHub App of"
+  ],
+  "Your résumé.": [
+    "Tu currículum.",
+    "Your résumé."
+  ],
+  "Tu currículum.": [
+    "Tu currículum.",
+    "Your résumé."
+  ],
+  "Your experience, in your own words.": [
+    "Tu experiencia, con tus propias palabras.",
+    "Your experience, in your own words."
+  ],
+  "Tu experiencia, con tus propias palabras.": [
+    "Tu experiencia, con tus propias palabras.",
+    "Your experience, in your own words."
+  ],
+  "Drag your résumé here or choose a file.": [
+    "Arrastra tu currículum aquí o selecciónalo.",
+    "Drag your résumé here or choose a file."
+  ],
+  "Arrastra tu currículum aquí o selecciónalo.": [
+    "Arrastra tu currículum aquí o selecciónalo.",
+    "Drag your résumé here or choose a file."
+  ],
+  "PDF or DOCX · Up to 10 MB · Text-based document": [
+    "PDF o DOCX · Hasta 10 MB · Documento con texto",
+    "PDF or DOCX · Up to 10 MB · Text-based document"
+  ],
+  "PDF o DOCX · Hasta 10 MB · Documento con texto": [
+    "PDF o DOCX · Hasta 10 MB · Documento con texto",
+    "PDF or DOCX · Up to 10 MB · Text-based document"
+  ],
+  "View versions ↗": [
+    "Ver versiones ↗",
+    "View versions ↗"
+  ],
+  "Ver versiones ↗": [
+    "Ver versiones ↗",
+    "View versions ↗"
+  ],
+  "Your profile is built on evidence.": [
+    "Tu perfil se construye con evidencia.",
+    "Your profile is built on evidence."
+  ],
+  "Tu perfil se construye con evidencia.": [
+    "Tu perfil se construye con evidencia.",
+    "Your profile is built on evidence."
+  ],
+  "You can review your dossier while completing your sources.": [
+    "Puedes revisar tu dossier mientras completas tus fuentes.",
+    "You can review your dossier while completing your sources."
+  ],
+  "Puedes revisar tu dossier mientras completas tus fuentes.": [
+    "Puedes revisar tu dossier mientras completas tus fuentes.",
+    "You can review your dossier while completing your sources."
+  ],
+  "View my dossier ↗": [
+    "Ver mi dossier ↗",
+    "View my dossier ↗"
+  ],
+  "Ver mi dossier ↗": [
+    "Ver mi dossier ↗",
+    "View my dossier ↗"
+  ],
+  "Remove from my selection": [
+    "Quitar de mi selección",
+    "Remove from my selection"
+  ],
+  "Quitar de mi selección": [
+    "Quitar de mi selección",
+    "Remove from my selection"
+  ],
+  "Authorize another repository in GitHub, then refresh this list.": [
+    "Para autorizar otro repositorio, administra la instalación en GitHub y después pulsa Actualizar.",
+    "Authorize another repository in GitHub, then refresh this list."
+  ],
+  "Para autorizar otro repositorio, administra la instalación en GitHub y después pulsa Actualizar.": [
+    "Para autorizar otro repositorio, administra la instalación en GitHub y después pulsa Actualizar.",
+    "Authorize another repository in GitHub, then refresh this list."
+  ],
+  "Manage repositories in GitHub ↗": [
+    "Gestionar repositorios en GitHub ↗",
+    "Manage repositories in GitHub ↗"
+  ],
+  "Gestionar repositorios en GitHub ↗": [
+    "Gestionar repositorios en GitHub ↗",
+    "Manage repositories in GitHub ↗"
+  ],
+  "Manage access and privacy ↗": [
+    "Administrar acceso y privacidad ↗",
+    "Manage access and privacy ↗"
+  ],
+  "Administrar acceso y privacidad ↗": [
+    "Administrar acceso y privacidad ↗",
+    "Manage access and privacy ↗"
+  ],
+  "Checking your session…": [
+    "Comprobando tu sesión…",
+    "Checking your session…"
+  ],
+  "Comprobando tu sesión…": [
+    "Comprobando tu sesión…",
+    "Checking your session…"
+  ],
+  "We could not connect to your workspace. Check your connection and try again.": [
+    "No pudimos conectar con tu espacio. Comprueba tu conexión y vuelve a intentar.",
+    "We could not connect to your workspace. Check your connection and try again."
+  ],
+  "No pudimos conectar con tu espacio. Comprueba tu conexión y vuelve a intentar.": [
+    "No pudimos conectar con tu espacio. Comprueba tu conexión y vuelve a intentar.",
+    "We could not connect to your workspace. Check your connection and try again."
+  ],
+  "Page not found.": [
+    "Página no encontrada.",
+    "Page not found."
+  ],
+  "Página no encontrada.": [
+    "Página no encontrada.",
+    "Page not found."
+  ],
+  "Return to your dossier ↗": [
+    "Volver a tu dossier ↗",
+    "Return to your dossier ↗"
+  ],
+  "Volver a tu dossier ↗": [
+    "Volver a tu dossier ↗",
+    "Return to your dossier ↗"
+  ],
+  "Your work speaks for you": [
+    "Tu trabajo habla por ti",
+    "Your work speaks for you"
+  ],
+  "Tu trabajo habla por ti": [
+    "Tu trabajo habla por ti",
+    "Your work speaks for you"
+  ],
+  "Language": [
+    "Idioma",
+    "Language"
+  ],
+  "Idioma": [
+    "Idioma",
+    "Language"
+  ],
+  "Spanish is the default. Your choice is remembered in this browser.": [
+    "Español es el idioma inicial. Tu elección se recuerda en este navegador.",
+    "Spanish is the default. Your choice is remembered in this browser."
+  ],
+  "Español es el idioma inicial. Tu elección se recuerda en este navegador.": [
+    "Español es el idioma inicial. Tu elección se recuerda en este navegador.",
+    "Spanish is the default. Your choice is remembered in this browser."
+  ],
+  "Your evidence remains yours.": [
+    "Tu evidencia sigue siendo tuya.",
+    "Your evidence remains yours."
+  ],
+  "Tu evidencia sigue siendo tuya.": [
+    "Tu evidencia sigue siendo tuya.",
+    "Your evidence remains yours."
+  ],
+  "How information is used": [
+    "Cómo se utiliza la información",
+    "How information is used"
+  ],
+  "Cómo se utiliza la información": [
+    "Cómo se utiliza la información",
+    "How information is used"
+  ],
+  "Storage and retention": [
+    "Almacenamiento y conservación",
+    "Storage and retention"
+  ],
+  "Almacenamiento y conservación": [
+    "Almacenamiento y conservación",
+    "Storage and retention"
+  ],
+  "Your choices": [
+    "Tus opciones",
+    "Your choices"
+  ],
+  "Tus opciones": [
+    "Tus opciones",
+    "Your choices"
+  ],
+  "· installation on": [
+    "· instalación en",
+    "· installation on"
+  ],
+  "· instalación en": [
+    "· instalación en",
+    "· installation on"
+  ],
+  ". Analysis is deterministic and fixed to a commit SHA.": [
+    ". El análisis es determinista y corresponde a un commit concreto.",
+    ". Analysis is deterministic and fixed to a commit SHA."
+  ],
+  ". El análisis es determinista y corresponde a un commit concreto.": [
+    ". El análisis es determinista y corresponde a un commit concreto.",
+    ". Analysis is deterministic and fixed to a commit SHA."
+  ],
+  "% extraction confidence": [
+    "% de confianza de extracción",
+    "% extraction confidence"
+  ],
+  "% de confianza de extracción": [
+    "% de confianza de extracción",
+    "% extraction confidence"
+  ],
+  "Matches": [
+    "Matches",
+    "Matches"
+  ],
+  "· Coverage": [
+    "· Cobertura",
+    "· Coverage"
+  ],
+  "· Cobertura": [
+    "· Cobertura",
+    "· Coverage"
+  ],
+  "Review what supports your code, what your résumé says and what you can improve for your next opportunity.": [
+    "Revisa lo que respalda tu código, lo que cuenta tu currículum y lo que puedes mejorar para tu próxima oportunidad.",
+    "Review what supports your code, what your résumé says and what you can improve for your next opportunity."
+  ],
+  "Revisa lo que respalda tu código, lo que cuenta tu currículum y lo que puedes mejorar para tu próxima oportunidad.": [
+    "Revisa lo que respalda tu código, lo que cuenta tu currículum y lo que puedes mejorar para tu próxima oportunidad.",
+    "Review what supports your code, what your résumé says and what you can improve for your next opportunity."
+  ],
+  "selected repositories": [
+    "repositorios seleccionados",
+    "selected repositories"
+  ],
+  "repositorios seleccionados": [
+    "repositorios seleccionados",
+    "selected repositories"
+  ],
+  "résumé versions": [
+    "versiones de currículum",
+    "résumé versions"
+  ],
+  "versiones de currículum": [
+    "versiones de currículum",
+    "résumé versions"
+  ],
+  "skills with active signals": [
+    "habilidades con señales activas",
+    "skills with active signals"
+  ],
+  "habilidades con señales activas": [
+    "habilidades con señales activas",
+    "skills with active signals"
+  ],
+  "GitHub ↗": [
+    "GitHub ↗",
+    "GitHub ↗"
+  ],
+  "Résumé ↗": [
+    "Currículum ↗",
+    "Résumé ↗"
+  ],
+  "Currículum ↗": [
+    "Currículum ↗",
+    "Résumé ↗"
+  ],
+  "GitHub ·": [
+    "GitHub ·",
+    "GitHub ·"
+  ],
+  "actions in progress. Recommendations for": [
+    "acciones en curso. Recomendaciones de",
+    "actions in progress. Recommendations for"
+  ],
+  "acciones en curso. Recomendaciones de": [
+    "acciones en curso. Recomendaciones de",
+    "actions in progress. Recommendations for"
+  ],
+  "total": [
+    "total",
+    "total"
+  ],
+  "No match calculated yet.": [
+    "Todavía no has calculado un match.",
+    "No match calculated yet."
+  ],
+  "Todavía no has calculado un match.": [
+    "Todavía no has calculado un match.",
+    "No match calculated yet."
+  ],
+  "A result is stored as an immutable snapshot so future evidence or requirement changes do not rewrite history.": [
+    "El resultado se conserva como una versión inmutable. Los cambios posteriores de evidencia o requisitos no reescriben el historial.",
+    "A result is stored as an immutable snapshot so future evidence or requirement changes do not rewrite history."
+  ],
+  "El resultado se conserva como una versión inmutable. Los cambios posteriores de evidencia o requisitos no reescriben el historial.": [
+    "El resultado se conserva como una versión inmutable. Los cambios posteriores de evidencia o requisitos no reescriben el historial.",
+    "A result is stored as an immutable snapshot so future evidence or requirement changes do not rewrite history."
+  ],
+  "· coverage": [
+    "· cobertura",
+    "· coverage"
+  ],
+  "· cobertura": [
+    "· cobertura",
+    "· coverage"
+  ],
+  "Coverage is": [
+    "La cobertura es",
+    "Coverage is"
+  ],
+  "La cobertura es": [
+    "La cobertura es",
+    "Coverage is"
+  ],
+  "Safeguards:": [
+    "Límites de interpretación:",
+    "Safeguards:"
+  ],
+  "Límites de interpretación:": [
+    "Límites de interpretación:",
+    "Safeguards:"
+  ],
+  "· Confidence": [
+    "· Confianza",
+    "· Confidence"
+  ],
+  "· Confianza": [
+    "· Confianza",
+    "· Confidence"
+  ],
+  "· contribution": [
+    "· contribución",
+    "· contribution"
+  ],
+  "· contribución": [
+    "· contribución",
+    "· contribution"
+  ],
+  "identified": [
+    "identificadas",
+    "identified"
+  ],
+  "identificadas": [
+    "identificadas",
+    "identified"
+  ],
+  "Reported separately. It never changes the percentage.": [
+    "Se muestra por separado. No modifica el porcentaje.",
+    "Reported separately. It never changes the percentage."
+  ],
+  "Se muestra por separado. No modifica el porcentaje.": [
+    "Se muestra por separado. No modifica el porcentaje.",
+    "Reported separately. It never changes the percentage."
+  ],
+  "Result": [
+    "Resultado",
+    "Result"
+  ],
+  "Resultado": [
+    "Resultado",
+    "Result"
+  ],
+  "immutable result": [
+    "resultado inmutable",
+    "immutable result"
+  ],
+  "resultado inmutable": [
+    "resultado inmutable",
+    "immutable result"
+  ],
+  "stored": [
+    "guardados",
+    "stored"
+  ],
+  "guardados": [
+    "guardados",
+    "stored"
+  ],
+  "stores the account details, professional profile, résumé files, extracted résumé facts, selected GitHub evidence, job descriptions, matches, recommendations, and application tracking information needed to provide the workspace.": [
+    "almacena los datos de cuenta, perfil profesional, archivos de currículum, hechos extraídos, evidencia seleccionada de GitHub, descripciones de ofertas, matches, recomendaciones y seguimiento necesarios para ofrecer el espacio de trabajo.",
+    "stores the account details, professional profile, résumé files, extracted résumé facts, selected GitHub evidence, job descriptions, matches, recommendations, and application tracking information needed to provide the workspace."
+  ],
+  "almacena los datos de cuenta, perfil profesional, archivos de currículum, hechos extraídos, evidencia seleccionada de GitHub, descripciones de ofertas, matches, recomendaciones y seguimiento necesarios para ofrecer el espacio de trabajo.": [
+    "almacena los datos de cuenta, perfil profesional, archivos de currículum, hechos extraídos, evidencia seleccionada de GitHub, descripciones de ofertas, matches, recomendaciones y seguimiento necesarios para ofrecer el espacio de trabajo.",
+    "stores the account details, professional profile, résumé files, extracted résumé facts, selected GitHub evidence, job descriptions, matches, recommendations, and application tracking information needed to provide the workspace."
+  ],
+  "Résumé text and job descriptions may be sent to OpenAI for structured analysis. Original document binaries are not sent. Email addresses and phone numbers are removed from résumé text before provider processing. API content may be retained by the provider for abuse monitoring for up to 30 days unless a separately approved data-retention control applies.": [
+    "El texto del currículum y las descripciones de ofertas pueden enviarse a OpenAI para su análisis estructurado. No se envían los archivos originales. Las direcciones de correo y los teléfonos se eliminan del texto del currículum antes de enviarlo al proveedor. El proveedor puede conservar contenido de la API hasta 30 días para supervisar abusos, salvo que se aplique un control de retención aprobado por separado.",
+    "Résumé text and job descriptions may be sent to OpenAI for structured analysis. Original document binaries are not sent. Email addresses and phone numbers are removed from résumé text before provider processing. API content may be retained by the provider for abuse monitoring for up to 30 days unless a separately approved data-retention control applies."
+  ],
+  "El texto del currículum y las descripciones de ofertas pueden enviarse a OpenAI para su análisis estructurado. No se envían los archivos originales. Las direcciones de correo y los teléfonos se eliminan del texto del currículum antes de enviarlo al proveedor. El proveedor puede conservar contenido de la API hasta 30 días para supervisar abusos, salvo que se aplique un control de retención aprobado por separado.": [
+    "El texto del currículum y las descripciones de ofertas pueden enviarse a OpenAI para su análisis estructurado. No se envían los archivos originales. Las direcciones de correo y los teléfonos se eliminan del texto del currículum antes de enviarlo al proveedor. El proveedor puede conservar contenido de la API hasta 30 días para supervisar abusos, salvo que se aplique un control de retención aprobado por separado.",
+    "Résumé text and job descriptions may be sent to OpenAI for structured analysis. Original document binaries are not sent. Email addresses and phone numbers are removed from résumé text before provider processing. API content may be retained by the provider for abuse monitoring for up to 30 days unless a separately approved data-retention control applies."
+  ],
+  "Private résumé files are encrypted and are not public. Current data is retained while the account is active. Older résumé versions remain in private history. Deleting the account removes database records and queues private file deletion; encrypted database backups expire under the documented backup schedule.": [
+    "Los archivos privados de currículum están cifrados y no son públicos. Los datos actuales se conservan mientras la cuenta esté activa. Las versiones anteriores permanecen en el historial privado. Eliminar la cuenta borra los registros de la base de datos y programa la eliminación de los archivos privados. Las copias cifradas de la base de datos expiran según el calendario de respaldo documentado.",
+    "Private résumé files are encrypted and are not public. Current data is retained while the account is active. Older résumé versions remain in private history. Deleting the account removes database records and queues private file deletion; encrypted database backups expire under the documented backup schedule."
+  ],
+  "Los archivos privados de currículum están cifrados y no son públicos. Los datos actuales se conservan mientras la cuenta esté activa. Las versiones anteriores permanecen en el historial privado. Eliminar la cuenta borra los registros de la base de datos y programa la eliminación de los archivos privados. Las copias cifradas de la base de datos expiran según el calendario de respaldo documentado.": [
+    "Los archivos privados de currículum están cifrados y no son públicos. Los datos actuales se conservan mientras la cuenta esté activa. Las versiones anteriores permanecen en el historial privado. Eliminar la cuenta borra los registros de la base de datos y programa la eliminación de los archivos privados. Las copias cifradas de la base de datos expiran según el calendario de respaldo documentado.",
+    "Private résumé files are encrypted and are not public. Current data is retained while the account is active. Older résumé versions remain in private history. Deleting the account removes database records and queues private file deletion; encrypted database backups expire under the documented backup schedule."
+  ],
+  "You select GitHub repositories explicitly, may disconnect GitHub, and may permanently delete the account from Settings. Production registration remains closed until the owner separately approves processing real personal data.": [
+    "Tú seleccionas explícitamente los repositorios de GitHub, puedes desconectarlo y eliminar permanentemente tu cuenta desde Configuración. El registro en producción seguirá cerrado hasta que el propietario apruebe por separado el tratamiento de datos personales reales.",
+    "You select GitHub repositories explicitly, may disconnect GitHub, and may permanently delete the account from Settings. Production registration remains closed until the owner separately approves processing real personal data."
+  ],
+  "Tú seleccionas explícitamente los repositorios de GitHub, puedes desconectarlo y eliminar permanentemente tu cuenta desde Configuración. El registro en producción seguirá cerrado hasta que el propietario apruebe por separado el tratamiento de datos personales reales.": [
+    "Tú seleccionas explícitamente los repositorios de GitHub, puedes desconectarlo y eliminar permanentemente tu cuenta desde Configuración. El registro en producción seguirá cerrado hasta que el propietario apruebe por separado el tratamiento de datos personales reales.",
+    "You select GitHub repositories explicitly, may disconnect GitHub, and may permanently delete the account from Settings. Production registration remains closed until the owner separately approves processing real personal data."
+  ],
+  "v": [
+    "v",
+    "v"
+  ],
+  ". Read-only permissions; you choose the repositories.": [
+    ". Permisos de solo lectura; tú eliges los repositorios.",
+    ". Read-only permissions; you choose the repositories."
+  ],
+  ". Permisos de solo lectura; tú eliges los repositorios.": [
+    ". Permisos de solo lectura; tú eliges los repositorios.",
+    ". Read-only permissions; you choose the repositories."
+  ],
+  "KB": [
+    "KB",
+    "KB"
+  ],
+  "⌘ &nbsp;Your projects": [
+    "⌘  Tus proyectos",
+    "⌘  Your projects"
+  ],
+  "⌘ &nbsp;Tus proyectos": [
+    "⌘  Tus proyectos",
+    "⌘  Your projects"
+  ],
+  "↗ &nbsp;Your next step": [
+    "↗  Tu siguiente paso",
+    "↗  Your next step"
+  ],
+  "↗ &nbsp;Tu siguiente paso": [
+    "↗  Tu siguiente paso",
+    "↗  Your next step"
+  ],
+  "PDF": [
+    "PDF",
+    "PDF"
+  ],
+  "CV": [
+    "CV",
+    "CV"
+  ],
+  "DOCX": [
+    "DOCX",
+    "DOCX"
+  ],
+  "GitHub → Evidence": [
+    "GitHub → Evidencia",
+    "GitHub → Evidence"
+  ],
+  "GitHub → Evidencia": [
+    "GitHub → Evidencia",
+    "GitHub → Evidence"
+  ],
+  "Projects selected by you": [
+    "Proyectos que tú seleccionas",
+    "Projects selected by you"
+  ],
+  "Proyectos que tú seleccionas": [
+    "Proyectos que tú seleccionas",
+    "Projects selected by you"
+  ],
+  "You": [
+    "Tú",
+    "You"
+  ],
+  "Tú": [
+    "Tú",
+    "You"
+  ],
+  "Read-only": [
+    "Solo lectura",
+    "Read-only"
+  ],
+  "Solo lectura": [
+    "Solo lectura",
+    "Read-only"
+  ],
+  "You decide": [
+    "Tú decides",
+    "You decide"
+  ],
+  "Tú decides": [
+    "Tú decides",
+    "You decide"
+  ],
+  "The GitHub App could not authenticate. Contact support.": [
+    "La GitHub App no pudo autenticarse. Contacta con soporte.",
+    "The GitHub App could not authenticate. Contact support."
+  ],
+  "La GitHub App no pudo autenticarse. Contacta con soporte.": [
+    "La GitHub App no pudo autenticarse. Contacta con soporte.",
+    "The GitHub App could not authenticate. Contact support."
+  ],
+  "Access was lost. Review the GitHub App installation and reconnect if needed.": [
+    "Se perdió el acceso. Revisa la instalación de la GitHub App y vuelve a conectarla si hace falta.",
+    "Access was lost. Review the GitHub App installation and reconnect if needed."
+  ],
+  "Se perdió el acceso. Revisa la instalación de la GitHub App y vuelve a conectarla si hace falta.": [
+    "Se perdió el acceso. Revisa la instalación de la GitHub App y vuelve a conectarla si hace falta.",
+    "Access was lost. Review the GitHub App installation and reconnect if needed."
+  ],
+  "Grant the GitHub App read access to Contents and Metadata, then try again.": [
+    "Autoriza lectura de Contents y Metadata a la GitHub App e intenta de nuevo.",
+    "Grant the GitHub App read access to Contents and Metadata, then try again."
+  ],
+  "Autoriza lectura de Contents y Metadata a la GitHub App e intenta de nuevo.": [
+    "Autoriza lectura de Contents y Metadata a la GitHub App e intenta de nuevo.",
+    "Grant the GitHub App read access to Contents and Metadata, then try again."
+  ],
+  "Grant this repository to the GitHub App, refresh, and try again.": [
+    "Autoriza este repositorio a la GitHub App, actualiza e intenta de nuevo.",
+    "Grant this repository to the GitHub App, refresh, and try again."
+  ],
+  "Autoriza este repositorio a la GitHub App, actualiza e intenta de nuevo.": [
+    "Autoriza este repositorio a la GitHub App, actualiza e intenta de nuevo.",
+    "Grant this repository to the GitHub App, refresh, and try again."
+  ],
+  "Add an initial commit on GitHub, then select Analyze selected again.": [
+    "Agrega un commit inicial en GitHub y vuelve a pulsar Analizar seleccionados.",
+    "Add an initial commit on GitHub, then select Analyze selected again."
+  ],
+  "Agrega un commit inicial en GitHub y vuelve a pulsar Analizar seleccionados.": [
+    "Agrega un commit inicial en GitHub y vuelve a pulsar Analizar seleccionados.",
+    "Add an initial commit on GitHub, then select Analyze selected again."
+  ],
+  "Check that the default branch exists on GitHub, then refresh and analyze again.": [
+    "Comprueba que la rama principal exista en GitHub, actualiza y vuelve a analizar.",
+    "Check that the default branch exists on GitHub, then refresh and analyze again."
+  ],
+  "Comprueba que la rama principal exista en GitHub, actualiza y vuelve a analizar.": [
+    "Comprueba que la rama principal exista en GitHub, actualiza y vuelve a analizar.",
+    "Check that the default branch exists on GitHub, then refresh and analyze again."
+  ],
+  "GitHub could not find part of this revision. Refresh and analyze again.": [
+    "GitHub no encontró parte de esta revisión. Actualiza y vuelve a analizar.",
+    "GitHub could not find part of this revision. Refresh and analyze again."
+  ],
+  "GitHub no encontró parte de esta revisión. Actualiza y vuelve a analizar.": [
+    "GitHub no encontró parte de esta revisión. Actualiza y vuelve a analizar.",
+    "GitHub could not find part of this revision. Refresh and analyze again."
+  ],
+  "GitHub could not read this repository. Check it on GitHub and analyze again.": [
+    "GitHub no pudo leer este repositorio. Revísalo en GitHub y vuelve a analizar.",
+    "GitHub could not read this repository. Check it on GitHub and analyze again."
+  ],
+  "GitHub no pudo leer este repositorio. Revísalo en GitHub y vuelve a analizar.": [
+    "GitHub no pudo leer este repositorio. Revísalo en GitHub y vuelve a analizar.",
+    "GitHub could not read this repository. Check it on GitHub and analyze again."
+  ],
+  "GitHub is limiting requests. The next attempt will respect GitHub’s wait time.": [
+    "GitHub está limitando las solicitudes. El siguiente intento respetará su tiempo de espera.",
+    "GitHub is limiting requests. The next attempt will respect GitHub’s wait time."
+  ],
+  "GitHub está limitando las solicitudes. El siguiente intento respetará su tiempo de espera.": [
+    "GitHub está limitando las solicitudes. El siguiente intento respetará su tiempo de espera.",
+    "GitHub is limiting requests. The next attempt will respect GitHub’s wait time."
+  ],
+  "The connection to GitHub timed out or was interrupted.": [
+    "La conexión con GitHub agotó el tiempo de espera o se interrumpió.",
+    "The connection to GitHub timed out or was interrupted."
+  ],
+  "La conexión con GitHub agotó el tiempo de espera o se interrumpió.": [
+    "La conexión con GitHub agotó el tiempo de espera o se interrumpió.",
+    "The connection to GitHub timed out or was interrupted."
+  ],
+  "GitHub returned a temporary server error.": [
+    "GitHub devolvió un error temporal del servidor.",
+    "GitHub returned a temporary server error."
+  ],
+  "GitHub devolvió un error temporal del servidor.": [
+    "GitHub devolvió un error temporal del servidor.",
+    "GitHub returned a temporary server error."
+  ],
+  "GitHub returned an unexpected response. Contact support if this persists.": [
+    "GitHub devolvió una respuesta inesperada. Contacta con soporte si persiste.",
+    "GitHub returned an unexpected response. Contact support if this persists."
+  ],
+  "GitHub devolvió una respuesta inesperada. Contacta con soporte si persiste.": [
+    "GitHub devolvió una respuesta inesperada. Contacta con soporte si persiste.",
+    "GitHub returned an unexpected response. Contact support if this persists."
+  ],
+  "GitHub rejected the analysis request. Contact support if this persists.": [
+    "GitHub rechazó el análisis. Contacta con soporte si persiste.",
+    "GitHub rejected the analysis request. Contact support if this persists."
+  ],
+  "GitHub rechazó el análisis. Contacta con soporte si persiste.": [
+    "GitHub rechazó el análisis. Contacta con soporte si persiste.",
+    "GitHub rejected the analysis request. Contact support if this persists."
+  ],
+  "The analysis could not finish.": [
+    "El análisis no pudo terminar.",
+    "The analysis could not finish."
+  ],
+  "El análisis no pudo terminar.": [
+    "El análisis no pudo terminar.",
+    "The analysis could not finish."
+  ],
+  "Your professional dossier": [
+    "Tu dossier profesional",
+    "Your professional dossier"
+  ],
+  "Tu dossier profesional": [
+    "Tu dossier profesional",
+    "Your professional dossier"
+  ],
+  "Checking connection…": [
+    "Comprobando conexión…",
+    "Checking connection…"
+  ],
+  "Comprobando conexión…": [
+    "Comprobando conexión…",
+    "Checking connection…"
+  ],
+  "Status unavailable. Review connection.": [
+    "Estado no disponible. Revisar conexión.",
+    "Status unavailable. Review connection."
+  ],
+  "Estado no disponible. Revisar conexión.": [
+    "Estado no disponible. Revisar conexión.",
+    "Status unavailable. Review connection."
+  ],
+  "Connect your GitHub and choose your repositories.": [
+    "Conecta tu GitHub y elige tus repositorios.",
+    "Connect your GitHub and choose your repositories."
+  ],
+  "Conecta tu GitHub y elige tus repositorios.": [
+    "Conecta tu GitHub y elige tus repositorios.",
+    "Connect your GitHub and choose your repositories."
+  ],
+  "Loading versions…": [
+    "Cargando versiones…",
+    "Loading versions…"
+  ],
+  "Cargando versiones…": [
+    "Cargando versiones…",
+    "Loading versions…"
+  ],
+  "Versions unavailable. Try again.": [
+    "Versiones no disponibles. Reintentar.",
+    "Versions unavailable. Try again."
+  ],
+  "Versiones no disponibles. Reintentar.": [
+    "Versiones no disponibles. Reintentar.",
+    "Versions unavailable. Try again."
+  ],
+  "Add and confirm your résumé.": [
+    "Añade y confirma tu currículum.",
+    "Add and confirm your résumé."
+  ],
+  "Añade y confirma tu currículum.": [
+    "Añade y confirma tu currículum.",
+    "Add and confirm your résumé."
+  ],
+  "No active connection": [
+    "Sin conexión activa",
+    "No active connection"
+  ],
+  "Sin conexión activa": [
+    "Sin conexión activa",
+    "No active connection"
+  ],
+  "No analyzed revision": [
+    "Sin revisión analizada",
+    "No analyzed revision"
+  ],
+  "Sin revisión analizada": [
+    "Sin revisión analizada",
+    "No analyzed revision"
+  ],
+  "Awaiting analysis": [
+    "Pendiente de análisis",
+    "Awaiting analysis"
+  ],
+  "Pendiente de análisis": [
+    "Pendiente de análisis",
+    "Awaiting analysis"
+  ],
+  "Complete your professional profile to give your projects context.": [
+    "Completa tu perfil profesional para dar contexto a tus proyectos.",
+    "Complete your professional profile to give your projects context."
+  ],
+  "Completa tu perfil profesional para dar contexto a tus proyectos.": [
+    "Completa tu perfil profesional para dar contexto a tus proyectos.",
+    "Complete your professional profile to give your projects context."
+  ],
+  "Based on your latest confirmed job:": [
+    "Según tu última vacante confirmada:",
+    "Based on your latest confirmed job:"
+  ],
+  "Según tu última vacante confirmada:": [
+    "Según tu última vacante confirmada:",
+    "Based on your latest confirmed job:"
+  ],
+  "Compare a job to get improvements based on its confirmed requirements.": [
+    "Compara una vacante para obtener mejoras basadas en sus requisitos.",
+    "Compare a job to get improvements based on its confirmed requirements."
+  ],
+  "Compara una vacante para obtener mejoras basadas en sus requisitos.": [
+    "Compara una vacante para obtener mejoras basadas en sus requisitos.",
+    "Compare a job to get improvements based on its confirmed requirements."
+  ],
+  "No gaps in this comparison.": [
+    "Sin gaps en esta comparación.",
+    "No gaps in this comparison."
+  ],
+  "Sin gaps en esta comparación.": [
+    "Sin gaps en esta comparación.",
+    "No gaps in this comparison."
+  ],
+  "Give your profile a goal.": [
+    "Dale un objetivo a tu perfil.",
+    "Give your profile a goal."
+  ],
+  "Dale un objetivo a tu perfil.": [
+    "Dale un objetivo a tu perfil.",
+    "Give your profile a goal."
+  ],
+  "Also check coverage and unevaluated requirements. A partial result does not prove a complete fit.": [
+    "Comprueba también la cobertura y los requisitos no evaluados. Un resultado parcial no demuestra un encaje completo.",
+    "Also check coverage and unevaluated requirements. A partial result does not prove a complete fit."
+  ],
+  "Comprueba también la cobertura y los requisitos no evaluados. Un resultado parcial no demuestra un encaje completo.": [
+    "Comprueba también la cobertura y los requisitos no evaluados. Un resultado parcial no demuestra un encaje completo.",
+    "Also check coverage and unevaluated requirements. A partial result does not prove a complete fit."
+  ],
+  "Next steps are generated by comparing evidence against confirmed requirements.": [
+    "Los próximos pasos se generan al comparar evidencia con requisitos confirmados.",
+    "Next steps are generated by comparing evidence against confirmed requirements."
+  ],
+  "Los próximos pasos se generan al comparar evidencia con requisitos confirmados.": [
+    "Los próximos pasos se generan al comparar evidencia con requisitos confirmados.",
+    "Next steps are generated by comparing evidence against confirmed requirements."
+  ],
+  "Active evidence from your résumé and projects.": [
+    "Las evidencias activas de tu currículum y tus proyectos.",
+    "Active evidence from your résumé and projects."
+  ],
+  "Las evidencias activas de tu currículum y tus proyectos.": [
+    "Las evidencias activas de tu currículum y tus proyectos.",
+    "Active evidence from your résumé and projects."
+  ],
+  "Waiting for the worker…": [
+    "Esperando al Worker…",
+    "Waiting for the worker…"
+  ],
+  "Esperando al Worker…": [
+    "Esperando al Worker…",
+    "Waiting for the worker…"
+  ],
+  "Confirm requirement set": [
+    "Confirmar requisitos",
+    "Confirm requirement set"
+  ],
+  "Confirmar requisitos": [
+    "Confirmar requisitos",
+    "Confirm requirement set"
+  ],
+  "Insufficient coverage": [
+    "Cobertura insuficiente",
+    "Insufficient coverage"
+  ],
+  "Cobertura insuficiente": [
+    "Cobertura insuficiente",
+    "Insufficient coverage"
+  ],
+  "too limited for a reliable overall classification": [
+    "demasiado limitada para una clasificación general fiable",
+    "too limited for a reliable overall classification"
+  ],
+  "demasiado limitada para una clasificación general fiable": [
+    "demasiado limitada para una clasificación general fiable",
+    "too limited for a reliable overall classification"
+  ],
+  "partial; review uncertain requirements before acting on this result": [
+    "parcial; revisa los requisitos inciertos antes de utilizar este resultado",
+    "partial; review uncertain requirements before acting on this result"
+  ],
+  "parcial; revisa los requisitos inciertos antes de utilizar este resultado": [
+    "parcial; revisa los requisitos inciertos antes de utilizar este resultado",
+    "partial; review uncertain requirements before acting on this result"
+  ],
+  "Evidence recorded without a quote.": [
+    "Evidencia registrada sin cita.",
+    "Evidence recorded without a quote."
+  ],
+  "Evidencia registrada sin cita.": [
+    "Evidencia registrada sin cita.",
+    "Evidence recorded without a quote."
+  ],
+  "Automatic extraction is waiting for the AI service to be configured. Your private file is saved.": [
+    "La extracción automática espera la configuración del servicio de IA. Tu archivo privado está guardado.",
+    "Automatic extraction is waiting for the AI service to be configured. Your private file is saved."
+  ],
+  "La extracción automática espera la configuración del servicio de IA. Tu archivo privado está guardado.": [
+    "La extracción automática espera la configuración del servicio de IA. Tu archivo privado está guardado.",
+    "Automatic extraction is waiting for the AI service to be configured. Your private file is saved."
+  ],
+  "The AI service configuration needs attention. Your private file is saved.": [
+    "Es necesario revisar la configuración del servicio de IA. Tu archivo privado está guardado.",
+    "The AI service configuration needs attention. Your private file is saved."
+  ],
+  "Es necesario revisar la configuración del servicio de IA. Tu archivo privado está guardado.": [
+    "Es necesario revisar la configuración del servicio de IA. Tu archivo privado está guardado.",
+    "The AI service configuration needs attention. Your private file is saved."
+  ],
+  "The AI service is temporarily unavailable. Your private file is saved.": [
+    "El servicio de IA no está disponible temporalmente. Tu archivo privado está guardado.",
+    "The AI service is temporarily unavailable. Your private file is saved."
+  ],
+  "El servicio de IA no está disponible temporalmente. Tu archivo privado está guardado.": [
+    "El servicio de IA no está disponible temporalmente. Tu archivo privado está guardado.",
+    "The AI service is temporarily unavailable. Your private file is saved."
+  ],
+  "The AI service took too long. You can retry without uploading again.": [
+    "El servicio de IA tardó demasiado. Puedes reintentar sin volver a subir el archivo.",
+    "The AI service took too long. You can retry without uploading again."
+  ],
+  "El servicio de IA tardó demasiado. Puedes reintentar sin volver a subir el archivo.": [
+    "El servicio de IA tardó demasiado. Puedes reintentar sin volver a subir el archivo.",
+    "The AI service took too long. You can retry without uploading again."
+  ],
+  "This document has no readable text. Upload a text-based PDF or DOCX; scanned images cannot be read yet.": [
+    "El documento no tiene texto legible. Sube un PDF o DOCX con texto; las imágenes escaneadas aún no se pueden leer.",
+    "This document has no readable text. Upload a text-based PDF or DOCX; scanned images cannot be read yet."
+  ],
+  "El documento no tiene texto legible. Sube un PDF o DOCX con texto; las imágenes escaneadas aún no se pueden leer.": [
+    "El documento no tiene texto legible. Sube un PDF o DOCX con texto; las imágenes escaneadas aún no se pueden leer.",
+    "This document has no readable text. Upload a text-based PDF or DOCX; scanned images cannot be read yet."
+  ],
+  "This résumé is too long to analyze reliably. Upload a shorter version; nothing was silently discarded.": [
+    "El currículum es demasiado largo para un análisis fiable. Sube una versión más breve; no se descartó texto de forma silenciosa.",
+    "This résumé is too long to analyze reliably. Upload a shorter version; nothing was silently discarded."
+  ],
+  "El currículum es demasiado largo para un análisis fiable. Sube una versión más breve; no se descartó texto de forma silenciosa.": [
+    "El currículum es demasiado largo para un análisis fiable. Sube una versión más breve; no se descartó texto de forma silenciosa.",
+    "This résumé is too long to analyze reliably. Upload a shorter version; nothing was silently discarded."
+  ],
+  "The extracted facts did not pass verification. Your existing confirmed facts are unchanged.": [
+    "Los hechos extraídos no superaron la validación. Los hechos que ya confirmaste se conservan.",
+    "The extracted facts did not pass verification. Your existing confirmed facts are unchanged."
+  ],
+  "Los hechos extraídos no superaron la validación. Los hechos que ya confirmaste se conservan.": [
+    "Los hechos extraídos no superaron la validación. Los hechos que ya confirmaste se conservan.",
+    "The extracted facts did not pass verification. Your existing confirmed facts are unchanged."
+  ],
+  "The extraction was incomplete. Upload a shorter résumé or contact the workspace administrator.": [
+    "La extracción quedó incompleta. Sube un currículum más breve o contacta con el administrador.",
+    "The extraction was incomplete. Upload a shorter résumé or contact the workspace administrator."
+  ],
+  "La extracción quedó incompleta. Sube un currículum más breve o contacta con el administrador.": [
+    "La extracción quedó incompleta. Sube un currículum más breve o contacta con el administrador.",
+    "The extraction was incomplete. Upload a shorter résumé or contact the workspace administrator."
+  ],
+  "Choose a PDF or DOCX smaller than 10 MB.": [
+    "Selecciona un PDF o DOCX menor de 10 MB.",
+    "Choose a PDF or DOCX smaller than 10 MB."
+  ],
+  "Selecciona un PDF o DOCX menor de 10 MB.": [
+    "Selecciona un PDF o DOCX menor de 10 MB.",
+    "Choose a PDF or DOCX smaller than 10 MB."
+  ],
+  "Uploading privately…": [
+    "Subiendo de forma privada…",
+    "Uploading privately…"
+  ],
+  "Subiendo de forma privada…": [
+    "Subiendo de forma privada…",
+    "Uploading privately…"
+  ],
+  "Waiting for analysis…": [
+    "Esperando el análisis…",
+    "Waiting for analysis…"
+  ],
+  "Esperando el análisis…": [
+    "Esperando el análisis…",
+    "Waiting for analysis…"
+  ],
+  "Reading your résumé…": [
+    "Leyendo tu currículum…",
+    "Reading your résumé…"
+  ],
+  "Leyendo tu currículum…": [
+    "Leyendo tu currículum…",
+    "Reading your résumé…"
+  ],
+  "Analysis cancelled. The private file remains available.": [
+    "Análisis cancelado. El archivo privado sigue disponible.",
+    "Analysis cancelled. The private file remains available."
+  ],
+  "Análisis cancelado. El archivo privado sigue disponible.": [
+    "Análisis cancelado. El archivo privado sigue disponible.",
+    "Analysis cancelled. The private file remains available."
+  ],
+  "Analysis needs attention.": [
+    "El análisis necesita revisión.",
+    "Analysis needs attention."
+  ],
+  "El análisis necesita revisión.": [
+    "El análisis necesita revisión.",
+    "Analysis needs attention."
+  ],
+  "Analysis could not complete. Your file is saved; review the issue before retrying.": [
+    "El análisis no se completó. Tu archivo está guardado; revisa el problema antes de reintentar.",
+    "Analysis could not complete. Your file is saved; review the issue before retrying."
+  ],
+  "El análisis no se completó. Tu archivo está guardado; revisa el problema antes de reintentar.": [
+    "El análisis no se completó. Tu archivo está guardado; revisa el problema antes de reintentar.",
+    "Analysis could not complete. Your file is saved; review the issue before retrying."
+  ],
+  "Review your extracted facts": [
+    "Revisa los hechos extraídos",
+    "Review your extracted facts"
+  ],
+  "Revisa los hechos extraídos": [
+    "Revisa los hechos extraídos",
+    "Review your extracted facts"
+  ],
+  "This résumé supplies your active facts.": [
+    "Este currículum aporta tu evidencia activa.",
+    "This résumé supplies your active facts."
+  ],
+  "Este currículum aporta tu evidencia activa.": [
+    "Este currículum aporta tu evidencia activa.",
+    "This résumé supplies your active facts."
+  ],
+  "Historical version. A newer confirmation supplies your active facts.": [
+    "Versión histórica. Una versión confirmada más reciente aporta tu evidencia activa.",
+    "Historical version. A newer confirmation supplies your active facts."
+  ],
+  "Versión histórica. Una versión confirmada más reciente aporta tu evidencia activa.": [
+    "Versión histórica. Una versión confirmada más reciente aporta tu evidencia activa.",
+    "Historical version. A newer confirmation supplies your active facts."
+  ],
+  "Confirm résumé facts": [
+    "Confirmar hechos del currículum",
+    "Confirm résumé facts"
+  ],
+  "Confirmar hechos del currículum": [
+    "Confirmar hechos del currículum",
+    "Confirm résumé facts"
+  ],
+  "Confirm revocation": [
+    "Confirmar revocación",
+    "Confirm revocation"
+  ],
+  "Confirmar revocación": [
+    "Confirmar revocación",
+    "Confirm revocation"
+  ],
+  "Choose a nonempty PDF or DOCX up to 10 MB.": [
+    "Selecciona un PDF o DOCX con contenido, de hasta 10 MB.",
+    "Choose a nonempty PDF or DOCX up to 10 MB."
+  ],
+  "Selecciona un PDF o DOCX con contenido, de hasta 10 MB.": [
+    "Selecciona un PDF o DOCX con contenido, de hasta 10 MB.",
+    "Choose a nonempty PDF or DOCX up to 10 MB."
+  ],
+  "Upload and review résumé ↗": [
+    "Subir y revisar currículum ↗",
+    "Upload and review résumé ↗"
+  ],
+  "Subir y revisar currículum ↗": [
+    "Subir y revisar currículum ↗",
+    "Upload and review résumé ↗"
+  ],
+  "Data becomes active after you review and confirm the extraction.": [
+    "Los datos se activan después de que revises y confirmes la extracción.",
+    "Data becomes active after you review and confirm the extraction."
+  ],
+  "Los datos se activan después de que revises y confirmes la extracción.": [
+    "Los datos se activan después de que revises y confirmes la extracción.",
+    "Data becomes active after you review and confirm the extraction."
+  ],
+  "Save review": [
+    "Guardar revisión",
+    "Save review"
+  ],
+  "Guardar revisión": [
+    "Guardar revisión",
+    "Save review"
+  ],
+  "Save changes": [
+    "Guardar cambios",
+    "Save changes"
+  ],
+  "Guardar cambios": [
+    "Guardar cambios",
+    "Save changes"
+  ],
+  "The opportunity.": [
+    "La oportunidad.",
+    "The opportunity."
+  ],
+  "La oportunidad.": [
+    "La oportunidad.",
+    "The opportunity."
+  ],
+  "Edit": [
+    "Editar",
+    "Edit"
+  ],
+  "Editar": [
+    "Editar",
+    "Edit"
+  ],
+  "Loading extracted facts…": [
+    "Cargando hechos extraídos…",
+    "Loading extracted facts…"
+  ],
+  "Cargando hechos extraídos…": [
+    "Cargando hechos extraídos…",
+    "Loading extracted facts…"
+  ],
+  "Confirm": [
+    "Confirmar",
+    "Confirm"
+  ],
+  "Confirmar": [
+    "Confirmar",
+    "Confirm"
+  ],
+  "COLLABORATION": [
+    "Colaboración",
+    "COLLABORATION"
+  ],
+  "Colaboración": [
+    "Colaboración",
+    "COLLABORATION"
+  ],
+  "CROSS_FUNCTIONAL_COLLABORATION": [
+    "Colaboración entre equipos",
+    "CROSS_FUNCTIONAL_COLLABORATION"
+  ],
+  "Colaboración entre equipos": [
+    "Colaboración entre equipos",
+    "CROSS_FUNCTIONAL_COLLABORATION"
+  ],
+  "COMMUNICATION": [
+    "Comunicación",
+    "COMMUNICATION"
+  ],
+  "Comunicación": [
+    "Comunicación",
+    "COMMUNICATION"
+  ],
+  "STAKEHOLDER_COMMUNICATION": [
+    "Comunicación con interesados",
+    "STAKEHOLDER_COMMUNICATION"
+  ],
+  "Comunicación con interesados": [
+    "Comunicación con interesados",
+    "STAKEHOLDER_COMMUNICATION"
+  ],
+  "OWNERSHIP": [
+    "Responsabilidad",
+    "OWNERSHIP"
+  ],
+  "Responsabilidad": [
+    "Responsabilidad",
+    "OWNERSHIP"
+  ],
+  "LEADERSHIP": [
+    "Liderazgo",
+    "LEADERSHIP"
+  ],
+  "Liderazgo": [
+    "Liderazgo",
+    "LEADERSHIP"
+  ],
+  "INITIATIVE": [
+    "Iniciativa",
+    "INITIATIVE"
+  ],
+  "Iniciativa": [
+    "Iniciativa",
+    "INITIATIVE"
+  ],
+  "ADAPTABILITY": [
+    "Adaptabilidad",
+    "ADAPTABILITY"
+  ],
+  "Adaptabilidad": [
+    "Adaptabilidad",
+    "ADAPTABILITY"
+  ],
+  "PROBLEM_SOLVING": [
+    "Resolución de problemas",
+    "PROBLEM_SOLVING"
+  ],
+  "Resolución de problemas": [
+    "Resolución de problemas",
+    "PROBLEM_SOLVING"
+  ],
+  "MENTORING": [
+    "Mentoría",
+    "MENTORING"
+  ],
+  "Mentoría": [
+    "Mentoría",
+    "MENTORING"
+  ],
+  "Session": [
+    "Sesión",
+    "Session"
+  ],
+  "Sesión": [
+    "Sesión",
+    "Session"
+  ],
+  "Main navigation": [
+    "Navegación principal",
+    "Main navigation"
+  ],
+  "Navegación principal": [
+    "Navegación principal",
+    "Main navigation"
+  ],
+  "Evidence sources": [
+    "Fuentes de evidencia",
+    "Evidence sources"
+  ],
+  "Fuentes de evidencia": [
+    "Fuentes de evidencia",
+    "Evidence sources"
+  ],
+  "Evaluation states": [
+    "Estados de evaluación",
+    "Evaluation states"
+  ],
+  "Estados de evaluación": [
+    "Estados de evaluación",
+    "Evaluation states"
+  ],
+  "Application notes": [
+    "Notas de la candidatura",
+    "Application notes"
+  ],
+  "Notas de la candidatura": [
+    "Notas de la candidatura",
+    "Application notes"
+  ],
+  "Refresh the form and retry.": [
+    "Actualiza el formulario e intenta de nuevo.",
+    "Refresh the form and retry."
+  ],
+  "Actualiza el formulario e intenta de nuevo.": [
+    "Actualiza el formulario e intenta de nuevo.",
+    "Refresh the form and retry."
+  ],
+  "Invalid email or password.": [
+    "Correo o contraseña incorrectos.",
+    "Invalid email or password."
+  ],
+  "Correo o contraseña incorrectos.": [
+    "Correo o contraseña incorrectos.",
+    "Invalid credentials."
+  ],
+  "The match could not be calculated.": [
+    "No se pudo calcular el match.",
+    "The match could not be calculated."
+  ],
+  "No se pudo calcular el match.": [
+    "No se pudo calcular el match.",
+    "The match could not be calculated."
+  ],
+  "Confirm the current requirement set before calculating a match.": [
+    "Confirma los requisitos actuales antes de calcular un match.",
+    "Confirm the current requirement set before calculating a match."
+  ],
+  "Confirma los requisitos actuales antes de calcular un match.": [
+    "Confirma los requisitos actuales antes de calcular un match.",
+    "Confirm the current requirement set before calculating a match."
+  ],
+  "The job was not found.": [
+    "No se encontró la oferta.",
+    "The job was not found."
+  ],
+  "No se encontró la oferta.": [
+    "No se encontró la oferta.",
+    "The job was not found."
+  ],
+  "The résumé could not be accepted. Use a valid text-based PDF or DOCX without macros, embedded files or encryption.": [
+    "No se pudo aceptar el currículum. Usa un PDF o DOCX válido con texto, sin macros, archivos incrustados ni cifrado.",
+    "The résumé could not be accepted. Use a valid text-based PDF or DOCX without macros, embedded files or encryption."
+  ],
+  "No se pudo aceptar el currículum. Usa un PDF o DOCX válido con texto, sin macros, archivos incrustados ni cifrado.": [
+    "No se pudo aceptar el currículum. Usa un PDF o DOCX válido con texto, sin macros, archivos incrustados ni cifrado.",
+    "The résumé could not be accepted. Use a valid text-based PDF or DOCX without macros, embedded files or encryption."
+  ],
+  "owner/repository…": [
+    "usuario/repositorio…",
+    "owner/repository…"
+  ],
+  "usuario/repositorio…": [
+    "usuario/repositorio…",
+    "owner/repository…"
+  ],
+  "Analysis sources": [
+    "Fuentes del análisis",
+    "Analysis sources"
+  ],
+  "Fuentes del análisis": [
+    "Fuentes del análisis",
+    "Analysis sources"
+  ],
+  "Filter by source": [
+    "Filtrar por fuente",
+    "Filter by source"
+  ],
+  "Filtrar por fuente": [
+    "Filtrar por fuente",
+    "Filter by source"
+  ],
+  "https://…": [
+    "https://…",
+    "https://…"
+  ],
+  "Contact, interview preparation, or follow-up details…": [
+    "Contacto, preparación de entrevistas o detalles del seguimiento…",
+    "Contact, interview preparation, or follow-up details…"
+  ],
+  "Contacto, preparación de entrevistas o detalles del seguimiento…": [
+    "Contacto, preparación de entrevistas o detalles del seguimiento…",
+    "Contact, interview preparation, or follow-up details…"
+  ],
+  "Résumé versions": [
+    "Versiones del currículum",
+    "Résumé versions"
+  ],
+  "Versiones del currículum": [
+    "Versiones del currículum",
+    "Résumé versions"
+  ],
+  "Review extracted résumé": [
+    "Revisar currículum extraído",
+    "Review extracted résumé"
+  ],
+  "Revisar currículum extraído": [
+    "Revisar currículum extraído",
+    "Review extracted résumé"
+  ],
+  "Your résumé and projects connected with your next opportunity": [
+    "Currículum y proyectos conectados con tu siguiente oportunidad",
+    "Your résumé and projects connected with your next opportunity"
+  ],
+  "Currículum y proyectos conectados con tu siguiente oportunidad": [
+    "Currículum y proyectos conectados con tu siguiente oportunidad",
+    "Your résumé and projects connected with your next opportunity"
+  ],
+  "Confirmed facts": [
+    "Hechos confirmados",
+    "Confirmed facts"
+  ],
+  "Hechos confirmados": [
+    "Hechos confirmados",
+    "Confirmed facts"
+  ],
+  "Status unavailable": [
+    "Estado no disponible",
+    "Status unavailable"
+  ],
+  "Estado no disponible": [
+    "Estado no disponible",
+    "Status unavailable"
+  ],
+  "Pending…": [
+    "Pendiente…",
+    "Pending…"
+  ],
+  "Pendiente…": [
+    "Pendiente…",
+    "Pending…"
+  ],
+  "All": [
+    "Todas",
+    "All"
+  ],
+  "Todas": [
+    "Todas",
+    "All"
+  ],
+  "Résumé": [
+    "Currículum",
+    "Résumé"
+  ],
+  "Currículum": [
+    "Currículum",
+    "Résumé"
+  ],
+  "Active": [
+    "Activa",
+    "Active"
+  ],
+  "Activa": [
+    "Activa",
+    "Active"
+  ],
+  "Source text": [
+    "Texto original",
+    "Source text"
+  ],
+  "Texto original": [
+    "Texto original",
+    "Source text"
+  ],
+  "NotApplicable": [
+    "No aplicable",
+    "NotApplicable"
+  ],
+  "No aplicable": [
+    "No aplicable",
+    "NotApplicable"
+  ],
+  "Applicable": [
+    "Aplicable",
+    "Applicable"
+  ],
+  "Aplicable": [
+    "Aplicable",
+    "Applicable"
+  ],
+  "InsufficientInformation": [
+    "Información insuficiente",
+    "InsufficientInformation"
+  ],
+  "Información insuficiente": [
+    "Información insuficiente",
+    "InsufficientInformation"
+  ],
+  "CRITICAL_REQUIRED_MISSING": [
+    "Falta evidencia de un requisito obligatorio crítico",
+    "CRITICAL_REQUIRED_MISSING"
+  ],
+  "Falta evidencia de un requisito obligatorio crítico": [
+    "Falta evidencia de un requisito obligatorio crítico",
+    "CRITICAL_REQUIRED_MISSING"
+  ],
+  "CRITICAL_REQUIRED_UNCERTAIN": [
+    "Un requisito obligatorio crítico sigue incierto",
+    "CRITICAL_REQUIRED_UNCERTAIN"
+  ],
+  "Un requisito obligatorio crítico sigue incierto": [
+    "Un requisito obligatorio crítico sigue incierto",
+    "CRITICAL_REQUIRED_UNCERTAIN"
+  ],
+  "LIMITED_EVALUATION_COVERAGE": [
+    "Cobertura de evaluación limitada",
+    "LIMITED_EVALUATION_COVERAGE"
+  ],
+  "Cobertura de evaluación limitada": [
+    "Cobertura de evaluación limitada",
+    "LIMITED_EVALUATION_COVERAGE"
+  ],
+  "Technical": [
+    "Técnico",
+    "Technical"
+  ],
+  "Técnico": [
+    "Técnico",
+    "Technical"
+  ],
+  "TechnicalSkill": [
+    "Habilidad técnica",
+    "TechnicalSkill"
+  ],
+  "Habilidad técnica": [
+    "Habilidad técnica",
+    "TechnicalSkill"
+  ],
+  "EducationCredential": [
+    "Formación y credenciales",
+    "EducationCredential"
+  ],
+  "Retained for context and audit only.": [
+    "Se conserva solo como contexto y para auditoría.",
+    "Retained for context and audit only."
+  ],
+  "Se conserva solo como contexto y para auditoría.": [
+    "Se conserva solo como contexto y para auditoría.",
+    "Retained for context and audit only."
+  ],
+  "The skill is unresolved and cannot be scored.": [
+    "La habilidad no está resuelta y no puede puntuarse.",
+    "The skill is unresolved and cannot be scored."
+  ],
+  "La habilidad no está resuelta y no puede puntuarse.": [
+    "La habilidad no está resuelta y no puede puntuarse.",
+    "The skill is unresolved and cannot be scored."
+  ],
+  "Available sources cannot establish absence.": [
+    "Las fuentes disponibles no permiten concluir que la habilidad esté ausente.",
+    "Available sources cannot establish absence."
+  ],
+  "Las fuentes disponibles no permiten concluir que la habilidad esté ausente.": [
+    "Las fuentes disponibles no permiten concluir que la habilidad esté ausente.",
+    "Available sources cannot establish absence."
+  ],
+  "No supporting evidence was found in sufficiently covered sources.": [
+    "No se encontró evidencia de respaldo en las fuentes con cobertura suficiente.",
+    "No supporting evidence was found in sufficiently covered sources."
+  ],
+  "No se encontró evidencia de respaldo en las fuentes con cobertura suficiente.": [
+    "No se encontró evidencia de respaldo en las fuentes con cobertura suficiente.",
+    "No supporting evidence was found in sufficiently covered sources."
+  ],
+  "Related evidence provides partial support.": [
+    "La evidencia relacionada aporta respaldo parcial.",
+    "Related evidence provides partial support."
+  ],
+  "La evidencia relacionada aporta respaldo parcial.": [
+    "La evidencia relacionada aporta respaldo parcial.",
+    "Related evidence provides partial support."
+  ],
+  "Canonical evidence supports this requirement.": [
+    "La evidencia de la habilidad del catálogo respalda este requisito.",
+    "Canonical evidence supports this requirement."
+  ],
+  "La evidencia de la habilidad del catálogo respalda este requisito.": [
+    "La evidencia de la habilidad del catálogo respalda este requisito.",
+    "Canonical evidence supports this requirement."
+  ],
+  "Professional experience could not be established.": [
+    "No se pudo establecer la experiencia profesional.",
+    "Professional experience could not be established."
+  ],
+  "No se pudo establecer la experiencia profesional.": [
+    "No se pudo establecer la experiencia profesional.",
+    "Professional experience could not be established."
+  ],
+  "No confirmed professional experience supports this requirement.": [
+    "No hay experiencia profesional confirmada que respalde este requisito.",
+    "No confirmed professional experience supports this requirement."
+  ],
+  "No hay experiencia profesional confirmada que respalde este requisito.": [
+    "No hay experiencia profesional confirmada que respalde este requisito.",
+    "No confirmed professional experience supports this requirement."
+  ],
+  "The experience wording has no deterministic duration, seniority, or responsibility terms.": [
+    "El requisito de experiencia no contiene duración, nivel profesional ni responsabilidades que puedan evaluarse de forma determinista.",
+    "The experience wording has no deterministic duration, seniority, or responsibility terms."
+  ],
+  "El requisito de experiencia no contiene duración, nivel profesional ni responsabilidades que puedan evaluarse de forma determinista.": [
+    "El requisito de experiencia no contiene duración, nivel profesional ni responsabilidades que puedan evaluarse de forma determinista.",
+    "The experience wording has no deterministic duration, seniority, or responsibility terms."
+  ],
+  "Education or credentials could not be established.": [
+    "No se pudo establecer la formación o las credenciales.",
+    "Education or credentials could not be established."
+  ],
+  "No se pudo establecer la formación o las credenciales.": [
+    "No se pudo establecer la formación o las credenciales.",
+    "Education or credentials could not be established."
+  ],
+  "No matching confirmed education or credential fact was found.": [
+    "No se encontró formación o credencial confirmada que coincida.",
+    "No matching confirmed education or credential fact was found."
+  ],
+  "No se encontró formación o credencial confirmada que coincida.": [
+    "No se encontró formación o credencial confirmada que coincida.",
+    "No matching confirmed education or credential fact was found."
+  ],
+  "A matching education fact is explicitly in progress.": [
+    "La formación que coincide figura expresamente como en curso.",
+    "A matching education fact is explicitly in progress."
+  ],
+  "La formación que coincide figura expresamente como en curso.": [
+    "La formación que coincide figura expresamente como en curso.",
+    "A matching education fact is explicitly in progress."
+  ],
+  "A confirmed education or credential fact matches.": [
+    "Coincide un hecho confirmado de formación o credenciales.",
+    "A confirmed education or credential fact matches."
+  ],
+  "Coincide un hecho confirmado de formación o credenciales.": [
+    "Coincide un hecho confirmado de formación o credenciales.",
+    "A confirmed education or credential fact matches."
+  ],
+  "This requirement is outside matching-v1.": [
+    "Este requisito está fuera del alcance de matching-v1.",
+    "This requirement is outside matching-v1."
+  ],
+  "Este requisito está fuera del alcance de matching-v1.": [
+    "Este requisito está fuera del alcance de matching-v1.",
+    "This requirement is outside matching-v1."
+  ],
+  "Another alternative in this group was the best supported option.": [
+    "Otra alternativa de este grupo tenía mayor respaldo.",
+    "Another alternative in this group was the best supported option."
+  ],
+  "Otra alternativa de este grupo tenía mayor respaldo.": [
+    "Otra alternativa de este grupo tenía mayor respaldo.",
+    "Another alternative in this group was the best supported option."
+  ],
+  "Hello, {name}.": [
+    "Hola, {name}.",
+    "Hello, {name}."
+  ],
+  "Hola, {name}.": [
+    "Hola, {name}.",
+    "Hello, {name}."
+  ],
+  "Connected": [
+    "Conectado",
+    "Connected"
+  ],
+  "Conectado": [
+    "Conectado",
+    "Connected"
+  ],
+  "Analyzing": [
+    "Analizando",
+    "Analyzing"
+  ],
+  "Analizando": [
+    "Analizando",
+    "Analyzing"
+  ],
+  "Your job": [
+    "tu vacante",
+    "Your job"
+  ],
+  "tu vacante": [
+    "tu vacante",
+    "Your job"
+  ],
+  "Untitled": [
+    "Sin título",
+    "Untitled"
+  ],
+  "Sin título": [
+    "Sin título",
+    "Untitled"
+  ],
+  "In my plan ✓": [
+    "En mi plan ✓",
+    "In my plan ✓"
+  ],
+  "En mi plan ✓": [
+    "En mi plan ✓",
+    "In my plan ✓"
+  ],
+  "Completada": [
+    "Completada",
+    "Completed"
+  ],
+  "Add to my plan +": [
+    "Añadir a mi plan +",
+    "Add to my plan +"
+  ],
+  "Añadir a mi plan +": [
+    "Añadir a mi plan +",
+    "Add to my plan +"
+  ],
+  "Active version: {file}": [
+    "Versión activa: {file}",
+    "Active version: {file}"
+  ],
+  "Versión activa: {file}": [
+    "Versión activa: {file}",
+    "Active version: {file}"
+  ],
+  "Connected as {login}": [
+    "Conectado como {login}",
+    "Connected as {login}"
+  ],
+  "Conectado como {login}": [
+    "Conectado como {login}",
+    "Connected as {login}"
+  ],
+  "Connected · {login}": [
+    "Conectado · {login}",
+    "Connected · {login}"
+  ],
+  "Conectado · {login}": [
+    "Conectado · {login}",
+    "Connected · {login}"
+  ],
+  "Based on your latest confirmed job: {title}": [
+    "Según tu última vacante confirmada: {title}",
+    "Based on your latest confirmed job: {title}"
+  ],
+  "Según tu última vacante confirmada: {title}": [
+    "Según tu última vacante confirmada: {title}",
+    "Based on your latest confirmed job: {title}"
+  ],
+  "Worker state: {state}": [
+    "Estado del Worker: {state}",
+    "Worker state: {state}"
+  ],
+  "Estado del Worker: {state}": [
+    "Estado del Worker: {state}",
+    "Worker state: {state}"
+  ],
+  "· Active": [
+    "· Activa",
+    "· Active"
+  ],
+  "· Activa": [
+    "· Activa",
+    "· Active"
+  ],
+  "· Confirmed": [
+    "· Confirmado",
+    "· Confirmed"
+  ],
+  "· Confirmado": [
+    "· Confirmado",
+    "· Confirmed"
+  ],
+  "points": [
+    "puntos",
+    "points"
+  ],
+  "puntos": [
+    "puntos",
+    "points"
+  ],
+  "Keep your strongest evidence current": [
+    "Mantén actualizada tu evidencia más sólida",
+    "Keep your strongest evidence current"
+  ],
+  "Mantén actualizada tu evidencia más sólida": [
+    "Mantén actualizada tu evidencia más sólida",
+    "Keep your strongest evidence current"
+  ],
+  "This snapshot has no scored gaps. Preserve its strengths before applying.": [
+    "Este resultado no tiene brechas puntuadas. Conserva sus fortalezas antes de aplicar.",
+    "This snapshot has no scored gaps. Preserve its strengths before applying."
+  ],
+  "Este resultado no tiene brechas puntuadas. Conserva sus fortalezas antes de aplicar.": [
+    "Este resultado no tiene brechas puntuadas. Conserva sus fortalezas antes de aplicar.",
+    "This snapshot has no scored gaps. Preserve its strengths before applying."
+  ],
+  "Review the evidence trace, refresh stale sources, and prepare the strongest examples for the application.": [
+    "Revisa la trazabilidad de la evidencia, actualiza las fuentes obsoletas y prepara tus ejemplos más sólidos para aplicar.",
+    "Review the evidence trace, refresh stale sources, and prepare the strongest examples for the application."
+  ],
+  "Revisa la trazabilidad de la evidencia, actualiza las fuentes obsoletas y prepara tus ejemplos más sólidos para aplicar.": [
+    "Revisa la trazabilidad de la evidencia, actualiza las fuentes obsoletas y prepara tus ejemplos más sólidos para aplicar.",
+    "Review the evidence trace, refresh stale sources, and prepare the strongest examples for the application."
+  ],
+  "Improve evidence for {requirement}": [
+    "Mejora la evidencia de {requirement}",
+    "Improve evidence for {requirement}"
+  ],
+  "Mejora la evidencia de {requirement}": [
+    "Mejora la evidencia de {requirement}",
+    "Improve evidence for {requirement}"
+  ],
+  "Build or extend a focused project that uses {requirement}, then capture implementation and test evidence.": [
+    "Crea o amplía un proyecto que utilice {requirement} y registra evidencia de implementación y pruebas.",
+    "Build or extend a focused project that uses {requirement}, then capture implementation and test evidence."
+  ],
+  "Crea o amplía un proyecto que utilice {requirement} y registra evidencia de implementación y pruebas.": [
+    "Crea o amplía un proyecto que utilice {requirement} y registra evidencia de implementación y pruebas.",
+    "Build or extend a focused project that uses {requirement}, then capture implementation and test evidence."
+  ],
+  "Strengthen {requirement} with tests, usage examples, and a concise explanation of the implementation.": [
+    "Refuerza {requirement} con pruebas, ejemplos de uso y una explicación breve de la implementación.",
+    "Strengthen {requirement} with tests, usage examples, and a concise explanation of the implementation."
+  ],
+  "Refuerza {requirement} con pruebas, ejemplos de uso y una explicación breve de la implementación.": [
+    "Refuerza {requirement} con pruebas, ejemplos de uso y una explicación breve de la implementación.",
+    "Strengthen {requirement} with tests, usage examples, and a concise explanation of the implementation."
+  ],
+  "Document a concrete experience demonstrating {requirement}, including scope, responsibility, and outcome.": [
+    "Documenta una experiencia concreta que demuestre {requirement}, incluyendo alcance, responsabilidad y resultado.",
+    "Document a concrete experience demonstrating {requirement}, including scope, responsibility, and outcome."
+  ],
+  "Documenta una experiencia concreta que demuestre {requirement}, incluyendo alcance, responsabilidad y resultado.": [
+    "Documenta una experiencia concreta que demuestre {requirement}, incluyendo alcance, responsabilidad y resultado.",
+    "Document a concrete experience demonstrating {requirement}, including scope, responsibility, and outcome."
+  ],
+  "Verify the credential requirement for {requirement} and record an equivalent or in-progress qualification.": [
+    "Verifica la credencial requerida para {requirement} y registra una formación equivalente o en curso.",
+    "Verify the credential requirement for {requirement} and record an equivalent or in-progress qualification."
+  ],
+  "Verifica la credencial requerida para {requirement} y registra una formación equivalente o en curso.": [
+    "Verifica la credencial requerida para {requirement} y registra una formación equivalente o en curso.",
+    "Verify the credential requirement for {requirement} and record an equivalent or in-progress qualification."
+  ],
+  "Review and verify the available evidence for {requirement} before relying on this match.": [
+    "Revisa y verifica la evidencia de {requirement} antes de basarte en este match.",
+    "Review and verify the available evidence for {requirement} before relying on this match."
+  ],
+  "Revisa y verifica la evidencia de {requirement} antes de basarte en este match.": [
+    "Revisa y verifica la evidencia de {requirement} antes de basarte en este match.",
+    "Review and verify the available evidence for {requirement} before relying on this match."
+  ],
+  "{observed} confirmed professional years against {required} required.": [
+    "{observed} años de experiencia profesional confirmada frente a {required} requeridos.",
+    "{observed} confirmed professional years against {required} required."
+  ],
+  "{observed} años de experiencia profesional confirmada frente a {required} requeridos.": [
+    "{observed} años de experiencia profesional confirmada frente a {required} requeridos.",
+    "{observed} confirmed professional years against {required} required."
+  ],
+  "Observed professional seniority tier {observed} against tier {required}.": [
+    "Nivel profesional observado {observed} frente al nivel {required} requerido.",
+    "Observed professional seniority tier {observed} against tier {required}."
+  ],
+  "Nivel profesional observado {observed} frente al nivel {required} requerido.": [
+    "Nivel profesional observado {observed} frente al nivel {required} requerido.",
+    "Observed professional seniority tier {observed} against tier {required}."
+  ],
+  "Matched {observed} of {required} responsibility terms in confirmed experience.": [
+    "Coinciden {observed} de {required} términos de responsabilidad en la experiencia confirmada.",
+    "Matched {observed} of {required} responsibility terms in confirmed experience."
+  ],
+  "Coinciden {observed} de {required} términos de responsabilidad en la experiencia confirmada.": [
+    "Coinciden {observed} de {required} términos de responsabilidad en la experiencia confirmada.",
+    "Matched {observed} of {required} responsibility terms in confirmed experience."
+  ],
+  "StrongMatch": [
+    "Encaje fuerte",
+    "StrongMatch"
+  ],
+  "Encaje fuerte": [
+    "Encaje fuerte",
+    "StrongMatch"
+  ],
+  "GoodMatch": [
+    "Buen encaje",
+    "GoodMatch"
+  ],
+  "Buen encaje": [
+    "Buen encaje",
+    "GoodMatch"
+  ],
+  "PartialMatch": [
+    "Encaje parcial",
+    "PartialMatch"
+  ],
+  "Encaje parcial": [
+    "Encaje parcial",
+    "PartialMatch"
+  ],
+  "WeakMatch": [
+    "Encaje débil",
+    "WeakMatch"
+  ],
+  "Encaje débil": [
+    "Encaje débil",
+    "WeakMatch"
+  ],
+  "LowMatch": [
+    "Encaje bajo",
+    "LowMatch"
+  ],
+  "Encaje bajo": [
+    "Encaje bajo",
+    "LowMatch"
+  ],
+  "SkillGap": [
+    "Brecha de habilidad",
+    "SkillGap"
+  ],
+  "Brecha de habilidad": [
+    "Brecha de habilidad",
+    "SkillGap"
+  ],
+  "EvidenceGap": [
+    "Brecha de evidencia",
+    "EvidenceGap"
+  ],
+  "Brecha de evidencia": [
+    "Brecha de evidencia",
+    "EvidenceGap"
+  ],
+  "ExperienceGap": [
+    "Brecha de experiencia",
+    "ExperienceGap"
+  ],
+  "Brecha de experiencia": [
+    "Brecha de experiencia",
+    "ExperienceGap"
+  ],
+  "EducationCredentialGap": [
+    "Brecha de formación o credenciales",
+    "EducationCredentialGap"
+  ],
+  "Brecha de formación o credenciales": [
+    "Brecha de formación o credenciales",
+    "EducationCredentialGap"
+  ],
+  "VerificationGap": [
+    "Pendiente de verificación",
+    "VerificationGap"
+  ],
+  "Pendiente de verificación": [
+    "Pendiente de verificación",
+    "VerificationGap"
+  ],
+  "Behavioral": [
+    "Comportamiento",
+    "Behavioral"
+  ],
+  "Comportamiento": [
+    "Comportamiento",
+    "Behavioral"
+  ],
+  "Contextual": [
+    "Contextual",
+    "Contextual"
+  ],
+  "Evaluated": [
+    "Evaluado",
+    "Evaluated"
+  ],
+  "Evaluado": [
+    "Evaluado",
+    "Evaluated"
+  ],
+  "Saved immutable results: {count}": [
+    "Resultados inmutables guardados: {count}",
+    "Saved immutable results: {count}"
+  ],
+  "Resultados inmutables guardados: {count}": [
+    "Resultados inmutables guardados: {count}",
+    "Saved immutable results: {count}"
+  ],
+  "Invalid credentials.": [
+    "Correo o contraseña incorrectos.",
+    "Invalid credentials."
+  ],
+  "Verify your email before signing in.": [
+    "Verifica tu correo antes de entrar.",
+    "Verify your email before signing in."
+  ],
+  "Verifica tu correo antes de entrar.": [
+    "Verifica tu correo antes de entrar.",
+    "Verify your email before signing in."
+  ],
+  "Email is required.": [
+    "El correo es obligatorio.",
+    "Email is required."
+  ],
+  "El correo es obligatorio.": [
+    "El correo es obligatorio.",
+    "Email is required."
+  ],
+  "Password is required.": [
+    "La contraseña es obligatoria.",
+    "Password is required."
+  ],
+  "La contraseña es obligatoria.": [
+    "La contraseña es obligatoria.",
+    "Password is required."
+  ],
+  "Name is required.": [
+    "El nombre es obligatorio.",
+    "Name is required."
+  ],
+  "El nombre es obligatorio.": [
+    "El nombre es obligatorio.",
+    "Name is required."
+  ],
+  "Public registration is not enabled for this environment.": [
+    "El registro público no está habilitado en este entorno.",
+    "Public registration is not enabled for this environment."
+  ],
+  "El registro público no está habilitado en este entorno.": [
+    "El registro público no está habilitado en este entorno.",
+    "Public registration is not enabled for this environment."
+  ],
+  "Email or password exceeds the allowed length.": [
+    "El correo o la contraseña superan la longitud permitida.",
+    "Email or password exceeds the allowed length."
+  ],
+  "El correo o la contraseña superan la longitud permitida.": [
+    "El correo o la contraseña superan la longitud permitida.",
+    "Email or password exceeds the allowed length."
+  ],
+  "Accept the current privacy notice to create an account.": [
+    "Acepta el aviso de privacidad vigente para crear una cuenta.",
+    "Accept the current privacy notice to create an account."
+  ],
+  "Acepta el aviso de privacidad vigente para crear una cuenta.": [
+    "Acepta el aviso de privacidad vigente para crear una cuenta.",
+    "Accept the current privacy notice to create an account."
+  ],
+  "The verification link is invalid.": [
+    "El enlace de verificación no es válido.",
+    "The verification link is invalid."
+  ],
+  "El enlace de verificación no es válido.": [
+    "El enlace de verificación no es válido.",
+    "The verification link is invalid."
+  ],
+  "The password reset link is invalid.": [
+    "El enlace de recuperación no es válido.",
+    "The password reset link is invalid."
+  ],
+  "El enlace de recuperación no es válido.": [
+    "El enlace de recuperación no es válido.",
+    "The password reset link is invalid."
+  ],
+  "Confirm deletion and provide your current password.": [
+    "Confirma la eliminación e introduce tu contraseña actual.",
+    "Confirm deletion and provide your current password."
+  ],
+  "Confirma la eliminación e introduce tu contraseña actual.": [
+    "Confirma la eliminación e introduce tu contraseña actual.",
+    "Confirm deletion and provide your current password."
+  ],
+  "Account deletion could not be completed.": [
+    "No se pudo completar la eliminación de la cuenta.",
+    "Account deletion could not be completed."
+  ],
+  "No se pudo completar la eliminación de la cuenta.": [
+    "No se pudo completar la eliminación de la cuenta.",
+    "Account deletion could not be completed."
+  ],
+  "Page {page}": [
+    "Página {page}",
+    "Page {page}"
+  ],
+  "Página {page}": [
+    "Página {page}",
+    "Page {page}"
+  ],
+  "Home": [
+    "Inicio",
+    "Home"
+  ],
+  "Inicio": [
+    "Inicio",
+    "Home"
+  ],
+  "Remove {repository}": [
+    "Quitar {repository}",
+    "Remove {repository}"
+  ],
+  "Quitar {repository}": [
+    "Quitar {repository}",
+    "Remove {repository}"
+  ]
+}

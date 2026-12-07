@@ -8140,5 +8140,11 @@
     "hash": "9308b41bea6064f5af9b172fa2f92ea0d8ba2b2906114d72f292bc9f75c07226",
     "count": 1,
     "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
+  },
+  {
+    "path": "apps/web/e2e/sprint3-5.spec.ts",
+    "hash": "d299e5a00b4b0435a7dacf7e30afd6a86d951ecab1aafe823a05e6cffac899f1",
+    "count": 1,
+    "reason": "Synthetic GitHub fixture identifier preserved while adapting the real-backend browser selectors"
   }
 ]

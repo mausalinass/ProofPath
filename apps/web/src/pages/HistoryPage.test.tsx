@@ -1,3 +1,4 @@
+import { setLanguage } from '../i18n'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -6,7 +7,7 @@ import { request } from '../api/client'
 import { HistoryPage } from './HistoryPage'
 vi.mock('../api/client',()=>({request:vi.fn()}))
 function mount(){render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><HistoryPage/></QueryClientProvider>)}
-beforeEach(()=>vi.resetAllMocks())
+beforeEach(()=>{vi.resetAllMocks();setLanguage('es')})
 it('opens the immutable result and paginates only with the server cursor',async()=>{
  vi.mocked(request).mockResolvedValueOnce({items:[{id:'match-old',jobId:'job-a',jobTitle:'Python role',company:'Synthetic',createdAt:'2026-12-07T00:00:00Z',score:50,coverage:1}],nextCursor:'123.cursor'}).mockResolvedValueOnce({items:[],nextCursor:null})
  mount()

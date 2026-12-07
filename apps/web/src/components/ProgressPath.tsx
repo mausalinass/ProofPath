@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { useEffect, useRef } from 'react'
 export function ProgressPath() {
   const root = useRef<HTMLDivElement>(null)
@@ -9,5 +10,5 @@ export function ProgressPath() {
     window.addEventListener('scroll', update, { passive:true }); window.addEventListener('resize',update); paint()
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll',update); window.removeEventListener('resize',update) }
   }, [])
-  return <div ref={root} className="journey" aria-label="Currículum y proyectos conectados con tu siguiente oportunidad"><svg viewBox="0 0 840 260" preserveAspectRatio="none" aria-hidden="true"><path className="route" d="M80 180H230Q270 180 270 140V100Q270 75 310 75H470Q515 75 515 120V170Q515 200 560 200H700Q750 200 750 80"/><path className="route lit" pathLength="1000" d="M80 180H230Q270 180 270 140V100Q270 75 310 75H470Q515 75 515 120V170Q515 200 560 200H700Q750 200 750 80"/></svg><div className="float one" data-layer="resume"><strong><span className="tick">✓</span>Tu currículum</strong><small>Lo que sabes y has hecho.</small></div><div className="float two" data-layer="github"><strong>⌘ &nbsp;Tus proyectos</strong><small>Lo que respalda tu código.</small></div><div className="float three" data-layer="goal"><strong>↗ &nbsp;Tu siguiente paso</strong><small>Una oportunidad con contexto.</small></div></div>
+  return <div ref={root} className="journey" aria-label={t("Currículum y proyectos conectados con tu siguiente oportunidad")}><svg viewBox="0 0 840 260" preserveAspectRatio="none" aria-hidden="true"><path className="route" d="M80 180H230Q270 180 270 140V100Q270 75 310 75H470Q515 75 515 120V170Q515 200 560 200H700Q750 200 750 80"/><path className="route lit" pathLength="1000" d="M80 180H230Q270 180 270 140V100Q270 75 310 75H470Q515 75 515 120V170Q515 200 560 200H700Q750 200 750 80"/></svg><div className="float one" data-layer="resume"><strong><span className="tick">✓</span>{t("Tu currículum")}</strong><small>{t("Lo que sabes y has hecho.")}</small></div><div className="float two" data-layer="github"><strong>{t("⌘ &nbsp;Tus proyectos")}</strong><small>{t("Lo que respalda tu código.")}</small></div><div className="float three" data-layer="goal"><strong>{t("↗ &nbsp;Tu siguiente paso")}</strong><small>{t("Una oportunidad con contexto.")}</small></div></div>
 }

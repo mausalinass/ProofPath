@@ -1,3 +1,4 @@
+import { t, useLanguage } from './i18n'
 import { useMotionPreference } from './preferences'
 import { progressUxEnabled } from './features'
 import { BRAND_NAME } from './brand'
@@ -25,6 +26,8 @@ import './Progress.css'
 export default function App() {
   const location = usePath(), path = location.split('?')[0]
   const client = useQueryClient()
+  const language = useLanguage()
+  useEffect(()=>{document.documentElement.lang=language},[language])
   const motionEnabled = useMotionPreference()
   const previousLocation = useRef(location)
   useEffect(() => {
@@ -33,7 +36,7 @@ export default function App() {
   }, [location])
   const session = useQuery({ queryKey: ['session'], queryFn: api.session, retry: false })
   const logout = useMutation({ mutationFn: api.logout, onSuccess: () => { client.clear(); navigate('/login') } })
-  useEffect(() => { document.title = BRAND_NAME + ' · ' + ({ '/': 'Tu trabajo habla por ti', '/home': 'Mi espacio', '/jobs': 'Oportunidades', '/settings': 'Configuración', '/history': 'Historial', '/profile': 'Perfil', '/sources': 'Tus fuentes', '/login': 'Acceso', '/signup': 'Registro' }[path] ?? 'Tu espacio') }, [path])
+  useEffect(() => { document.title = BRAND_NAME + ' · ' + t(({ '/': 'Tu trabajo habla por ti', '/home': 'Mi espacio', '/jobs': 'Oportunidades', '/settings': 'Configuración', '/history': 'Historial', '/profile': 'Perfil', '/sources': 'Tus fuentes', '/login': 'Acceso', '/signup': 'Registro' }[path] ?? 'Tu espacio')) }, [path,language])
   useEffect(() => {
     function follow(event: globalThis.MouseEvent) {
       const target = event.target instanceof Element ? event.target : null
@@ -54,8 +57,8 @@ export default function App() {
   else if (path === '/verify-email') page = <AccountActionPage action="verify" />
   else if (path === '/forgot-password') page = <AccountActionPage action="forgot" />
   else if (path === '/reset-password') page = <AccountActionPage action="reset" />
-  else if (session.isPending) page = <Loading message="Comprobando tu sesión…" />
-  else if (session.isError) page = <ErrorNotice message="No pudimos conectar con tu espacio. Comprueba tu conexión y vuelve a intentar." retry={() => void session.refetch()} />
+  else if (session.isPending) page = <Loading message={t("Comprobando tu sesión…")} />
+  else if (session.isError) page = <ErrorNotice message={t("No pudimos conectar con tu espacio. Comprueba tu conexión y vuelve a intentar.")} retry={() => void session.refetch()} />
   else if (!session.data) page = <AuthPage signup={false} />
   else if (path === '/settings') page = <SettingsPage session={session.data} />
   else if (path === '/sources') page = <SourcesPage />
@@ -65,15 +68,15 @@ export default function App() {
   else if (path === '/onboarding/github') page = <GitHubPage />
   else if (path === '/jobs') page = <JobsPage key={location} />
   else if (path === '/home' || path === '/dashboard') page = <HomePage />
-  else page = <section className="card"><h1>Página no encontrada.</h1><a href="/home">Volver a tu dossier ↗</a></section>
+  else page = <section className="card"><h1>{t("Página no encontrada.")}</h1><a href="/home">{t("Volver a tu dossier ↗")}</a></section>
   const nav = publicPage ? [{ href: '/', label: 'Cómo funciona' }, { href: '/sources', label: 'Tu evidencia' }, { href: '/privacy', label: 'Privacidad' }] : [{ href: '/home', label: 'Mi espacio' }, { href: '/jobs', label: 'Oportunidades' }, { href: '/sources', label: 'Evidencia' }, ...(progressUxEnabled ? [{ href: '/history', label: 'Historial' }] : [])]
   return <div className="collage" data-paused={!motionEnabled}>
-    <a className="skip-link" href="#workspace-content">Saltar al contenido</a>
-    <header className="app-nav"><Brand /><nav aria-label="Main navigation">{nav.map(item => <a key={item.href} href={item.href} aria-current={path === item.href || item.href === '/home' && path === '/dashboard' ? 'page' : undefined}>{item.label}</a>)}</nav><div className="nav-account">{session.data ? <><a className="avatar" href="/profile" aria-label="Abrir mi perfil">{session.data.email.slice(0,1).toUpperCase()}</a><a className="nav-settings" href="/settings" aria-label="Configuración">⚙</a><button className="secondary logout-button" onClick={() => logout.mutate()} disabled={logout.isPending}>Salir</button></> : <><a className="button secondary" href="/login">Entrar</a><a className="button dark" href={import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/login'}>Empezar ↗</a></>}</div></header>
+    <a className="skip-link" href="#workspace-content">{t("Saltar al contenido")}</a>
+    <header className="app-nav"><Brand /><nav aria-label={t("Main navigation")}>{nav.map(item => <a key={item.href} href={item.href} aria-current={path === item.href || item.href === '/home' && path === '/dashboard' ? 'page' : undefined}>{t(item.label)}</a>)}</nav><div className="nav-account">{session.data ? <><a className="avatar" href="/profile" aria-label={t("Abrir mi perfil")}>{session.data.email.slice(0,1).toUpperCase()}</a><a className="nav-settings" href="/settings" aria-label={t("Configuración")}>⚙</a><button className="secondary logout-button" onClick={() => logout.mutate()} disabled={logout.isPending}>{t("Salir")}</button></> : <><a className="button secondary" href="/login">{t("Entrar")}</a><a className="button dark" href={import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/login'}>{t("Empezar ↗")}</a></>}</div></header>
     <main className="content" id="workspace-content" tabIndex={-1} key={publicPage ? path : 'workspace'}>
-      {logout.isError && <ErrorNotice message={logout.error.message} />}
-      {!publicPage && session.data && (path === '/sources' || path === '/evidence' || path.startsWith('/onboarding/')) && <nav className="evidence-tabs" aria-label="Evidence sources">{[{ href: '/sources', label: 'Tus fuentes' }, { href: '/onboarding/profile', label: 'Perfil' }, { href: '/onboarding/resume', label: 'Currículum' }, { href: '/onboarding/github', label: 'GitHub' }].map(item => <a key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}</nav>}
+      {logout.isError && <ErrorNotice message={t(logout.error.message)} />}
+      {!publicPage && session.data && (path === '/sources' || path === '/evidence' || path.startsWith('/onboarding/')) && <nav className="evidence-tabs" aria-label={t("Evidence sources")}>{[{ href: '/sources', label: 'Tus fuentes' }, { href: '/onboarding/profile', label: 'Perfil' }, { href: '/onboarding/resume', label: 'Currículum' }, { href: '/onboarding/github', label: 'GitHub' }].map(item => <a key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}</nav>}
       {page}
-    </main><footer className="app-footer"><Brand /><span>Tu trabajo, con contexto.</span><a href="/privacy">Privacidad</a><a href="/settings">Configuración</a></footer>
+    </main><footer className="app-footer"><Brand /><span>{t("Tu trabajo, con contexto.")}</span><a href="/privacy">{t("Privacidad")}</a><a href="/settings">{t("Configuración")}</a></footer>
   </div>
 }

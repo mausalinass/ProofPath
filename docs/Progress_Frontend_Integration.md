@@ -24,6 +24,6 @@ These are frontend checks with synthetic API interception. They do not establish
 
 ## Known scope and next validation
 
-The complete bilingual catalog and English selector remain part of the pending i18n work recorded in the completion checklist. Existing technical screens still contain legacy English strings. No simulated language selector or fabricated career data is included in the real app. The approved studio remains a visual reference, not the runtime.
+The subsequent bilingual work is complete for fixed UI copy and the Settings selector. Real local API journeys now pass. See Progress_Bilingual_Validation.md for the current results and external-provider limits. No simulated language selector or fabricated career data is included in the real app. The approved studio remains a visual reference, not the runtime.
 
 Before AWS deployment, obtain the owner's explicit approval, record previous frontend artifact/CloudFront versions, build with the intended navigation flag, and validate the real authenticated A/B journeys with synthetic documents. Verify history ownership, upload/confirmation, selected repo scans, offer confirmation, deterministic matches and tracking. Do not call the release ready until live checks and security gates are complete. Restore the preceding frontend artifact on regression, without database rollback or data deletion.
