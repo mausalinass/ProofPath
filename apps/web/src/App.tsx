@@ -1,3 +1,4 @@
+import { BRAND_NAME } from './brand'
 import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from './api/client'
@@ -27,7 +28,7 @@ export default function App() {
   }, [location])
   const session = useQuery({ queryKey: ['session'], queryFn: api.session, retry: false })
   const logout = useMutation({ mutationFn: api.logout, onSuccess: () => { client.clear(); navigate('/login') } })
-  useEffect(() => { document.title = 'ProofPath · ' + ({ '/': 'Tu trabajo habla por ti', '/home': 'Dossier profesional', '/jobs': 'Opportunity Matcher', '/settings': 'Privacidad', '/sources': 'Tus fuentes', '/login': 'Acceso', '/signup': 'Registro' }[path] ?? 'Tu espacio') }, [path])
+  useEffect(() => { document.title = BRAND_NAME + ' · ' + ({ '/': 'Tu trabajo habla por ti', '/home': 'Dossier profesional', '/jobs': 'Opportunity Matcher', '/settings': 'Privacidad', '/sources': 'Tus fuentes', '/login': 'Acceso', '/signup': 'Registro' }[path] ?? 'Tu espacio') }, [path])
   useEffect(() => {
     function follow(event: globalThis.MouseEvent) {
       const target = event.target instanceof Element ? event.target : null
@@ -62,11 +63,11 @@ export default function App() {
   const nav = [{ href: '/', label: 'Inicio' }, { href: '/home', label: 'Dashboard' }, { href: '/jobs', label: 'Matcher' }, { href: '/settings', label: 'Privacidad' }]
   return <div className="collage" data-paused={paused}>
     <a className="skip-link" href="#workspace-content">Saltar al contenido</a>
-    <header className="app-nav"><a className="brand" href="/" aria-label="ProofPath, inicio"><span className="brand-mark" aria-hidden="true">✓</span>ProofPath</a><nav aria-label="Main navigation">{nav.map(item => <a key={item.href} href={item.href} aria-current={path === item.href || item.href === '/home' && path === '/dashboard' ? 'page' : undefined}>{item.label}</a>)}</nav><div className="nav-account">{session.data ? <button className="secondary" onClick={() => logout.mutate()} disabled={logout.isPending}>Sign out</button> : <a className="nav-login" href="/login">Entrar ↗</a>}<button className="motion-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? 'Reanudar movimiento' : 'Pausar movimiento'}</button></div></header>
+    <header className="app-nav"><a className="brand" href="/" aria-label={`${BRAND_NAME}, inicio`}><span className="brand-mark" aria-hidden="true">✓</span>{BRAND_NAME}</a><nav aria-label="Main navigation">{nav.map(item => <a key={item.href} href={item.href} aria-current={path === item.href || item.href === '/home' && path === '/dashboard' ? 'page' : undefined}>{item.label}</a>)}</nav><div className="nav-account">{session.data ? <button className="secondary" onClick={() => logout.mutate()} disabled={logout.isPending}>Sign out</button> : <a className="nav-login" href="/login">Entrar ↗</a>}<button className="motion-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? 'Reanudar movimiento' : 'Pausar movimiento'}</button></div></header>
     <main className="content" id="workspace-content" tabIndex={-1} key={publicPage ? path : 'workspace'}>
       {logout.isError && <ErrorNotice message={logout.error.message} />}
       {!publicPage && session.data && (path === '/sources' || path === '/evidence' || path.startsWith('/onboarding/')) && <nav className="evidence-tabs" aria-label="Evidence sources">{[{ href: '/sources', label: 'Tus fuentes' }, { href: '/onboarding/profile', label: 'Perfil' }, { href: '/onboarding/resume', label: 'Currículum' }, { href: '/onboarding/github', label: 'GitHub' }].map(item => <a key={item.href} href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}</nav>}
       {page}
-    </main><footer className="app-footer"><strong>ProofPath</strong><span>Tu trabajo, con contexto.</span><a href="/privacy">Aviso de privacidad</a></footer>
+    </main><footer className="app-footer"><strong>{BRAND_NAME}</strong><span>Tu trabajo, con contexto.</span><a href="/privacy">Aviso de privacidad</a></footer>
   </div>
 }

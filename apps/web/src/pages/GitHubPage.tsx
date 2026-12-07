@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '../brand'
 import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { github } from '../api/github'
@@ -51,7 +52,7 @@ export function GitHubPage() {
   }
   if (status.isPending) return <Loading message="Checking GitHub connection…" />
   if (status.isError) return <ErrorNotice message={status.error.message} retry={() => void status.refetch()} />
-  if (!status.data.connected) return <section className="card github-connect"><h1>GitHub evidence</h1><p className="muted">ProofPath requests read-only Metadata and Contents access. Public repositories are never analyzed until you select them here.</p>{connect.isError && <ErrorNotice message={connect.error.message} />}<button onClick={() => connect.mutate()} disabled={connect.isPending}>{connect.isPending ? 'Preparing GitHub…' : 'Connect GitHub'}</button></section>
+  if (!status.data.connected) return <section className="card github-connect"><h1>GitHub evidence</h1><p className="muted">{BRAND_NAME} requests read-only Metadata and Contents access. Public repositories are never analyzed until you select them here.</p>{connect.isError && <ErrorNotice message={connect.error.message} />}<button onClick={() => connect.mutate()} disabled={connect.isPending}>{connect.isPending ? 'Preparing GitHub…' : 'Connect GitHub'}</button></section>
   return <section className="github-workspace" aria-labelledby="github-title">
     <div className="page-heading"><h1 id="github-title">GitHub evidence</h1><p className="muted">Connected as {status.data.login} · installation on {status.data.targetLogin}. Analysis is deterministic and fixed to a commit SHA.</p></div>
     <div className="card repository-picker"><div className="row-between"><div><h3>Select repositories</h3><p className="hint">Choose up to 5. GitHub access alone never counts as consent.</p></div><button className="secondary" onClick={() => synchronize.mutate()} disabled={synchronize.isPending}>{synchronize.isPending ? 'Refreshing…' : 'Refresh'}</button></div>
@@ -75,6 +76,6 @@ export function GitHubPage() {
       </div>}
     </div>
     <div className="card"><h3>GitHub evidence</h3>{evidence.isPending ? <Loading /> : evidence.isError ? <ErrorNotice message={evidence.error.message} retry={() => void evidence.refetch()} /> : evidence.data.length === 0 ? <p className="muted">No repository evidence yet. Save a selection and run analysis.</p> : <div className="evidence-list">{evidence.data.map(item => <article key={item.id} className="evidence-card"><div className="row-between"><strong>{item.originalTerm}</strong><span className={`badge ${item.lifecycle.toLowerCase()}`}>{item.strength} · {item.lifecycle}</span></div><p>{item.detail}</p><small>{item.repository} · {item.revisionSha.slice(0, 8)}{item.sourcePath ? ` · ${item.sourcePath}` : ''} · {Math.round(item.extractionConfidence * 100)}% extraction confidence</small></article>)}</div>}</div>
-    <div className="card disconnect"><h3>Disconnect GitHub</h3><p className="muted">New access and scans stop. Historical evidence remains marked stale until you delete your ProofPath account.</p><a className="button secondary" href="/settings">Administrar acceso y privacidad ↗</a></div>
+    <div className="card disconnect"><h3>Disconnect GitHub</h3><p className="muted">New access and scans stop. Historical evidence remains marked stale until you delete your {BRAND_NAME} account.</p><a className="button secondary" href="/settings">Administrar acceso y privacidad ↗</a></div>
   </section>
 }

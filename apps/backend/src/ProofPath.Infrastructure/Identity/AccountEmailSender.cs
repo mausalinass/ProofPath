@@ -13,12 +13,12 @@ public interface IAccountEmailSender
 public sealed class SesAccountEmailSender(IAmazonSimpleEmailServiceV2 ses, IConfiguration configuration) : IAccountEmailSender
 {
     public Task SendVerificationAsync(string email, string link, CancellationToken cancellationToken) =>
-        SendAsync(email, "Verify your ProofPath email", "Verify email", link,
-            "This link expires according to the ProofPath identity-token policy. If you did not create an account, ignore this message.", cancellationToken);
+        SendAsync(email, $"Verify your {ProductBrand.Name} email", "Verify email", link,
+            $"This link expires according to the {ProductBrand.Name} identity-token policy. If you did not create an account, ignore this message.", cancellationToken);
 
     public Task SendPasswordResetAsync(string email, string link, CancellationToken cancellationToken) =>
-        SendAsync(email, "Reset your ProofPath password", "Reset password", link,
-            "This single-use link expires according to the ProofPath identity-token policy. If you did not request it, ignore this message.", cancellationToken);
+        SendAsync(email, $"Reset your {ProductBrand.Name} password", "Reset password", link,
+            $"This single-use link expires according to the {ProductBrand.Name} identity-token policy. If you did not request it, ignore this message.", cancellationToken);
 
     private async Task SendAsync(string email, string subject, string action, string link, string explanation, CancellationToken cancellationToken)
     {

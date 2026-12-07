@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '../brand'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -20,7 +21,7 @@ export function AuthPage({ signup }: { signup: boolean }) {
     return await api.login(values.email, values.password)
   }, onSuccess: session => { if (session) { queryClient.clear(); navigate(signup ? '/sources' : '/home') } } })
   function submit(event: FormEvent) { event.preventDefault(); if (signup && confirmation !== values.password) { const field = (event.currentTarget as HTMLFormElement).elements.namedItem('confirmPassword') as HTMLInputElement; field.setCustomValidity('Las contraseñas no coinciden.'); field.reportValidity(); return } mutation.mutate() }
-  return <section className="auth"><a className="brand" href="/">ProofPath<span>Evidence for your next step.</span></a>
+  return <section className="auth"><a className="brand" href="/">{BRAND_NAME}<span>Evidence for your next step.</span></a>
     <div className="auth-layout"><section className="card form-card">
       <h1>{signup ? <>Empieza<br />por ti.</> : <>Vuelve a<br />tu camino.</>}</h1>
       <p className="muted">{signup ? 'Tu próxima oportunidad empieza con lo que ya construiste.' : 'Entra a tu espacio y sigue construyendo tu próxima oportunidad.'}</p>

@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '../brand'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ErrorNotice, Loading } from '../components/Feedback'
@@ -62,7 +63,7 @@ function JobForm({ title, input, setInput, submit, pending, error, submitLabel =
 }) {
   const valid = input.description.trim().length >= 100 && input.description.trim().length <= 50000
   return <section className="card job-form"><h2>{title}</h2><div className="form-grid"><label>Company <span className="hint">Recommended</span><input name="company" autoComplete="off" value={input.company ?? ''} maxLength={255} onChange={e => setInput({ ...input, company: e.target.value })} /></label><label>Role title <span className="hint">Recommended</span><input name="title" autoComplete="off" value={input.title ?? ''} maxLength={255} onChange={e => setInput({ ...input, title: e.target.value })} /></label></div>
-    <label>Source URL <span className="hint">Optional metadata; ProofPath does not scrape this page.</span><input name="sourceUrl" type="url" autoComplete="off" spellCheck={false} value={input.sourceUrl ?? ''} maxLength={2048} placeholder="https://…" onChange={e => setInput({ ...input, sourceUrl: e.target.value })} /></label>
+    <label>Source URL <span className="hint">Optional metadata; {BRAND_NAME} does not scrape this page.</span><input name="sourceUrl" type="url" autoComplete="off" spellCheck={false} value={input.sourceUrl ?? ''} maxLength={2048} placeholder="https://…" onChange={e => setInput({ ...input, sourceUrl: e.target.value })} /></label>
     <label>Job description <span className="hint">Required · 100–50,000 characters</span><textarea name="description" autoComplete="off" rows={10} value={input.description} onChange={e => setInput({ ...input, description: e.target.value })} /></label>
     <div className="row-between"><span className={'character-count ' + (valid ? '' : 'invalid')}>{input.description.trim().length.toLocaleString()} / 50,000</span><button disabled={!valid || pending} onClick={submit}>{pending ? 'Saving…' : submitLabel}</button></div>
     {error && <ErrorNotice message={error} />}

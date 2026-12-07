@@ -209,3 +209,18 @@ After Session 5 report:
 
 `Terminamos las cinco sesiones. ProofPath esta listo para el rediseno visual y la validacion final.`
 
+
+## Phase 7 — Progress rebranding (screen-reference checkpoint)
+
+- [x] Capture prebrand Git tag and dedicated branch.
+- [x] Centralize public brand in frontend and email runtime constants.
+- [x] Update visible brand and HTML metadata without changing technical identity.
+- [x] Add reproducible inventory and exact-line exception gate.
+- [x] Record Spanish default, English setting, and nonblocking match decisions.
+- [ ] Receive and approve screen references before new UX implementation.
+- [ ] Complete full bilingual UI and preference persistence with approved screens.
+- [ ] Obtain explicit approval for AWS staging deployment.
+- [ ] Validate deployed branding and synthetic authenticated journeys in staging.
+- [ ] Resolve existing CI security dependency blocker before release approval.
+
+See `Phase_7_Rebranding.md`. Production is not authorized.
