@@ -27,3 +27,11 @@ These are frontend checks with synthetic API interception. They do not establish
 The subsequent bilingual work is complete for fixed UI copy and the Settings selector. Real local API journeys now pass. See Progress_Bilingual_Validation.md for the current results and external-provider limits. No simulated language selector or fabricated career data is included in the real app. The approved studio remains a visual reference, not the runtime.
 
 Before AWS deployment, obtain the owner's explicit approval, record previous frontend artifact/CloudFront versions, build with the intended navigation flag, and validate the real authenticated A/B journeys with synthetic documents. Verify history ownership, upload/confirmation, selected repo scans, offer confirmation, deterministic matches and tracking. Do not call the release ready until live checks and security gates are complete. Restore the preceding frontend artifact on regression, without database rollback or data deletion.
+
+## Approved-screen layout correction — 2026-12-07
+
+A copied study rule made the outer .auth section a two-column grid, while the real AuthPage already had its own .auth-layout grid. This nested layout compressed both the form and illustration and placed the footnote in a second column. The former overflow-only checks did not detect this because the narrow content still fit the viewport.
+
+Removed the conflicting study grid rule. The outer auth section is now a block and only auth-layout owns the responsive columns. Restored approved form width, scene proportions, full-width footnote, password-toggle placement and an unclipped goal card. Recovery and privacy use a single centered card. Narrow widths use the full-width form. Unauthenticated protected paths now show public navigation alongside the access form. Auth functions, languages and data handling are preserved.
+
+The visual review covered 84 unauthenticated views (six routes, seven widths, two languages) with no JavaScript errors, horizontal overflow or compressed desktop form/scene. The browser regression now asserts outer display mode, minimum form/scene widths and footnote position. The updated regression, frontend build, ESLint, 19 frontend tests, translation gate and brand gate passed. No backend or AWS changes were made.

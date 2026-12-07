@@ -5414,5 +5414,29 @@
   "Quitar {repository}": [
     "Quitar {repository}",
     "Remove {repository}"
+  ],
+  "Your work has": [
+    "Tu trabajo tiene",
+    "Your work has"
+  ],
+  "Tu trabajo tiene": [
+    "Tu trabajo tiene",
+    "Your work has"
+  ],
+  "a lot to say.": [
+    "mucho que contar.",
+    "a lot to say."
+  ],
+  "mucho que contar.": [
+    "mucho que contar.",
+    "a lot to say."
+  ],
+  "Give your next opportunity context.": [
+    "Dale contexto a tu siguiente oportunidad.",
+    "Give your next opportunity context."
+  ],
+  "Dale contexto a tu siguiente oportunidad.": [
+    "Dale contexto a tu siguiente oportunidad.",
+    "Give your next opportunity context."
   ]
 }

@@ -40,6 +40,6 @@ export function AuthPage({ signup }: { signup: boolean }) {
       </form>}
       {!signup && <p className="auth-switch"><a href="/forgot-password">{t("Forgot your password?")}</a></p>}
       <p className="auth-switch">{signup ? t("¿Ya tienes una cuenta?") : t("¿Es tu primera vez?")} <a href={signup ? '/login' : import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/privacy'}>{signup ? t("Sign in") : import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? t("Crear cuenta") : t("Consultar acceso y privacidad")}</a></p>
-    </section><aside className="auth-art"><h2>{signup ? <>{t("Tu historia")}{' '}<br />{t("tiene futuro.")}</> : <>{t("Lo que hiciste.")}{' '}<br />{t("Lo que viene.")}</>}</h2><ProgressPath /><p>{t("Primero, tu cuenta. Después, tus proyectos y tu currículum. Un paso a la vez.")}</p></aside></div><p className="footnote">{t("Tu trabajo, con contexto. Tu información, bajo tu control.")}</p>
+    </section><aside className="auth-art"><h2>{t("Tu trabajo tiene")}<br />{t("mucho que contar.")}</h2><p>{t("Dale contexto a tu siguiente oportunidad.")}</p><ProgressPath /></aside></div><p className="footnote">{t("Tu trabajo, con contexto. Tu información, bajo tu control.")}</p>
   </section>
 }
