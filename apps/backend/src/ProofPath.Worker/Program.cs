@@ -10,6 +10,7 @@ using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 
 var builder = Host.CreateApplicationBuilder(args);
+ProofPath.Infrastructure.PortableStagingProfile.Validate(builder.Configuration, builder.Environment.EnvironmentName);
 builder.Services.Configure<Microsoft.Extensions.Logging.Console.SimpleConsoleFormatterOptions>(options => options.IncludeScopes = true);
 if (string.Equals(builder.Configuration["Deployment:EnvironmentName"], "production", StringComparison.OrdinalIgnoreCase) &&
     !builder.Configuration.GetValue<bool>("OpenAI:RealDataProcessingApproved"))

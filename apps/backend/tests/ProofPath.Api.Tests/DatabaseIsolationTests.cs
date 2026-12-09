@@ -26,6 +26,27 @@ public sealed class DatabaseIsolationTests(ApiFixture fixture)
             string.Join('\n', policies.Split('\n').Where(line => !line.StartsWith('\\'))), owner))
             await install.ExecuteNonQueryAsync();
 
+        // Simulate Supabase default browser-role grants in the disposable database.
+        await using (var setup = new NpgsqlCommand("""
+            DO $roles$ BEGIN
+                IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+                IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+                IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='service_role') THEN CREATE ROLE service_role NOLOGIN; END IF;
+            END $roles$;
+            GRANT SELECT ON "AspNetUsers", "DataProtectionKeys", "CandidateProfiles" TO anon, authenticated, service_role;
+            """, owner)) await setup.ExecuteNonQueryAsync();
+        var lockdown = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "supabase-lockdown.sql"));
+        for (var repeat=0;repeat<2;repeat++)
+        {
+            await using var secure = new NpgsqlCommand(string.Join('\n', lockdown.Split('\n').Where(line=>!line.StartsWith('\\'))),owner);
+            await secure.ExecuteNonQueryAsync();
+        }
+        await using (var check = new NpgsqlCommand("""
+            SELECT has_table_privilege('anon','"AspNetUsers"','SELECT')
+                OR has_table_privilege('authenticated','"CandidateProfiles"','SELECT')
+                OR has_table_privilege('service_role','"DataProtectionKeys"','SELECT')
+            """, owner)) Assert.Equal(false,await check.ExecuteScalarAsync());
+
         var suffix = Guid.NewGuid().ToString("N");
         var apiRole = "pp_api_" + suffix;
         var workerRole = "pp_worker_" + suffix;

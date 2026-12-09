@@ -258,3 +258,16 @@ See `Progress_Bilingual_Validation.md` for fixtures, limitations and recovery.
 - [ ] Deploy and validate this candidate in AWS staging after separate approval.
 
 See `Progress_Studio_Alignment.md`. Local verification does not close production or live-provider gates.
+
+## Portable staging preparation — 2026-12-09
+
+- [x] Prepare private Supabase storage adapter and optional portable account-email adapter.
+- [x] Prepare current Railway IaC, Vercel proxy/SPA configuration and safe generator.
+- [x] Preserve closed registration, synthetic scope, secure cookies, CSRF and antivirus.
+- [x] Prepare restricted PostgreSQL logins, browser-role lockdown and synthetic A/B bootstrap.
+- [ ] Confirm owner free-tier accounts/quotas, connect provider credentials and review the remote plan.
+- [ ] Deploy the new staging only within approved free resources.
+- [ ] Verify remote A/B journeys, OAuth, near-limit uploads, deletion, backups, alerts and email.
+- [ ] Obtain separate production approval; no production promotion is authorized.
+
+See `Portable_Staging_Migration.md`. AWS data recovery is separate from a clean synthetic staging.

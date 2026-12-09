@@ -24,6 +24,7 @@
     <ProjectReference Include="..\..\src\ProofPath.Api\ProofPath.Api.csproj" />
     <ProjectReference Include="..\..\src\ProofPath.Worker\ProofPath.Worker.csproj" />
     <None Include="..\..\..\..\infra\postgres-runtime-security.sql" Link="postgres-runtime-security.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\..\infra\portable\supabase-lockdown.sql" Link="supabase-lockdown.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

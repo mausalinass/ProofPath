@@ -31,3 +31,5 @@ output/progress-studio/home.png
 output/progress-studio/mobile.png
 output/progress-screen-reference/
 output/progress-screen-*.jpg
+# Generated for the owner-selected staging API; contains no credentials.
+apps/web/vercel.json

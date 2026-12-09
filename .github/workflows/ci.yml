@@ -37,6 +37,12 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Validate portable staging preparation (no deployment)
+        working-directory: .
+        run: |
+          npm ci --prefix infra/portable/railway --ignore-scripts
+          npm --prefix infra/portable/railway run check
+          node --test scripts/portable-staging.test.mjs
 
   e2e:
     runs-on: ubuntu-latest

@@ -1,0 +1,34 @@
+using System.Net;
+using System.Text.Json;
+using Microsoft.Extensions.Configuration;
+using ProofPath.Infrastructure.Identity;
+
+namespace ProofPath.Api.Tests;
+
+public sealed class PortableEmailTests
+{
+    private sealed class Handler(Func<HttpRequestMessage,Task<HttpResponseMessage>> respond) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct)=>respond(request);
+    }
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task SendsOnlyRequestedAccountActionAndSanitizesProviderErrors(bool success)
+    {
+        var config=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?> {
+            ["Email:ApiKey"]="synthetic-key",["Email:SenderAddress"]="sender@example.test"
+        }).Build();
+        var sender=new ResendAccountEmailSender(new HttpClient(new Handler(async request=> {
+            Assert.Equal("https://api.resend.com/emails",request.RequestUri!.AbsoluteUri);
+            Assert.Equal("synthetic-key",request.Headers.Authorization!.Parameter);
+            using var json=JsonDocument.Parse(await request.Content!.ReadAsStringAsync());
+            Assert.Equal("recipient@example.test",json.RootElement.GetProperty("to")[0].GetString());
+            Assert.Contains("https://synthetic.example/reset-password?token=synthetic",json.RootElement.GetProperty("text").GetString());
+            return new HttpResponseMessage(success?HttpStatusCode.OK:HttpStatusCode.BadRequest){Content=new StringContent("private-provider-error")};
+        })),config);
+        var task=sender.SendPasswordResetAsync("recipient@example.test","https://synthetic.example/reset-password?token=synthetic",default);
+        if(success) await task;
+        else Assert.DoesNotContain("private-provider-error",(await Assert.ThrowsAsync<IOException>(()=>task)).Message);
+    }
+}

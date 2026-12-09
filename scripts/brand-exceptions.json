@@ -8146,5 +8146,179 @@
     "hash": "d299e5a00b4b0435a7dacf7e30afd6a86d951ecab1aafe823a05e6cffac899f1",
     "count": 1,
     "reason": "Synthetic GitHub fixture identifier preserved while adapting the real-backend browser selectors"
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/ProductionConfiguration.cs",
+    "hash": "e19443b2411b44c50dd902a051400106deff6b7abd6d8f0319447e6fbcd1a2a3",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/SyntheticStagingAccounts.cs",
+    "hash": "785ac6eccf48320c82da54ced289fcfc2245a4b0ee73c213f522d95d935e9f9d",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/SyntheticStagingAccounts.cs",
+    "hash": "8f4c1b2c759b2597248078208851022c898b272268bc62553ccccab98ccedac2",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/SyntheticStagingAccounts.cs",
+    "hash": "e16dec261afff11f32989fe48f64bb168e0039aebfe5e131960d9ffee3052950",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/SyntheticStagingAccounts.cs",
+    "hash": "2ba6065d238d11e272a49a55038b57d2c06c271659129626db2e9ca00abcd47c",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/SyntheticStagingAccounts.cs",
+    "hash": "1aafdfe4e85620f24e44d4ed47a8c44f66cd1c62cb204658052baf8e52cbf426",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Worker/Program.cs",
+    "hash": "01bbd32118799481d6d3a35c80aff84caa7044d351c4354ab819857e779d823e",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Files/SupabasePrivateFileStore.cs",
+    "hash": "62f98e8563e1c3d1fe4c54dc951527bdbb6e92d81b5b1544536a2fce5bfe9962",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Files/SupabasePrivateFileStore.cs",
+    "hash": "b0d16d2f6c83dcb0b8e1d4e194e02fa6c5776959d79c032525fa874264c1213e",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Identity/ResendAccountEmailSender.cs",
+    "hash": "9308b41bea6064f5af9b172fa2f92ea0d8ba2b2906114d72f292bc9f75c07226",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/PortableStagingProfile.cs",
+    "hash": "301e9825ce8c24d53ae3d79723c9d6ac2f114f0c166b408008292eb43e779c65",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/PortableConfigurationTests.cs",
+    "hash": "8003987fd08e65da1700dec4e69c72cb9793906025fefc36b937a04b1a2908a0",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/PortableConfigurationTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/PortableEmailTests.cs",
+    "hash": "8f4c1b2c759b2597248078208851022c898b272268bc62553ccccab98ccedac2",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/PortableEmailTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SupabaseStorageTests.cs",
+    "hash": "62f98e8563e1c3d1fe4c54dc951527bdbb6e92d81b5b1544536a2fce5bfe9962",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SupabaseStorageTests.cs",
+    "hash": "4b848eadd7f91674ac8d3a05769cb5e60dbda6ca7319c6dba46bf41a32fe4e63",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SupabaseStorageTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SyntheticStagingAccountsTests.cs",
+    "hash": "8003987fd08e65da1700dec4e69c72cb9793906025fefc36b937a04b1a2908a0",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SyntheticStagingAccountsTests.cs",
+    "hash": "8f4c1b2c759b2597248078208851022c898b272268bc62553ccccab98ccedac2",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SyntheticStagingAccountsTests.cs",
+    "hash": "e16dec261afff11f32989fe48f64bb168e0039aebfe5e131960d9ffee3052950",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SyntheticStagingAccountsTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SyntheticStagingAccountsTests.cs",
+    "hash": "4abfd13410f9716295ab6711f319abc64bfb1cfa793c597da5c845fc94d1ad0f",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "docs/Portable_Staging_Migration.md",
+    "hash": "2d42ade511e028e5f49b267b1b082fcf510bcd292dd41faebea53bb06bb8d6de",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "infra/portable/railway/.railway/railway.ts",
+    "hash": "26b515a5f8854da91ed2eecd51f6ec2b9d77ae6edd9a835e34d3ea914b36c94a",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "infra/portable/supabase-logins.sql",
+    "hash": "9748efa842760e8d2927dcda58a8cfbfe0c21f0540a500f984ae2d36b490c65d",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "infra/portable/supabase-logins.sql",
+    "hash": "4296bf2e016a40a3ec4d81296f69e95bfcc9841023c7c55bb3e26dbb070d25f5",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "scripts/check-portable-staging.ps1",
+    "hash": "f607009c9f9244b21364d5bc7daa77ab151a177f69a880e1c78a8530f088c8dc",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "docs/Portable_Staging_Migration.md",
+    "hash": "795ce4243a6b664535fb648a8a184f7dd596b97ac481832c5c69c1854ec509e6",
+    "count": 1,
+    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
   }
 ]

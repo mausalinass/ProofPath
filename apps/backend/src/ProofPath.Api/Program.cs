@@ -27,6 +27,8 @@ using Amazon.SimpleEmailV2;
 var builder = WebApplication.CreateBuilder(args);
 ProductionConfiguration.Validate(builder.Configuration, builder.Environment);
 builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
+if (string.Equals(builder.Configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase))
+    builder.Services.AddHttpsRedirection(options => options.HttpsPort = 443);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<DatabaseTenantContext>();
 builder.Services.AddDbContext<ProofPathDbContext>((services, options) =>
@@ -65,8 +67,14 @@ if (builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Te
     builder.Services.AddSingleton<IAccountEmailSender, DisabledAccountEmailSender>();
 else
 {
-    builder.Services.AddSingleton<IAmazonSimpleEmailServiceV2>(_ => new AmazonSimpleEmailServiceV2Client());
-    builder.Services.AddSingleton<IAccountEmailSender, SesAccountEmailSender>();
+    if (string.Equals(builder.Configuration["Email:Provider"], "Resend", StringComparison.OrdinalIgnoreCase))
+        builder.Services.AddSingleton<IAccountEmailSender>(_ => new ResendAccountEmailSender(
+            new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(30) }, builder.Configuration));
+    else
+    {
+        builder.Services.AddSingleton<IAmazonSimpleEmailServiceV2>(_ => new AmazonSimpleEmailServiceV2Client());
+        builder.Services.AddSingleton<IAccountEmailSender, SesAccountEmailSender>();
+    }
 }
 builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddCookie(IdentityConstants.ApplicationScheme, options =>
 {
@@ -143,15 +151,23 @@ if (args.Contains("--migrate", StringComparer.OrdinalIgnoreCase))
     await scope.ServiceProvider.GetRequiredService<ProofPathDbContext>().Database.MigrateAsync();
     return;
 }
+if (args.Contains("--seed-synthetic-staging", StringComparer.OrdinalIgnoreCase))
+{
+    await SyntheticStagingAccounts.ProvisionAsync(app.Services,builder.Configuration,app.Environment);
+    Console.WriteLine("Two synthetic staging accounts are ready. Credentials were not printed.");
+    return;
+}
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing")) app.UseHsts();
 var forwardedHeaders = new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
-    ForwardedProtoHeaderName = "CloudFront-Forwarded-Proto",
+    ForwardedProtoHeaderName = string.Equals(builder.Configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase)
+        ? "X-Forwarded-Proto" : "CloudFront-Forwarded-Proto",
     ForwardLimit = 2
 };
-// Production ingress is restricted by security group to the reviewed load balancer/CloudFront path.
+// AWS ingress is restricted by security group. Railway must terminate TLS and overwrite forwarded
+// headers at its managed edge; the portable runbook includes a mandatory spoofing/cookie check.
 forwardedHeaders.KnownIPNetworks.Clear();
 forwardedHeaders.KnownProxies.Clear();
 app.UseForwardedHeaders(forwardedHeaders);
@@ -174,7 +190,9 @@ app.Use(async (context, next) =>
         Stopwatch.GetElapsedTime(started).TotalMilliseconds, traceId);
 });
 app.UseCors("Frontend");
-if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing")) app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"))
+    app.UseWhen(context => !(string.Equals(builder.Configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase)
+        && context.Request.Path.StartsWithSegments("/health")), branch => branch.UseHttpsRedirection());
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();

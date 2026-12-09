@@ -177,3 +177,7 @@ Before launch, restore an RDS snapshot into a new isolated database and validate
 Production needs a separate environment, role trust, privacy acceptance for real résumés, user-facing privacy notice, email verification and password recovery. Do not promote staging approval automatically.
 
 Use [Production_Launch_Checklist.md](Production_Launch_Checklist.md) for approval, launch and rollback. Never perform an in-place database rollback. Redeploy the previous immutable application first; if data rollback is required, restore the pre-deployment snapshot into isolation, validate it, and switch only through a reviewed change set.
+
+## Alternative portable staging (prepared, not deployed)
+
+The owner authorized preparing a Vercel/Supabase/Railway staging with synthetic data only and no paid plan. See `Portable_Staging_Migration.md` for configuration, role security, acceptance checks, cost limits and remaining account access. Existing AWS procedures remain historical/operational references; no resources or records were removed.
