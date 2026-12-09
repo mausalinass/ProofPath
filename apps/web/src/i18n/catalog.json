@@ -2800,7 +2800,7 @@
     "Continue"
   ],
   "Ready to compare": [
-    "Lista para comparar",
+    "Listas para comparar",
     "Ready to compare"
   ],
   "Lista para comparar": [
@@ -5438,5 +5438,297 @@
   "Dale contexto a tu siguiente oportunidad.": [
     "Dale contexto a tu siguiente oportunidad.",
     "Give your next opportunity context."
+  ],
+  "Your evidence starts with you.": [
+    "Tu evidencia empieza contigo.",
+    "Your evidence starts with you."
+  ],
+  "Tu evidencia empieza contigo.": [
+    "Tu evidencia empieza contigo.",
+    "Your evidence starts with you."
+  ],
+  "Manage résumé ↗": [
+    "Gestionar currículum ↗",
+    "Manage résumé ↗"
+  ],
+  "Gestionar currículum ↗": [
+    "Gestionar currículum ↗",
+    "Manage résumé ↗"
+  ],
+  "Your profile sources": [
+    "Fuentes de tu perfil",
+    "Your profile sources"
+  ],
+  "Fuentes de tu perfil": [
+    "Fuentes de tu perfil",
+    "Your profile sources"
+  ],
+  "Your evaluations": [
+    "Tus evaluaciones",
+    "Your evaluations"
+  ],
+  "Tus evaluaciones": [
+    "Tus evaluaciones",
+    "Your evaluations"
+  ],
+  "See what evidence and requirements were used in each comparison.": [
+    "Consulta qué evidencia y requisitos se usaron en cada comparación.",
+    "See what evidence and requirements were used in each comparison."
+  ],
+  "Consulta qué evidencia y requisitos se usaron en cada comparación.": [
+    "Consulta qué evidencia y requisitos se usaron en cada comparación.",
+    "See what evidence and requirements were used in each comparison."
+  ],
+  "Your information has a purpose.": [
+    "Tu información tiene un propósito.",
+    "Your information has a purpose."
+  ],
+  "Tu información tiene un propósito.": [
+    "Tu información tiene un propósito.",
+    "Your information has a purpose."
+  ],
+  "Understand what you share and what you can control.": [
+    "Entiende qué compartes y qué puedes controlar.",
+    "Understand what you share and what you can control."
+  ],
+  "Entiende qué compartes y qué puedes controlar.": [
+    "Entiende qué compartes y qué puedes controlar.",
+    "Understand what you share and what you can control."
+  ],
+  "Check what supports your experience.": [
+    "Revisa lo que respalda tu experiencia.",
+    "Check what supports your experience."
+  ],
+  "Revisa lo que respalda tu experiencia.": [
+    "Revisa lo que respalda tu experiencia.",
+    "Check what supports your experience."
+  ],
+  "Continue where you left off.": [
+    "Continúa donde lo dejaste.",
+    "Continue where you left off."
+  ],
+  "Continúa donde lo dejaste.": [
+    "Continúa donde lo dejaste.",
+    "Continue where you left off."
+  ],
+  "Your evidence is connected.": [
+    "Tu evidencia está conectada.",
+    "Your evidence is connected."
+  ],
+  "Tu evidencia está conectada.": [
+    "Tu evidencia está conectada.",
+    "Your evidence is connected."
+  ],
+  "Review my evidence": [
+    "Revisar mis evidencias",
+    "Review my evidence"
+  ],
+  "Revisar mis evidencias": [
+    "Revisar mis evidencias",
+    "Review my evidence"
+  ],
+  "Your improvement plan": [
+    "Tu plan de mejora",
+    "Your improvement plan"
+  ],
+  "Tu plan de mejora": [
+    "Tu plan de mejora",
+    "Your improvement plan"
+  ],
+  "Explore my profile ↗": [
+    "Explorar mi perfil ↗",
+    "Explore my profile ↗"
+  ],
+  "Explorar mi perfil ↗": [
+    "Explorar mi perfil ↗",
+    "Explore my profile ↗"
+  ],
+  "Understand my match": [
+    "Entender mi match",
+    "Understand my match"
+  ],
+  "Entender mi match": [
+    "Entender mi match",
+    "Understand my match"
+  ],
+  "Save the description and review requirements before comparing.": [
+    "Guarda la descripción y revisa los requisitos antes de comparar.",
+    "Save the description and review requirements before comparing."
+  ],
+  "Guarda la descripción y revisa los requisitos antes de comparar.": [
+    "Guarda la descripción y revisa los requisitos antes de comparar.",
+    "Save the description and review requirements before comparing."
+  ],
+  "Understand your fit.": [
+    "Entiende tu encaje.",
+    "Understand your fit."
+  ],
+  "Entiende tu encaje.": [
+    "Entiende tu encaje.",
+    "Understand your fit."
+  ],
+  "Save, compare and decide your next step.": [
+    "Guarda, compara y decide tu siguiente paso.",
+    "Save, compare and decide your next step."
+  ],
+  "Guarda, compara y decide tu siguiente paso.": [
+    "Guarda, compara y decide tu siguiente paso.",
+    "Save, compare and decide your next step."
+  ],
+  "Filter opportunities": [
+    "Filtrar oportunidades",
+    "Filter opportunities"
+  ],
+  "Filtrar oportunidades": [
+    "Filtrar oportunidades",
+    "Filter opportunities"
+  ],
+  "Listas para comparar": [
+    "Listas para comparar",
+    "Ready to compare"
+  ],
+  "Needs review": [
+    "Por revisar",
+    "Needs review"
+  ],
+  "Por revisar": [
+    "Por revisar",
+    "Needs review"
+  ],
+  "We will compare with your evidence.": [
+    "Compararemos con tu evidencia.",
+    "We will compare with your evidence."
+  ],
+  "Compararemos con tu evidencia.": [
+    "Compararemos con tu evidencia.",
+    "We will compare with your evidence."
+  ],
+  "You confirm the requirements.": [
+    "Tú confirmas los requisitos.",
+    "You confirm the requirements."
+  ],
+  "Tú confirmas los requisitos.": [
+    "Tú confirmas los requisitos.",
+    "You confirm the requirements."
+  ],
+  "First review the extracted requirements. Then we generate the comparison.": [
+    "Primero revisas lo extraído. Después generamos la comparación.",
+    "First review the extracted requirements. Then we generate the comparison."
+  ],
+  "Primero revisas lo extraído. Después generamos la comparación.": [
+    "Primero revisas lo extraído. Después generamos la comparación.",
+    "First review the extracted requirements. Then we generate the comparison."
+  ],
+  "View recommendations ↗": [
+    "Ver recomendaciones ↗",
+    "View recommendations ↗"
+  ],
+  "Ver recomendaciones ↗": [
+    "Ver recomendaciones ↗",
+    "View recommendations ↗"
+  ],
+  "Save tracking ↗": [
+    "Guardar seguimiento ↗",
+    "Save tracking ↗"
+  ],
+  "Guardar seguimiento ↗": [
+    "Guardar seguimiento ↗",
+    "Save tracking ↗"
+  ],
+  "Your workspace. Your way.": [
+    "Tu espacio. A tu manera.",
+    "Your workspace. Your way."
+  ],
+  "Tu espacio. A tu manera.": [
+    "Tu espacio. A tu manera.",
+    "Your workspace. Your way."
+  ],
+  "Configure language and control connections and data.": [
+    "Configura el idioma y controla conexiones y datos.",
+    "Configure language and control connections and data."
+  ],
+  "Configura el idioma y controla conexiones y datos.": [
+    "Configura el idioma y controla conexiones y datos.",
+    "Configure language and control connections and data."
+  ],
+  "Check your email.": [
+    "Revisa tu correo.",
+    "Check your email."
+  ],
+  "Revisa tu correo.": [
+    "Revisa tu correo.",
+    "Check your email."
+  ],
+  "Recover your access.": [
+    "Recupera tu acceso.",
+    "Recover your access."
+  ],
+  "Recupera tu acceso.": [
+    "Recupera tu acceso.",
+    "Recover your access."
+  ],
+  "A new password.": [
+    "Una nueva contraseña.",
+    "A new password."
+  ],
+  "Una nueva contraseña.": [
+    "Una nueva contraseña.",
+    "A new password."
+  ],
+  "GitHub": [
+    "GitHub",
+    "GitHub"
+  ],
+  "What you built counts.": [
+    "Lo que construiste cuenta.",
+    "What you built counts."
+  ],
+  "Lo que construiste cuenta.": [
+    "Lo que construiste cuenta.",
+    "What you built counts."
+  ],
+  "Back to my sources ↗": [
+    "Volver a mis fuentes ↗",
+    "Back to my sources ↗"
+  ],
+  "Volver a mis fuentes ↗": [
+    "Volver a mis fuentes ↗",
+    "Back to my sources ↗"
+  ],
+  "Vuelve a tu camino.": [
+    "Vuelve a tu camino.",
+    "Return to your path."
+  ],
+  "Return to your path.": [
+    "Vuelve a tu camino.",
+    "Return to your path."
+  ],
+  "Tu evidencia para comparar.": [
+    "Tu evidencia para comparar.",
+    "Your evidence for comparison."
+  ],
+  "Your evidence for comparison.": [
+    "Tu evidencia para comparar.",
+    "Your evidence for comparison."
+  ],
+  "Conectar GitHub ↗": [
+    "Conectar GitHub ↗",
+    "Connect GitHub ↗"
+  ],
+  "Connect GitHub ↗": [
+    "Conectar GitHub ↗",
+    "Connect GitHub ↗"
+  ],
+  "UserConfirmed": [
+    "Confirmado por ti",
+    "UserConfirmed"
+  ],
+  "Normalized": [
+    "Normalizado",
+    "Normalized"
+  ],
+  "Unresolved": [
+    "Sin resolver",
+    "Unresolved"
   ]
 }

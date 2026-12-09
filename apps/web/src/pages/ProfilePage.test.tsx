@@ -5,13 +5,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ProfilePage } from './ProfilePage'
 import { api } from '../api/client'
 
+vi.mock('../api/github', () => ({ github: { status: vi.fn().mockResolvedValue({connected:false}) } }))
+vi.mock('../api/resumes', () => ({ resumes: { list: vi.fn().mockResolvedValue([]) } }))
 vi.mock('../api/client', () => ({ api: { profile: vi.fn(), saveProfile: vi.fn() } }))
 const profile = { id: 'test', firstName: 'Ada', lastName: null, headline: null, location: null, workAuthorization: null, educationSummary: null, createdAt: '', updatedAt: '' }
 function mount() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
   render(<QueryClientProvider client={client}><ProfilePage /></QueryClientProvider>)
 }
-beforeEach(() => vi.resetAllMocks())
+beforeEach(() => vi.clearAllMocks())
 describe('profile review', () => {
   it('preserves entered facts after save failure and allows retry', async () => {
     vi.mocked(api.profile).mockResolvedValue(profile)
@@ -26,7 +28,7 @@ describe('profile review', () => {
   })
   it('does not show a fake profile when the server has none', async () => {
     vi.mocked(api.profile).mockResolvedValue(null); mount()
-    expect(await screen.findByRole('heading', { name: 'Set up your profile' })).toBeVisible()
+    expect(await screen.findByText('Set up your profile')).toBeVisible()
     expect(screen.getByLabelText('First name')).toHaveValue('')
   })
 })

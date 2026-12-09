@@ -248,3 +248,13 @@ See `Progress_Frontend_Integration.md` for the exact scope and recovery procedur
 - [ ] Live staging/provider verification and release approval.
 
 See `Progress_Bilingual_Validation.md` for fixtures, limitations and recovery.
+
+## Approved studio alignment — 2026-12-09
+
+- [x] Compare all 17 real route variants with the approved study.
+- [x] Restore authentication, dashboard, offers, match, sources, resume, GitHub, profile, settings and privacy compositions.
+- [x] Preserve API operations, layered motion, scroll illumination and system/browser motion preferences.
+- [x] Keep Spanish default and the persistent English selector.
+- [ ] Deploy and validate this candidate in AWS staging after separate approval.
+
+See `Progress_Studio_Alignment.md`. Local verification does not close production or live-provider gates.

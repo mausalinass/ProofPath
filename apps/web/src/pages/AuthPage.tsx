@@ -5,7 +5,7 @@ import type { FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { ErrorNotice } from '../components/Feedback'
-import { ProgressPath } from '../components/ProgressPath'
+import { AuthScene } from '../components/AuthScene'
 import { navigate } from '../navigation'
 
 export function AuthPage({ signup }: { signup: boolean }) {
@@ -21,10 +21,10 @@ export function AuthPage({ signup }: { signup: boolean }) {
     }
     return await api.login(values.email, values.password)
   }, onSuccess: session => { if (session) { queryClient.clear(); navigate(signup ? '/sources' : '/home') } } })
-  function submit(event: FormEvent) { event.preventDefault(); if (signup && confirmation !== values.password) { const field = (event.currentTarget as HTMLFormElement).elements.namedItem('confirmPassword') as HTMLInputElement; field.setCustomValidity('Las contraseñas no coinciden.'); field.reportValidity(); return } mutation.mutate() }
+  function submit(event: FormEvent) { event.preventDefault(); if (signup && confirmation !== values.password) { const field = (event.currentTarget as HTMLFormElement).elements.namedItem('confirmPassword') as HTMLInputElement; field.setCustomValidity(t("Las contraseñas no coinciden.")); field.reportValidity(); return } mutation.mutate() }
   return <section className="auth"><a className="brand" href="/">{BRAND_NAME}<span>{t("Evidence for your next step.")}</span></a>
     <div className="auth-layout"><section className="card form-card">
-      <h1>{signup ? <>{t("Empieza")}{' '}<br />{t("por ti.")}</> : <>{t("Vuelve a")}{' '}<br />{t("tu camino.")}</>}</h1>
+      <h1>{signup ? <>{t("Tu próximo paso")}{' '}<br />{t("empieza aquí.")}</> : t("Vuelve a tu camino.")}</h1>
       <p className="muted">{signup ? t("Tu próxima oportunidad empieza con lo que ya construiste.") : t("Entra a tu espacio y sigue construyendo tu próxima oportunidad.")}</p>
       {signup && registeredEmail && !mutation.isPending && !mutation.isError ? <div role="status"><p>{t("Check your email to verify the account before signing in.")}</p><a href="/login">{t("Return to sign in")}</a></div> : <form onSubmit={submit}>
         {signup && <div className="form-grid">{(['firstName', 'lastName'] as const).map(field => <label key={field}>{field === 'firstName' ? t("First name") : t("Last name (optional)")}
@@ -40,6 +40,6 @@ export function AuthPage({ signup }: { signup: boolean }) {
       </form>}
       {!signup && <p className="auth-switch"><a href="/forgot-password">{t("Forgot your password?")}</a></p>}
       <p className="auth-switch">{signup ? t("¿Ya tienes una cuenta?") : t("¿Es tu primera vez?")} <a href={signup ? '/login' : import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/privacy'}>{signup ? t("Sign in") : import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? t("Crear cuenta") : t("Consultar acceso y privacidad")}</a></p>
-    </section><aside className="auth-art"><h2>{t("Tu trabajo tiene")}<br />{t("mucho que contar.")}</h2><p>{t("Dale contexto a tu siguiente oportunidad.")}</p><ProgressPath /></aside></div><p className="footnote">{t("Tu trabajo, con contexto. Tu información, bajo tu control.")}</p>
+    </section><AuthScene/></div><p className="footnote">{t("Tu trabajo, con contexto. Tu información, bajo tu control.")}</p>
   </section>
 }

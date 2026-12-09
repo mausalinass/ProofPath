@@ -1,3 +1,4 @@
+import { AuthScene } from '../components/AuthScene'
 import { t } from '../i18n'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
@@ -16,8 +17,8 @@ export function AccountActionPage({ action }: { action: 'verify' | 'forgot' | 'r
     else await api.resetPassword(email, token, password)
   } })
   function submit(event: FormEvent) { event.preventDefault(); mutation.mutate() }
-  const title = action === 'verify' ? 'Verify your email' : action === 'forgot' ? 'Reset your password' : 'Choose a new password'
-  return <section className="auth">
+  const title = action === 'verify' ? 'Revisa tu correo.' : action === 'forgot' ? 'Recupera tu acceso.' : 'Una nueva contraseña.'
+  return <section className="auth"><div className="auth-layout">
     <section className="card form-card"><h1>{t(title)}</h1>
       {mutation.isSuccess ? <div role="status"><p>{action === 'forgot' ? t("If that verified account exists, a reset link has been sent.") : t("Done. You can now sign in.")}</p><a href="/login">{t("Return to sign in")}</a></div> : <form onSubmit={submit}>
         <label>{t("Email")}<input type="email" autoComplete="email" required value={email} readOnly={action !== 'forgot'} onChange={event => setEmail(event.target.value)} /></label>
@@ -25,5 +26,5 @@ export function AccountActionPage({ action }: { action: 'verify' | 'forgot' | 'r
         {mutation.isError && <ErrorNotice message={mutation.error.message} />}
         <button disabled={mutation.isPending || action !== 'forgot' && !token}>{mutation.isPending ? t("Please wait…") : action === 'verify' ? t("Verify email") : action === 'forgot' ? t("Send reset link") : t("Reset password")}</button>
       </form>}
-    </section></section>
+    </section><AuthScene/></div></section>
 }

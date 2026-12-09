@@ -36,7 +36,7 @@ export function ResumePage() {
   const selected = list.data.find(item => item.id === selection) ?? list.data[0]
   return <section className="resume-workspace" aria-labelledby="resume-heading">
     <div className="page-heading"><h1 id="resume-heading">{t("Résumé evidence")}</h1><p className="muted">{t("Upload, review and confirm. Only the facts you confirm become active evidence.")}</p></div>
-    <div className="card"><h3>{t("Add a résumé")}</h3><p className="hint">{t("Private PDF or DOCX · up to 10 MB · text-based documents only")}</p>
+    <div className="approved-resume-grid"><div className="approved-resume-main">{selected ? <ResumeVersion key={selected.id} resume={selected}/> : <section className="card"><h2>{t('No résumé yet')}</h2><p className="muted">{t('Start with your latest résumé. You will be able to correct the extracted facts before confirming them.')}</p></section>}</div><div className="approved-resume-aside">    <div className="card"><h3>{t("Add a résumé")}</h3><p className="hint">{t("Private PDF or DOCX · up to 10 MB · text-based documents only")}</p>
       <form onSubmit={event => { event.preventDefault(); if (file) upload.mutate(file) }}>
         <label>{t("Résumé file")}<input ref={fileInput} type="file" accept=".pdf,.docx" disabled={upload.isPending} onChange={event => {
           const picked = event.target.files?.[0]; upload.reset(); setFileError('')
@@ -47,10 +47,9 @@ export function ResumePage() {
         <button disabled={!file || upload.isPending}>{upload.isPending ? t("Uploading privately…") : t("Upload résumé")}</button>
       </form><p className="hint resume-policy">{t("Confirming a new version replaces the active résumé facts. Earlier versions remain in your private history until you delete your account.")}</p>
     </div>
-    {list.data.length === 0 ? <div className="card"><h3>{t("No résumé yet")}</h3><p className="muted">{t("Start with your latest résumé. You will be able to correct the extracted facts before confirming them.")}</p></div> :
-      <div className="resume-layout"><aside className="card resume-versions" aria-label={t("Résumé versions")}><h3>{t("Your versions")}</h3>{list.data.map(item => <button key={item.id} className="secondary version-button" aria-pressed={selected?.id === item.id} onClick={() => setSelection(item.id)}>
+<aside className="card resume-versions" aria-label={t("Résumé versions")}><h3>{t("Your versions")}</h3>{list.data.map(item => <button key={item.id} className="secondary version-button" aria-pressed={selected?.id === item.id} onClick={() => setSelection(item.id)}>
         <strong>{t("Version")} {item.version}{item.active ? ' '+t('· Active') : ''}</strong><span>{item.fileName}</span><small>{formatDate(item.createdAt,false)}{item.confirmedAt ? ' '+t('· Confirmed') : ''}</small>
-      </button>)}</aside><div>{selected && <ResumeVersion key={selected.id} resume={selected} />}</div></div>}
+      </button>)}</aside></div></div>
   </section>
 }
 

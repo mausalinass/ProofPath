@@ -35,3 +35,7 @@ A copied study rule made the outer .auth section a two-column grid, while the re
 Removed the conflicting study grid rule. The outer auth section is now a block and only auth-layout owns the responsive columns. Restored approved form width, scene proportions, full-width footnote, password-toggle placement and an unclipped goal card. Recovery and privacy use a single centered card. Narrow widths use the full-width form. Unauthenticated protected paths now show public navigation alongside the access form. Auth functions, languages and data handling are preserved.
 
 The visual review covered 84 unauthenticated views (six routes, seven widths, two languages) with no JavaScript errors, horizontal overflow or compressed desktop form/scene. The browser regression now asserts outer display mode, minimum form/scene widths and footnote position. The updated regression, frontend build, ESLint, 19 frontend tests, translation gate and brand gate passed. No backend or AWS changes were made.
+
+## Whole-app study alignment — 2026-12-09
+
+Supersedes the auth-only correction above: recovery, reset and verification now share the approved illustrated scene. All 17 route variants have been compared with the study, with real API functions retained. See `Progress_Studio_Alignment.md` for the per-screen changes, intentional differences required by real data/security controls, browser matrix and deployment boundary.

@@ -77,7 +77,7 @@ describe('job intelligence', () => {
     await userEvent.setup().click(await screen.findByRole('button', { name: /Engineer/ }))
     expect((await screen.findAllByText('86%')).length).toBeGreaterThan(0)
     expect(screen.getByText('matching-v1')).toBeInTheDocument()
-    expect(await screen.findByText('Add stronger C# evidence')).toBeInTheDocument()
+    expect((await screen.findAllByText('Add stronger C# evidence')).length).toBe(2)
     expect(screen.getByText('Score history')).toBeInTheDocument()
     expect(screen.getByText('Keep the next step visible')).toBeInTheDocument()
     await userEvent.setup().click(screen.getByText('C#'))
