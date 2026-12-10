@@ -4,9 +4,13 @@ namespace ProofPath.Infrastructure;
 
 public static class PortableStagingProfile
 {
+    public static bool IsEnabled(IConfiguration configuration) =>
+        string.Equals(configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(configuration["Deployment:Platform"], "Codespaces", StringComparison.OrdinalIgnoreCase);
+
     public static void Validate(IConfiguration configuration, string environmentName)
     {
-        if (!string.Equals(configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase)) return;
+        if (!IsEnabled(configuration)) return;
         if (environmentName != "Staging" || configuration["Deployment:EnvironmentName"] != "staging" ||
             !configuration.GetValue<bool>("Deployment:SyntheticDataOnly") || configuration.GetValue<bool>("Auth:RegistrationEnabled") ||
             configuration.GetValue<bool>("OpenAI:RealDataProcessingApproved"))

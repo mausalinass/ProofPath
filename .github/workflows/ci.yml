@@ -44,6 +44,7 @@ jobs:
           npm --prefix infra/portable/railway run check
           node --test scripts/portable-staging.test.mjs
           node --test scripts/migration-data.test.mjs
+          node --test scripts/codespaces-compose.test.mjs
 
   e2e:
     runs-on: ubuntu-latest
@@ -91,6 +92,8 @@ jobs:
       - run: cfn-lint infra/foundation.yml infra/production.yml infra/frontend.yml infra/staging-rotation.yml
       - name: Verify staging rotation recovery
         run: python scripts/test-staging-rotation.py
+      - name: Verify private Codespaces staging preparation
+        run: python scripts/test-codespaces-staging.py
       - name: Verify deployed antivirus health check
         run: python scripts/test-clamav-health.py
       - run: docker compose -f compose.production.yml config --quiet

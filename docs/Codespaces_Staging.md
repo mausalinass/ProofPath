@@ -1,0 +1,91 @@
+# Progress — staging temporal en GitHub Codespaces
+
+Estado: preparación verificada localmente; la conexión remota y recorridos A/B dependen de introducir secretos privados y aceptar el entorno real. Supabase mantiene el esquema existente y sus permisos. No se ejecutan migraciones al arrancar. AWS y producción quedan fuera del alcance.
+
+## 1. Acceso y cuota gratuita
+
+1. Inicia sesión en https://github.com con **mausalinass**, propietario de ProofPath, no con la cuenta sintética B.
+2. Consulta https://github.com/settings/billing y la cuota de Codespaces. GitHub Free personal incluye 120 core-hours (aproximadamente 60 horas de una máquina de 2 núcleos) y 15 GB-mes de almacenamiento. Comprueba el saldo real de tu cuenta antes de crear el entorno. No añadas tarjeta ni habilites gasto adicional. Si ya existe un método de pago, confirma que Codespaces tiene un presupuesto que bloquea el uso adicional; no basta con una alerta.
+3. Una vez publicada esta preparación en su rama, abre https://github.com/mausalinass/ProofPath y selecciona la rama **staging-portable-preparation**. Code > Codespaces > menú > New with options. Selecciona la configuración Progress, máquina **2-core / 8 GB**, y, si se ofrece, **US East** para las pruebas dirigidas a Louisville. No selecciones un plan o una máquina de pago fuera de la cuota.
+4. No hay autoarranque: crear el entorno consume cuota de cómputo mientras esté activo. El almacenamiento también cuenta mientras esté detenido. Si la cuota de almacenamiento disponible no alcanza para las imágenes, detente sin activar facturación.
+
+Fuentes: [cuotas](https://docs.github.com/en/billing/reference/product-usage-included), [uso incluido](https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage).
+
+## 2. Secretos privados — nunca en el chat, Git, VITE_* ni capturas
+
+Preferido: Settings de tu cuenta GitHub > Codespaces > Secrets > New secret (https://github.com/settings/codespaces). Autoriza únicamente el repositorio ProofPath. Estos secretos son para **Codespaces**, no Actions ni Dependabot. Reinicia el Codespace después de añadirlos. Alternativa: el comando configure solicita valores con entrada oculta en su terminal privada.
+
+| Nombre | Valor que introduces tú |
+|---|---|
+| `PROGRESS_DB_API_PASSWORD` | Contraseña existente de `progress_api` en Supabase |
+| `PROGRESS_DB_WORKER_PASSWORD` | Contraseña distinta de `progress_worker` |
+| `PROGRESS_SUPABASE_SECRET_KEY` | Clave secreta del servidor del proyecto staging (`sb_secret_…` o service-role legacy), nunca anon/publishable |
+| `PROGRESS_OPENAI_API_KEY` | Clave del proyecto OpenAI de pruebas; su consumo se factura aparte |
+| `PROGRESS_GITHUB_APP_ID` | ID de la App GitHub de **staging** |
+| `PROGRESS_GITHUB_APP_SLUG` | Slug de esa App |
+| `PROGRESS_GITHUB_CLIENT_ID` | OAuth client ID de esa App |
+| `PROGRESS_GITHUB_CLIENT_SECRET` | OAuth client secret de esa App |
+| `PROGRESS_GITHUB_PRIVATE_KEY_PEM` | PEM completo existente de esa App (multilínea o con `\n`) |
+| `PROGRESS_TEST_A_PASSWORD` | Contraseña fuerte nueva para la cuenta sintética A, mínimo 12 caracteres y política Identity |
+| `PROGRESS_TEST_B_PASSWORD` | Contraseña fuerte diferente para B |
+
+No se pueden recuperar contraseñas desde Supabase. No cambies la contraseña de postgres ni des privilegios administrativos a los usuarios runtime. API y Worker usan su propia conexión de sesión 5432 con VerifyFull y CA fijada por hash; no el pooler transaccional 6543. El dominio del pooler contiene `aws` por la infraestructura interna de Supabase y no reactiva tu cuenta AWS.
+
+`configure.py` guarda archivos privados fuera del repositorio en `~/.local/share/progress-staging/runtime` (directorio 700, secretos 600); Docker los utiliza al arrancar. No guardes esa carpeta en copias compartidas. El secreto Storage es potente: permanece solo en API/Worker y se mantiene el bucket privado; el acceso de cada candidato sigue pasando por la autorización del backend.
+
+## 3. Preparar y arrancar
+
+En la terminal del Codespace, en la raíz del repositorio:
+
+```bash
+bash infra/codespaces/staging.sh configure
+bash infra/codespaces/staging.sh build
+bash infra/codespaces/staging.sh start
+bash infra/codespaces/staging.sh check
+```
+
+No uses `docker compose config` sin `--quiet`: podría imprimir secretos. No uses `set -x`. Build es secuencial para limitar RAM. ClamAV tiene 4 GiB; API y Worker tienen 768 MiB cada uno. Son límites iniciales de staging pendientes de medición con documentos válidos/límite de 10 MiB. Si hay OOM, no se debe desactivar antivirus ni cambiar a una máquina que exceda la cuota sin revisar.
+
+El único puerto reenviado es **8080 privado**: frontend compilado, API bajo `/api/`, mismo origen HTTPS, cookies Secure y CSRF. PostgreSQL, API directa y ClamAV no publican puertos. Nginx descarta cabeceras de proxy recibidas y establece las del único ingreso. La limitación por IP puede agrupar usuarios detrás del proxy de Codespaces; no es una configuración de escala productiva.
+
+No se migran/importan datos, no se inicia ningún proceso contra AWS ni se crean cuentas automáticamente. **Worker permanece pausado** al principio; readiness de DB no acredita análisis funcionando.
+
+## 4. GitHub y cuentas A/B
+
+`configure` muestra la URL exacta. En la App de STAGING del propietario, revisa y configura:
+
+- Homepage y Setup URL: `https://NOMBRE-8080.app.github.dev/onboarding/github` (Homepage también puede usar la raíz).
+- OAuth callback: `https://NOMBRE-8080.app.github.dev/api/v1/github/callback`.
+- Conserva los permisos read-only y las instalaciones sintéticas `mausalinass/proofpath-test-a` y `locomaurcios/proofpath-test-b`.
+- No cambies ninguna App de producción. Los cambios de acceso/URL se revisan antes de guardarlos. Este documento no los aplica automáticamente.
+- Si eliminas y recreas el Codespace cambia el nombre/URL: vuelve a configure y revisa callbacks. No elimines el entorno durante una prueba activa.
+
+Desde la terminal privada:
+
+```bash
+bash infra/codespaces/staging.sh seed-accounts
+bash infra/codespaces/staging.sh enable-synthetic-processing
+bash infra/codespaces/staging.sh check
+```
+
+El comando crea únicamente `progress-test-a@example.test` y `progress-test-b@example.test`, con el aprovisionador ya existente. No restablece contraseñas existentes y rechaza credenciales diferentes para una cuenta ya creada. La API no permite registro público. Los secretos de contraseñas de prueba solo se pasan al contenedor efímero, no al servicio API/Worker permanente.
+
+El puerto privado requiere la sesión del propietario de Codespaces. Para comparar usuarios **de Progress** A/B se usan sesiones de aplicación distintas, pero para autorizar las instalaciones GitHub se necesitan los titulares correctos. La segunda cuenta GitHub puede no tener acceso al puerto privado: para un recorrido externo con B hará falta revisar una compartición autorizada o una apertura temporal del único puerto 8080. **Esta preparación no hace público ningún puerto.** No afirmar validación OAuth B hasta resolver ese acceso y comprobar la instalación ajena rechazada.
+
+## 5. Aceptación pendiente en el entorno real
+
+- Readiness + cookies Secure/HttpOnly/SameSite + CSRF + rechazo de cabeceras Host/proxy falsificadas.
+- Roles API/Worker, RLS y aislamiento HTTP A/B en perfil, repositorios, currículums, evaluaciones e historial/matches.
+- Subir PDF/DOCX sintéticos válidos y cerca del límite, rechazar inválidos y EICAR, comprobar revisión/confirmación y análisis terminado por Worker.
+- OAuth propio A/B y rechazo de instalación ajena, análisis de repositorios y revocación controlada.
+- Extracción de oferta, match y recuperación del historial, español por defecto/inglés y movimientos.
+- Medir memoria/disco y cuota remanente; comprobar contenedores sin reinicios/OOM. No se garantiza 24/7.
+- Correo de recuperación/verificación permanece desactivado como en staging previo. Requiere remitente probado para habilitarlo; la funcionalidad no se elimina del código.
+
+## 6. Detener sin perder los datos de Supabase
+
+```bash
+bash infra/codespaces/staging.sh stop
+```
+
+Después, en https://github.com/codespaces, menú del Codespace > **Stop codespace**. Detener solo los contenedores no detiene el cobro de cuota de cómputo del Codespace. No usar `down -v`, prune, borrado de volúmenes ni comandos de eliminación de Supabase. Los datos persistentes siguen en Supabase; el almacenamiento del Codespace consume cuota mientras exista. Antes de borrarlo o de su eliminación por retención, conserva los cambios en Git y los secretos en un gestor privado. Es staging temporal, no alojamiento de producción.

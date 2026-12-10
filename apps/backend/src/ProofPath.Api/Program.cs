@@ -27,7 +27,7 @@ using Amazon.SimpleEmailV2;
 var builder = WebApplication.CreateBuilder(args);
 ProductionConfiguration.Validate(builder.Configuration, builder.Environment);
 builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
-if (string.Equals(builder.Configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase))
+if (ProofPath.Infrastructure.PortableStagingProfile.IsEnabled(builder.Configuration))
     builder.Services.AddHttpsRedirection(options => options.HttpsPort = 443);
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<DatabaseTenantContext>();
@@ -162,12 +162,12 @@ if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"
 var forwardedHeaders = new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
-    ForwardedProtoHeaderName = string.Equals(builder.Configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase)
+    ForwardedProtoHeaderName = ProofPath.Infrastructure.PortableStagingProfile.IsEnabled(builder.Configuration)
         ? "X-Forwarded-Proto" : "CloudFront-Forwarded-Proto",
     ForwardLimit = 2
 };
-// AWS ingress is restricted by security group. Railway must terminate TLS and overwrite forwarded
-// headers at its managed edge; the portable runbook includes a mandatory spoofing/cookie check.
+// AWS ingress is restricted by security group. Portable ingress must overwrite forwarded headers;
+// Codespaces exposes only its local nginx gateway, never the API port. Verify cookies/spoofing in QA.
 forwardedHeaders.KnownIPNetworks.Clear();
 forwardedHeaders.KnownProxies.Clear();
 app.UseForwardedHeaders(forwardedHeaders);
@@ -191,7 +191,7 @@ app.Use(async (context, next) =>
 });
 app.UseCors("Frontend");
 if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"))
-    app.UseWhen(context => !(string.Equals(builder.Configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase)
+    app.UseWhen(context => !(ProofPath.Infrastructure.PortableStagingProfile.IsEnabled(builder.Configuration)
         && context.Request.Path.StartsWithSegments("/health")), branch => branch.UseHttpsRedirection());
 app.UseAuthentication();
 app.UseAuthorization();

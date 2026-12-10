@@ -1,0 +1,50 @@
+name: progress-codespaces-staging
+services:
+  clamav:
+    image: clamav/clamav@sha256:ebec5bc138401b36ae987caa1a3fa3c3b2a21ed3d51f0bfa5852825e663e67b0
+    mem_limit: 4g
+    volumes: [signatures:/var/lib/clamav]
+    healthcheck:
+      test: [CMD, clamdscan, '--ping=1']
+      interval: 20s
+      timeout: 10s
+      retries: 18
+      start_period: 180s
+    networks: [runtime]
+    logging: &logs
+      driver: json-file
+      options: { max-size: '5m', max-file: '2' }
+  api:
+    build: { context: ../.., dockerfile: apps/backend/Dockerfile.api }
+    env_file:
+      - path: '${PROGRESS_RUNTIME_DIR:?run configure}/api.env'
+        format: raw
+    mem_limit: 768m
+    volumes: ['${PROGRESS_RUNTIME_DIR}/supabase-ca.crt:/run/progress/supabase-ca.crt:ro']
+    depends_on: { clamav: { condition: service_healthy } }
+    networks: [runtime]
+    logging: *logs
+  worker:
+    build: { context: ../.., dockerfile: apps/backend/Dockerfile.worker }
+    env_file:
+      - path: '${PROGRESS_RUNTIME_DIR:?run configure}/worker.env'
+        format: raw
+    environment:
+      Analysis__ProcessingEnabled: '${PROGRESS_PROCESSING_ENABLED:-false}'
+    mem_limit: 768m
+    volumes: ['${PROGRESS_RUNTIME_DIR}/supabase-ca.crt:/run/progress/supabase-ca.crt:ro']
+    depends_on: { clamav: { condition: service_healthy } }
+    networks: [runtime]
+    logging: *logs
+  web:
+    build: { context: ../.., dockerfile: apps/web/Dockerfile, args: { VITE_API_URL: '' } }
+    mem_limit: 128m
+    ports: ['127.0.0.1:8080:8080']
+    volumes: ['${PROGRESS_RUNTIME_DIR}/nginx.conf:/etc/nginx/conf.d/default.conf:ro']
+    depends_on: [api]
+    networks: [runtime]
+    logging: *logs
+networks:
+  runtime: {}
+volumes:
+  signatures: {}

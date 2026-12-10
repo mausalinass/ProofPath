@@ -1,0 +1,43 @@
+server {
+  listen 8080;
+  server_name __PROGRESS_HOST__;
+  if ($host != "__PROGRESS_HOST__") { return 444; }
+  root /usr/share/nginx/html;
+  index index.html;
+  client_max_body_size 12m;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy no-referrer always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+  add_header Content-Security-Policy "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+  add_header Strict-Transport-Security "max-age=86400" always;
+  location /api/ {
+    proxy_pass http://api:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Host __PROGRESS_HOST__;
+    # This is the only ingress: overwrite, never append client-supplied proxy headers.
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header CloudFront-Forwarded-Proto "";
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Host "";
+    proxy_set_header Forwarded "";
+    proxy_read_timeout 180s;
+    proxy_send_timeout 180s;
+    proxy_hide_header Server;
+  }
+  location ~ ^/health/(live|ready)$ {
+    proxy_pass http://api:8080;
+    proxy_set_header Host __PROGRESS_HOST__;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header CloudFront-Forwarded-Proto "";
+    proxy_set_header X-Forwarded-Host "";
+    proxy_set_header Forwarded "";
+  }
+  location /assets/ {
+    try_files $uri =404;
+    expires 1y;
+  }
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}

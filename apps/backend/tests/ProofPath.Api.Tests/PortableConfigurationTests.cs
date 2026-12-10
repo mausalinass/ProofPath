@@ -28,6 +28,26 @@ public sealed class PortableConfigurationTests
     public void AllowsReviewedPrivatePortableStaging() => ProductionConfiguration.Validate(
         new ConfigurationBuilder().AddInMemoryCollection(Settings()).Build(),new EnvironmentStub());
 
+    [Fact]
+    public void AllowsCodespacesStagingWithoutChangingAwsProfile()
+    {
+        var settings = Settings(); settings["Deployment:Platform"] = "Codespaces";
+        ProductionConfiguration.Validate(new ConfigurationBuilder().AddInMemoryCollection(settings).Build(), new EnvironmentStub());
+    }
+
+    [Theory]
+    [InlineData("Auth:RegistrationEnabled", "true")]
+    [InlineData("Deployment:SyntheticDataOnly", "false")]
+    [InlineData("Deployment:EnvironmentName", "production")]
+    [InlineData("OpenAI:RealDataProcessingApproved", "true")]
+    [InlineData("Frontend:Origins:0", "http://synthetic.app.github.dev")]
+    public void CodespacesCannotBypassPortableSecurity(string key, string value)
+    {
+        var settings = Settings(); settings["Deployment:Platform"] = "Codespaces"; settings[key] = value;
+        Assert.Throws<InvalidOperationException>(() => ProductionConfiguration.Validate(
+            new ConfigurationBuilder().AddInMemoryCollection(settings).Build(), new EnvironmentStub()));
+    }
+
     [Theory]
     [InlineData("Deployment:EnvironmentName","production")]
     [InlineData("Deployment:SyntheticDataOnly","false")]

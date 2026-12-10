@@ -1,13 +1,14 @@
 -- Dedicated staging project, schema owner, AFTER migrations and runtime policies.
--- Passwords are intentionally absent. Set each with psql \password (interactive, not in SQL files/history).
+-- Passwords are intentionally absent. New users stay NOLOGIN until the owner sets each privately
+-- with psql \password (interactive, not in SQL files/history), then explicitly enables LOGIN.
 \set ON_ERROR_STOP on
 BEGIN;
 DO $logins$ BEGIN
     IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='progress_api') THEN
-        CREATE ROLE progress_api LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+        CREATE ROLE progress_api NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
     END IF;
     IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='progress_worker') THEN
-        CREATE ROLE progress_worker LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+        CREATE ROLE progress_worker NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
     END IF;
     IF EXISTS(SELECT FROM pg_roles WHERE rolname IN ('progress_api','progress_worker')
         AND (rolsuper OR rolcreatedb OR rolcreaterole OR rolbypassrls)) THEN
