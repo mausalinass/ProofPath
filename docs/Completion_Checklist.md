@@ -271,3 +271,16 @@ See `Progress_Studio_Alignment.md`. Local verification does not close production
 - [ ] Obtain separate production approval; no production promotion is authorized.
 
 See `Portable_Staging_Migration.md`. AWS data recovery is separate from a clean synthetic staging.
+
+## Staging data transfer preparation — 2026-12-10
+
+- [x] Create and authenticate an encrypted local synthetic data bundle outside Git.
+- [x] Restore the snapshot and decrypted dump in isolated databases and compare ownership/counts.
+- [x] Preserve UUID, historical matches, identity hashes and the database key ring in the dump.
+- [x] Pause processing/deletion queues in the migration profile.
+- [x] Prepare explicit fresh-staging vs restored-backup import paths without overwriting existing data.
+- [ ] Obtain free-provider access and solve the runtime/antivirus capacity gate.
+- [ ] Import and validate the chosen synthetic dataset remotely.
+- [ ] Recover/verify original AWS data only if a permitted backup becomes available; no AWS reactivation authorized.
+
+See `Staging_Data_Migration.md`. Preparation is not a hosted migration or a production release.

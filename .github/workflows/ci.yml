@@ -43,6 +43,7 @@ jobs:
           npm ci --prefix infra/portable/railway --ignore-scripts
           npm --prefix infra/portable/railway run check
           node --test scripts/portable-staging.test.mjs
+          node --test scripts/migration-data.test.mjs
 
   e2e:
     runs-on: ubuntu-latest

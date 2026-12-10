@@ -64,3 +64,7 @@ Supabase credential compatibility: use a server-only `sb_secret_...` key (`apike
 - SDK Railway 3.21.0 validado con TypeScript; 2 pruebas del generador/proxy aprobadas; sintaxis del smoke script PowerShell comprobada. No se ejecutaron plan/apply contra Railway ni smoke tests contra un Vercel real.
 - Build/lint/catálogo bilingüe y control de marca aprobados. CI incorpora las comprobaciones portables sin añadir despliegues. La aprobación de GitHub Actions y los escaneos de dependencias/imágenes siguen siendo puertas de despliegue; las comprobaciones locales no las sustituyen.
 - Accesos a cuentas gratuitas, cuotas, secretos, dominios asignados y comprobaciones remotas permanecen pendientes. No se ha extraído información de AWS ni cambiado producción.
+
+## Data-transfer follow-up — 2026-12-10
+
+The verified synthetic snapshot, encrypted packaging/recovery tools and the fresh-vs-imported dataset paths are documented in `Staging_Data_Migration.md`. The portable Worker is now paused by default (`Analysis__ProcessingEnabled=false`) to prevent consuming old analysis/deletion queues. Enable it explicitly only after reviewing imported queues and then demonstrate a new synthetic completion. Free Railway capacity is blocked by the current ClamAV memory requirement; do not treat account creation or a successful frontend upload as a complete hosted staging.

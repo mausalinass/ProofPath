@@ -1,0 +1,22 @@
+{
+  "phase": "prepared-not-hosted",
+  "scope": "staging-synthetic-only",
+  "awsReactivationAuthorized": false,
+  "awsDataRecovered": false,
+  "awsDataLossConfirmed": false,
+  "remoteImported": false,
+  "paidPlansAuthorized": false,
+  "productionAuthorized": false,
+  "workerProcessingDefault": "paused",
+  "gates": {
+    "localSyntheticExportAndEncryptedRestore": "passed",
+    "supabaseFreeProjectAndAccess": "pending",
+    "vercelFreeProjectAndAccess": "pending",
+    "railwayFreeProjectAndAccess": "pending",
+    "completeRuntimeFitsFreeQuotas": "blocked-clamav-memory",
+    "dependencyAdvisoryReview": "pending-GHSA-47j5-f64q-w7xc-before-hosting",
+    "originalDataInventory": "unavailable-without-source-or-backup",
+    "hostedOwnershipAndProviderTests": "pending",
+    "postImportQueueReview": "required-before-worker-enable"
+  }
+}

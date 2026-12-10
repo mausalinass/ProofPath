@@ -8320,5 +8320,11 @@
     "hash": "795ce4243a6b664535fb648a8a184f7dd596b97ac481832c5c69c1854ec509e6",
     "count": 1,
     "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
+  },
+  {
+    "path": "scripts/prepare-local-migration-data.ps1",
+    "hash": "7fca639507405dd788eee89e46a7b7d7620d9a81c35677d4df92678861ba6ef5",
+    "count": 2,
+    "reason": "Existing internal PostgreSQL policy roles recreated only in the disposable network-isolated synthetic audit container. Public brand remains Progress."
   }
 ]

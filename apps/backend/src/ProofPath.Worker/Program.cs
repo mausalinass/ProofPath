@@ -30,7 +30,10 @@ builder.Services.AddScoped<IAnalysisQueue, PostgresAnalysisQueue>();
 builder.Services.AddResumeModule(builder.Configuration, builder.Environment.EnvironmentName, builder.Environment.ContentRootPath);
 builder.Services.AddGitHubModule(builder.Configuration);
 builder.Services.AddJobModule(builder.Configuration);
-builder.Services.AddHostedService<Worker>();
+var processingEnabled = builder.Configuration.GetValue("Analysis:ProcessingEnabled", true);
+if (processingEnabled) builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();
+if (!processingEnabled) host.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Progress.Migration")
+    .LogWarning("Analysis and private-file cleanup are paused for migration. Running does not mean processing is healthy.");
 host.Run();

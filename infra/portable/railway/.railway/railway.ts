@@ -20,6 +20,7 @@ export default defineRailway(ctx => {
     Auth__RegistrationEnabled: 'false', Auth__RequireConfirmedEmail: 'false', Auth__RequirePrivacyConsent: 'true',
     Privacy__CurrentVersion: '2026-10-30', Email__Enabled: 'false', Email__Provider: 'Resend',
     Observability__OtlpEnabled: 'false',
+    Analysis__ProcessingEnabled: 'false',
     Logging__LogLevel__Microsoft: 'Warning'
   };
   const source = github('mausalinass/ProofPath', { branch: 'staging-portable-preparation' });

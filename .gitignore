@@ -33,3 +33,7 @@ output/progress-screen-reference/
 output/progress-screen-*.jpg
 # Generated for the owner-selected staging API; contains no credentials.
 apps/web/vercel.json
+# Migration payloads and recovery material never belong in the repository.
+*.progressbundle
+*.dpapi
+*.dump
