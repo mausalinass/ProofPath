@@ -2,6 +2,10 @@
 
 Estado: preparación verificada localmente; la conexión remota y recorridos A/B dependen de introducir secretos privados y aceptar el entorno real. Supabase mantiene el esquema existente y sus permisos. No se ejecutan migraciones al arrancar. AWS y producción quedan fuera del alcance.
 
+Entorno creado el 2026-12-10 desde el commit `14da700`: **psychic-computing-machine-5g6xrgq5r74v2vpgv**, US East, 2-core/8 GB/32 GB de disco asignado (la cuota mensual gratuita de almacenamiento es independiente de esa capacidad). Editor: https://psychic-computing-machine-5g6xrgq5r74v2vpgv.github.dev/. La última observación muestra instalación/conexión remota inicial en curso, sin puertos reenviados ni aplicación arrancada. El presupuesto existente de Codespaces es $0 con uso adicional bloqueado; no se modificó.
+
+Verificación local final: tres imágenes Docker compiladas; runtime API/Worker 10.0.16; 144 pruebas backend y 19 frontend; lint/build; catálogo ES/EN (1433 aliases); 7 pruebas de configuración privada; resolución Compose; gateway nginx real con upstream sintético y rechazo de Host/cabeceras falsificadas. Auditorías NuGet y npm: cero vulnerabilidades reportadas. No equivale a recorridos alojados A/B.
+
 ## 1. Acceso y cuota gratuita
 
 1. Inicia sesión en https://github.com con **mausalinass**, propietario de ProofPath, no con la cuenta sintética B.

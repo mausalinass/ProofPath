@@ -1,5 +1,5 @@
 {
-  "phase": "prepared-not-hosted",
+  "phase": "codespaces-created-private-credentials-pending",
   "scope": "staging-synthetic-only",
   "awsReactivationAuthorized": false,
   "awsDataRecovered": false,
@@ -19,7 +19,8 @@
     "railwayFreeProjectAndAccess": "login-required-no-project-or-deployment-created",
     "completeRuntimeFitsFreeQuotas": "codespaces-2core-8gib-candidate-runtime-measurement-and-storage-quota-pending-railway-still-blocked",
     "dependencyAdvisoryReview": "patched-dotnet-10.0.16-packages-and-runtime-audit-no-package-advisories-local",
-    "codespacesStaging": "prepared-144-backend-tests-7-config-tests-compose-and-frontend-build-passed-cloud-credentials-pending",
+    "codespacesStaging": "created-US-East-2core-8GB-initial-tools-installing-app-not-started-private-secrets-pending-budget-zero-overage-blocked",
+    "localCodespacesVerification": "passed-144-backend-19-frontend-7-config-compose-proxy-spoofing-three-container-builds-es-en-nuget-and-npm-audits-zero",
     "originalDataInventory": "unavailable-without-source-or-backup",
     "hostedOwnershipAndProviderTests": "pending",
     "postImportQueueReview": "required-before-worker-enable"
