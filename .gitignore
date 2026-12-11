@@ -37,3 +37,4 @@ apps/web/vercel.json
 *.progressbundle
 *.dpapi
 *.dump
+__pycache__/

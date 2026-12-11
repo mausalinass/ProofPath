@@ -1,7 +1,15 @@
+# The private Codespaces tunnel rewrites Host to localhost before reaching
+# the loopback-only gateway. Never trust X-Forwarded-Host from the client;
+# downstream requests still use the fixed canonical staging hostname.
+map $host $progress_host_allowed {
+  default 0;
+  __PROGRESS_HOST__ 1;
+  localhost 1;
+}
 server {
   listen 8080;
   server_name __PROGRESS_HOST__;
-  if ($host != "__PROGRESS_HOST__") { return 444; }
+  if ($progress_host_allowed = 0) { return 444; }
   root /usr/share/nginx/html;
   index index.html;
   client_max_body_size 12m;
