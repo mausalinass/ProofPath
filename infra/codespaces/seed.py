@@ -20,7 +20,7 @@ def main():
         folder = Path(folder)
         write_env(folder / "seed.env", settings)
         (folder / "seed.yml").write_text('services:\n  api:\n    env_file:\n      - path: ' + str(folder / "seed.env") + '\n        format: raw\n', encoding="utf-8")
-        command = ["docker", "compose", "--project-directory", str(root), "-f", str(root / "infra/codespaces/compose.yml"),
+        command = ["docker", "compose", "-f", str(root / "infra/codespaces/compose.yml"),
                    "-f", str(folder / "seed.yml"), "run", "--rm", "--no-deps", "api", "--seed-synthetic-staging"]
         result = subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if result.returncode:

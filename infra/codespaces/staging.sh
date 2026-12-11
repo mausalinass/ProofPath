@@ -3,7 +3,7 @@ set -euo pipefail
 # Do not enable shell tracing: runtime credentials must never reach logs.
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 export PROGRESS_RUNTIME_DIR="$HOME/.local/share/progress-staging/runtime"
-COMPOSE=(docker compose --project-directory "$ROOT" -f "$ROOT/infra/codespaces/compose.yml")
+COMPOSE=(docker compose -f "$ROOT/infra/codespaces/compose.yml")
 case "${1:-help}" in
   help)
     printf '%s\n' 'Progress staging: configure | build | start | enable-synthetic-processing | seed-accounts | check | stop' \
