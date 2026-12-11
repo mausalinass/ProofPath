@@ -1,12 +1,26 @@
 # Progress — staging temporal en GitHub Codespaces
 
-Estado: preparación verificada localmente; la conexión remota y recorridos A/B dependen de introducir secretos privados y aceptar el entorno real. Supabase mantiene el esquema existente y sus permisos. No se ejecutan migraciones al arrancar. AWS y producción quedan fuera del alcance.
+Estado (2026-12-11): servicios arrancados en Codespaces privado y PostgreSQL saludable. Los recorridos autenticados A/B siguen pendientes de corregir las contraseñas sintéticas. Supabase mantiene el esquema existente y sus permisos. No se ejecutan migraciones al arrancar. AWS y producción quedan fuera del alcance.
 
 Entorno creado el 2026-12-10 desde el commit `14da700`: **psychic-computing-machine-5g6xrgq5r74v2vpgv**, US East, 2-core/8 GB/32 GB de disco asignado (la cuota mensual gratuita de almacenamiento es independiente de esa capacidad). Editor: https://psychic-computing-machine-5g6xrgq5r74v2vpgv.github.dev/. La última observación muestra instalación/conexión remota inicial en curso, sin puertos reenviados ni aplicación arrancada. El presupuesto existente de Codespaces es $0 con uso adicional bloqueado; no se modificó.
 
 Verificación local final: tres imágenes Docker compiladas; runtime API/Worker 10.0.16; 144 pruebas backend y 19 frontend; lint/build; catálogo ES/EN (1433 aliases); 7 pruebas de configuración privada; resolución Compose; gateway nginx real con upstream sintético y rechazo de Host/cabeceras falsificadas. Auditorías NuGet y npm: cero vulnerabilidades reportadas. No equivale a recorridos alojados A/B.
 
 ## 1. Acceso y cuota gratuita
+
+### Comprobación remota del 2026-12-11
+
+- Los once secretos esperados están presentes en el entorno; el PEM usa `PROGRESS_GITHUB_PRIVATE_KEY_PEM` y el nombre abreviado ya no aparece en GitHub. No se imprimieron valores privados.
+- Presupuesto de Codespaces existente: US$0, gasto adicional bloqueado. Sin contratación ni cambios de facturación.
+- Siete pruebas Python de configuración aprobadas; imágenes API/Worker/web construidas. Se corrigió la raíz de resolución Compose en los comandos normales y en el aprovisionador sintético.
+- API, Worker pausado, web y ClamAV activos; cero reinicios/OOM en la comprobación. PostgreSQL readiness saludable. Memoria aproximada inicial: API 102 MiB, Worker 21 MiB, ClamAV 962 MiB, web 10 MiB; disco 5.5 GiB utilizados y 25 GiB disponibles. No acredita capacidad bajo carga.
+- Gateway privado: frontend HTTP 200; permite el Host canónico y `localhost` reescrito por el túnel, rechaza un Host ajeno y conserva las cabeceras canónicas hacia API. Se ajustó el tamaño del mapa nginx para el dominio largo. Puerto 8080 permanece privado y ligado a loopback; ningún servicio interno se hizo público.
+- Portada y pantalla de acceso renderizadas en español. Configuración requiere autenticación: aún no se verificó allí el cambio ES/EN ni el recorrido completo con movimientos.
+- Storage de Supabase autenticado HTTP 200 para los metadatos del bucket privado. ClamAV aceptó un flujo sintético limpio. Escritura/lectura de documentos y rechazo EICAR pendientes.
+- Firma PEM válida y GitHub `/app` HTTP 200 con slug coincidente. Homepage/Setup/callback de la App de staging actualizados a Codespaces; callback localhost conservado y permisos sin ampliar. El client secret OAuth sigue pendiente de una autorización completa.
+- OpenAI `/v1/models` respondió 403 con referencia a permisos de consulta de modelos. No acredita clave inválida ni fallo de Responses; no se ejecutaron generaciones ni se validó disponibilidad del modelo configurado.
+- Test A/B: secretos distintos, en una sola línea, de al menos 12 caracteres, pero ambos carecen de símbolo y al menos uno tiene menos de 16 caracteres. No se ejecutó `seed-accounts` ni se habilitó el Worker. El usuario debe corregirlos en privado (16+ caracteres, mayúscula, minúscula, número y símbolo), reiniciar Codespaces y continuar.
+- Sin producción, pagos, cambios de plan, migraciones, importación de AWS ni borrado de datos/volúmenes.
 
 1. Inicia sesión en https://github.com con **mausalinass**, propietario de ProofPath, no con la cuenta sintética B.
 2. Consulta https://github.com/settings/billing y la cuota de Codespaces. GitHub Free personal incluye 120 core-hours (aproximadamente 60 horas de una máquina de 2 núcleos) y 15 GB-mes de almacenamiento. Comprueba el saldo real de tu cuenta antes de crear el entorno. No añadas tarjeta ni habilites gasto adicional. Si ya existe un método de pago, confirma que Codespaces tiene un presupuesto que bloquea el uso adicional; no basta con una alerta.
