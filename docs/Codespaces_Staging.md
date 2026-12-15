@@ -1,12 +1,25 @@
 # Progress — staging temporal en GitHub Codespaces
 
-Estado (2026-12-11): servicios arrancados en Codespaces privado y PostgreSQL saludable. Los recorridos autenticados A/B siguen pendientes de corregir las contraseñas sintéticas. Supabase mantiene el esquema existente y sus permisos. No se ejecutan migraciones al arrancar. AWS y producción quedan fuera del alcance.
+Estado (2026-12-15): staging privado reactivado; cuentas sintéticas A/B creadas y autenticadas. La ronda API inicial guardada aprobó 54/54 controles y la ronda de análisis, confirmación, matches e historial aprobó 30/30. Los seis análisis terminaron en Completed. Pendientes: OAuth real GitHub A/B y revisión visual autenticada ES/EN/movimientos. No equivale a autorización de producción. Supabase mantiene el esquema existente y sus permisos; no se ejecutaron migraciones, pagos ni operaciones en AWS.
 
-Entorno creado el 2026-12-10 desde el commit `14da700`: **psychic-computing-machine-5g6xrgq5r74v2vpgv**, US East, 2-core/8 GB/32 GB de disco asignado (la cuota mensual gratuita de almacenamiento es independiente de esa capacidad). Editor: https://psychic-computing-machine-5g6xrgq5r74v2vpgv.github.dev/. La última observación muestra instalación/conexión remota inicial en curso, sin puertos reenviados ni aplicación arrancada. El presupuesto existente de Codespaces es $0 con uso adicional bloqueado; no se modificó.
+Entorno creado el 2026-12-10 desde el commit `14da700`: **psychic-computing-machine-5g6xrgq5r74v2vpgv**, US East, 2-core/8 GB/32 GB de disco asignado (la cuota mensual gratuita de almacenamiento es independiente de esa capacidad). Editor: https://psychic-computing-machine-5g6xrgq5r74v2vpgv.github.dev/. Aplicación: https://psychic-computing-machine-5g6xrgq5r74v2vpgv-8080.app.github.dev/. Puerto 8080 privado y servicios activos durante la validación del 15 de diciembre. El presupuesto existente de Codespaces sigue en US$0 con gasto adicional bloqueado; no se modificó.
 
 Verificación local final: tres imágenes Docker compiladas; runtime API/Worker 10.0.16; 144 pruebas backend y 19 frontend; lint/build; catálogo ES/EN (1433 aliases); 7 pruebas de configuración privada; resolución Compose; gateway nginx real con upstream sintético y rechazo de Host/cabeceras falsificadas. Auditorías NuGet y npm: cero vulnerabilidades reportadas. No equivale a recorridos alojados A/B.
 
 ## 1. Acceso y cuota gratuita
+
+### Reanudación y aceptación API del 2026-12-15
+
+- Se recuperó `~/.local/share/progress-staging/acceptance.json`: fase `prepare` 54/54 aprobada, sin fallos, con dos currículums por cuenta. No se repitió la creación de cuentas ni de archivos/ofertas.
+- Las contraseñas A/B ya habían superado longitud de 16 caracteres, complejidad, una sola línea y distinción. El aprovisionador confirmó las dos cuentas en la sesión anterior, sin restablecer contraseñas existentes. El inicio de sesión A/B se volvió a verificar en esta sesión.
+- Se recrearon solo los cuatro contenedores de ejecución para recuperar Docker tras el reinicio del Codespace. Se conservaron imágenes, volúmenes, datos de Supabase y el informe privado. Worker habilitado para el conjunto sintético existente, con registro público deshabilitado.
+- Seis análisis en Completed: dos ofertas, dos PDF y dos DOCX. La oferta A terminó en su segundo intento; los otros cinco en el primero. Todos finalizaron sin error residual. La revisión API confirmó extracciones y requisitos; se generó un match por cuenta.
+- Fase `review`: 30/30 controles aprobados. Incluye cookies Secure/HttpOnly, acceso a análisis propios, extracción/confirmación PDF y DOCX, requisitos, generación de match, rechazo del match ajeno y contenido positivo de los historiales de evaluaciones/matches sin registros de la otra cuenta.
+- Resultado combinado: 84/84 controles API de estas dos rondas. No es el porcentaje de preparación productiva de la Fase 9: faltan OAuth real, UI autenticada, pruebas de carga y el resto de criterios del roadmap.
+- El 403 anterior corresponde únicamente a GET `/v1/models`: falta `api.model.read`. POST `/v1/responses` con la misma clave y `gpt-6-luna` devolvió HTTP 200/completed (prueba sintética anterior: 13 tokens de entrada, 31 de salida). Las seis extracciones reales del Worker acreditan ahora la integración de análisis. No se ampliaron permisos de OpenAI ni se contrató un plan; el uso de su API existente se factura aparte.
+- No se conectaron instalaciones GitHub mediante atajos ni se simuló OAuth en la base. Los listados de repositorios permanecen protegidos mientras la cuenta no esté conectada; la autorización real de `mausalinass/proofpath-test-a` y `locomaurcios/proofpath-test-b` y el rechazo de instalación ajena siguen pendientes.
+- El frontend privado carga en español. Para cerrar revisión visual ES/EN/movimientos y OAuth se requiere iniciar sesión en el navegador con las cuentas sintéticas. Las pruebas HTTP usan el salto local del gateway y no sustituyen la revisión de cookies/HTTPS en navegador.
+- Sin migraciones, cambios de plan/presupuesto, pagos, producción, datos reales ni borrado de volúmenes. Los controles del 11 de diciembre que siguen abajo son históricos y quedan complementados por esta actualización.
 
 ### Comprobación remota del 2026-12-11
 
