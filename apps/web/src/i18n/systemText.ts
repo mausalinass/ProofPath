@@ -2,6 +2,8 @@ import { t } from './index'
 /** Only call on system-generated explanation/recommendation fields, never source quotes. */
 export function systemText(source:string) {
  const templates:[RegExp,string][]=[
+ [/^GitHub reports (.+) in the repository snapshot\.$/s,'GitHub reports {requirement} in the repository snapshot.'],
+ [/^README claims (.+) as project context\.$/s,'README claims {requirement} as project context.'],
  [/^Improve evidence for (.+)$/s,'Improve evidence for {requirement}'],
  [/^Build or extend a focused project that uses (.+), then capture implementation and test evidence\.$/s,'Build or extend a focused project that uses {requirement}, then capture implementation and test evidence.'],
  [/^Strengthen (.+) with tests, usage examples, and a concise explanation of the implementation\.$/s,'Strengthen {requirement} with tests, usage examples, and a concise explanation of the implementation.'],

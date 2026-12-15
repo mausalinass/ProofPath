@@ -1785,11 +1785,11 @@
   ],
   "InProgress": [
     "En curso",
-    "InProgress"
+    "In progress"
   ],
   "En curso": [
     "En curso",
-    "InProgress"
+    "In progress"
   ],
   "Completed": [
     "Completado",
@@ -1821,11 +1821,11 @@
   ],
   "PartiallyCompleted": [
     "Completado parcialmente",
-    "PartiallyCompleted"
+    "Partially completed"
   ],
   "Completado parcialmente": [
     "Completado parcialmente",
-    "PartiallyCompleted"
+    "Partially completed"
   ],
   "Failed": [
     "Fallido",
@@ -1845,11 +1845,11 @@
   ],
   "NeverScanned": [
     "Sin analizar",
-    "NeverScanned"
+    "Not analyzed"
   ],
   "Sin analizar": [
     "Sin analizar",
-    "NeverScanned"
+    "Not analyzed"
   ],
   "FailedRetriable": [
     "Fallo con reintento",
@@ -1913,11 +1913,11 @@
   ],
   "NotEvaluated": [
     "No evaluado",
-    "NotEvaluated"
+    "Not evaluated"
   ],
   "No evaluado": [
     "No evaluado",
-    "NotEvaluated"
+    "Not evaluated"
   ],
   "Complete": [
     "Completo",
@@ -1941,7 +1941,7 @@
   ],
   "Experiencia": [
     "Experiencia",
-    "ExperienceStatement"
+    "Experience statement"
   ],
   "Education": [
     "Formación",
@@ -1953,7 +1953,7 @@
   ],
   "Proyecto": [
     "Proyecto",
-    "ProjectStatement"
+    "Project statement"
   ],
   "Credential": [
     "Credencial",
@@ -1965,19 +1965,19 @@
   ],
   "SkillsSection": [
     "Sección de habilidades",
-    "SkillsSection"
+    "Skills section"
   ],
   "Sección de habilidades": [
     "Sección de habilidades",
-    "SkillsSection"
+    "Skills section"
   ],
   "ExperienceStatement": [
     "Experiencia",
-    "ExperienceStatement"
+    "Experience statement"
   ],
   "ProjectStatement": [
     "Proyecto",
-    "ProjectStatement"
+    "Project statement"
   ],
   "Certification": [
     "Certificación",
@@ -4785,11 +4785,11 @@
   ],
   "NotApplicable": [
     "No aplicable",
-    "NotApplicable"
+    "Not applicable"
   ],
   "No aplicable": [
     "No aplicable",
-    "NotApplicable"
+    "Not applicable"
   ],
   "Applicable": [
     "Aplicable",
@@ -5193,11 +5193,11 @@
   ],
   "StrongMatch": [
     "Encaje fuerte",
-    "StrongMatch"
+    "Strong fit"
   ],
   "Encaje fuerte": [
     "Encaje fuerte",
-    "StrongMatch"
+    "Strong fit"
   ],
   "GoodMatch": [
     "Buen encaje",
@@ -5225,27 +5225,27 @@
   ],
   "LowMatch": [
     "Encaje bajo",
-    "LowMatch"
+    "Low fit"
   ],
   "Encaje bajo": [
     "Encaje bajo",
-    "LowMatch"
+    "Low fit"
   ],
   "SkillGap": [
     "Brecha de habilidad",
-    "SkillGap"
+    "Skill gap"
   ],
   "Brecha de habilidad": [
     "Brecha de habilidad",
-    "SkillGap"
+    "Skill gap"
   ],
   "EvidenceGap": [
     "Brecha de evidencia",
-    "EvidenceGap"
+    "Evidence gap"
   ],
   "Brecha de evidencia": [
     "Brecha de evidencia",
-    "EvidenceGap"
+    "Evidence gap"
   ],
   "ExperienceGap": [
     "Brecha de experiencia",
@@ -5730,5 +5730,93 @@
   "Unresolved": [
     "Sin resolver",
     "Unresolved"
+  ],
+  "GitHub reports {requirement} in the repository snapshot.": [
+    "GitHub identifica {requirement} en la versión analizada del repositorio.",
+    "GitHub reports {requirement} in the repository snapshot."
+  ],
+  "README claims {requirement} as project context.": [
+    "El README menciona {requirement} como contexto del proyecto.",
+    "README claims {requirement} as project context."
+  ],
+  ".NET project configuration is present.": [
+    "Se encontró configuración de un proyecto .NET.",
+    ".NET project configuration is present."
+  ],
+  "ASP.NET Core web SDK is configured.": [
+    "El SDK web de ASP.NET Core está configurado.",
+    "ASP.NET Core web SDK is configured."
+  ],
+  "Entity Framework Core is a direct project dependency.": [
+    "Entity Framework Core es una dependencia directa del proyecto.",
+    "Entity Framework Core is a direct project dependency."
+  ],
+  "Npgsql PostgreSQL integration is configured.": [
+    "La integración de Npgsql con PostgreSQL está configurada.",
+    "Npgsql PostgreSQL integration is configured."
+  ],
+  "xUnit is configured as a test dependency.": [
+    "xUnit está configurado como dependencia de pruebas.",
+    "xUnit is configured as a test dependency."
+  ],
+  "React is a direct package dependency.": [
+    "React es una dependencia directa del paquete.",
+    "React is a direct package dependency."
+  ],
+  "TypeScript is a direct package dependency.": [
+    "TypeScript es una dependencia directa del paquete.",
+    "TypeScript is a direct package dependency."
+  ],
+  "Vite is configured in the package manifest.": [
+    "Vite está configurado en el manifiesto del paquete.",
+    "Vite is configured in the package manifest."
+  ],
+  "Vitest is configured in the package manifest.": [
+    "Vitest está configurado en el manifiesto del paquete.",
+    "Vitest is configured in the package manifest."
+  ],
+  "Playwright is configured in the package manifest.": [
+    "Playwright está configurado en el manifiesto del paquete.",
+    "Playwright is configured in the package manifest."
+  ],
+  "A Node.js package manifest is present.": [
+    "Se encontró un manifiesto de paquete de Node.js.",
+    "A Node.js package manifest is present."
+  ],
+  "Container configuration is present.": [
+    "Se encontró configuración de contenedores.",
+    "Container configuration is present."
+  ],
+  "A GitHub Actions workflow is configured.": [
+    "Hay un flujo de GitHub Actions configurado.",
+    "A GitHub Actions workflow is configured."
+  ],
+  "The CI/CD workflow contains an explicit deployment step or target.": [
+    "El flujo de CI/CD incluye un paso o destino de despliegue explícito.",
+    "The CI/CD workflow contains an explicit deployment step or target."
+  ],
+  "Application source configures or uses an EF Core database context.": [
+    "El código de la aplicación configura o utiliza un contexto de base de datos de EF Core.",
+    "Application source configures or uses an EF Core database context."
+  ],
+  "Application source contains React component or hook usage.": [
+    "El código de la aplicación utiliza componentes o hooks de React.",
+    "Application source contains React component or hook usage."
+  ],
+  "A non-template xUnit test contains an assertion.": [
+    "Una prueba de xUnit que no es una plantilla contiene una aserción.",
+    "A non-template xUnit test contains an assertion."
+  ],
+  "A JavaScript or TypeScript test contains an expectation.": [
+    "Una prueba de JavaScript o TypeScript contiene una comprobación de resultado.",
+    "A JavaScript or TypeScript test contains an expectation."
+  ],
+  "CompletedLimited": [
+    "Completado con cobertura limitada",
+    "Completed with limited coverage"
+  ],
+  "Revoking…": [
+    "Revocando…",
+    "Revoking…"
   ]
 }

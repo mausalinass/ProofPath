@@ -1,4 +1,5 @@
 import { t } from '../i18n'
+import { systemText } from '../i18n/systemText'
 import { BRAND_NAME } from '../brand'
 import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -77,7 +78,7 @@ export function GitHubPage() {
         })}
       </div>}
     </div>
-    <aside className="approved-github-aside"><div className="card"><h3>{t("GitHub evidence")}</h3>{evidence.isPending ? <Loading /> : evidence.isError ? <ErrorNotice message={evidence.error.message} retry={() => void evidence.refetch()} /> : evidence.data.length === 0 ? <p className="muted">{t("No repository evidence yet. Save a selection and run analysis.")}</p> : <div className="evidence-list">{evidence.data.map(item => <article key={item.id} className="evidence-card"><div className="row-between"><strong>{item.originalTerm}</strong><span className={`badge ${item.lifecycle.toLowerCase()}`}>{t(item.strength)} · {t(item.lifecycle)}</span></div><p>{item.detail}</p><small>{item.repository} · {item.revisionSha.slice(0, 8)}{item.sourcePath ? ` · ${item.sourcePath}` : ''} · {Math.round(item.extractionConfidence * 100)}{t("% extraction confidence")}</small></article>)}</div>}</div>
+    <aside className="approved-github-aside"><div className="card"><h3>{t("GitHub evidence")}</h3>{evidence.isPending ? <Loading /> : evidence.isError ? <ErrorNotice message={evidence.error.message} retry={() => void evidence.refetch()} /> : evidence.data.length === 0 ? <p className="muted">{t("No repository evidence yet. Save a selection and run analysis.")}</p> : <div className="evidence-list">{evidence.data.map(item => <article key={item.id} className="evidence-card"><div className="row-between"><strong>{item.originalTerm}</strong><span className={`badge ${item.lifecycle.toLowerCase()}`}>{t(item.strength)} · {t(item.lifecycle)}</span></div><p>{systemText(item.detail)}</p><small>{item.repository} · {item.revisionSha.slice(0, 8)}{item.sourcePath ? ` · ${item.sourcePath}` : ''} · {Math.round(item.extractionConfidence * 100)}{t("% extraction confidence")}</small></article>)}</div>}</div>
     <div className="card disconnect"><h3>{t("Disconnect GitHub")}</h3><p className="muted">{t("New access and scans stop. Historical evidence remains marked stale until you delete your")} {BRAND_NAME}  {t("account.")}</p><a className="button secondary" href="/settings">{t("Administrar acceso y privacidad ↗")}</a></div>
   </aside></div></section>
 }
