@@ -1,4 +1,4 @@
-"""One-off synthetic staging account provisioner; no existing passwords are reset."""
+"""Synthetic provisioning, plus an explicitly requested fixed Test A password sync."""
 import os
 from pathlib import Path
 import subprocess
@@ -18,6 +18,10 @@ def main():
     for label in (("A",) if synchronize else ("A", "B")):
         settings[f"SyntheticAccounts__{label}__Email"] = f"progress-test-{label.lower()}@example.test"
         settings[f"SyntheticAccounts__{label}__Password"] = secret(f"PROGRESS_TEST_{label}_PASSWORD")
+    if synchronize:
+        password = settings["SyntheticAccounts__A__Password"]
+        if not 16 <= len(password) <= 256 or any(c in password for c in "\r\n"):
+            raise ValueError("El secret de Test A requiere entre 16 y 256 caracteres en una sola línea.")
     root = Path(__file__).resolve().parents[2]
     # The extra Compose override carries only a filename. The file is private and removed afterwards.
     with tempfile.TemporaryDirectory(prefix="seed-", dir=runtime) as folder:

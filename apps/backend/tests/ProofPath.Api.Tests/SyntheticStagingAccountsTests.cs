@@ -58,12 +58,18 @@ public sealed class SyntheticStagingAccountsTests(ApiFixture fixture)
             FileName = "synthetic-existing.pdf", ContentType = "application/pdf", StorageKey = "synthetic/existing.pdf",
             Sha256 = new string('a', 64), Length = 512, CreatedAt = DateTime.UtcNow });
         await db.SaveChangesAsync();
+        var locked = await users.FindByEmailAsync(SyntheticStagingAccounts.TestAEmail);
+        locked!.AccessFailedCount = 5;
+        locked.LockoutEnd = DateTimeOffset.UtcNow.AddMinutes(15);
+        await users.UpdateAsync(locked);
         values["SyntheticAccounts:A:Password"] = newPassword;
         await SyntheticStagingAccounts.SyncTestAPasswordAsync(fixture.Factory.Services, Config(), new EnvironmentStub());
         var changed = await db.Users.AsNoTracking().SingleAsync(u => u.Id == a.Id);
         Assert.Equal(PasswordVerificationResult.Failed, users.PasswordHasher.VerifyHashedPassword(changed, changed.PasswordHash!, oldPassword));
         Assert.NotEqual(PasswordVerificationResult.Failed, users.PasswordHasher.VerifyHashedPassword(changed, changed.PasswordHash!, newPassword));
         Assert.NotEqual(a.SecurityStamp, changed.SecurityStamp);
+        Assert.Equal(0, changed.AccessFailedCount);
+        Assert.Null(changed.LockoutEnd);
         Assert.Equal(profile.Id, (await db.CandidateProfiles.AsNoTracking().SingleAsync(p => p.UserId == a.Id)).Id);
         Assert.Equal("synthetic/existing.pdf", (await db.Resumes.AsNoTracking().SingleAsync(r => r.Id == resumeId)).StorageKey);
         var unchangedB = await db.Users.AsNoTracking().SingleAsync(u => u.Id == b.Id);

@@ -41,6 +41,10 @@ public static class SyntheticStagingAccounts
             if (!result.Succeeded)
                 throw new InvalidOperationException("The synthetic password failed validation; no changes were committed.");
         }
+        if (user.LockoutEnd is not null && !(await users.SetLockoutEndDateAsync(user, null)).Succeeded)
+            throw new InvalidOperationException("Test A recovery failed; no changes were committed.");
+        if (user.AccessFailedCount > 0 && !(await users.ResetAccessFailedCountAsync(user)).Succeeded)
+            throw new InvalidOperationException("Test A recovery failed; no changes were committed.");
         if (before != await SavedDataAsync() || beforeB != await OtherIdentityAsync())
             throw new InvalidOperationException("Preservation check failed; password synchronization rolled back.");
         await transaction.CommitAsync();
