@@ -25,9 +25,12 @@ public sealed class SyntheticStagingAccountsTests(ApiFixture fixture)
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?> {
             ["Deployment:Platform"] = platform, ["Deployment:EnvironmentName"] = deployment,
-            ["Deployment:SyntheticDataOnly"] = synthetic, ["SyntheticAccounts:SyncTestAPasswordConfirmed"] = confirmed
+            ["Deployment:SyntheticDataOnly"] = synthetic, ["SyntheticAccounts:SyncTestAPasswordConfirmed"] = confirmed,
+            ["SyntheticAccounts:SyncTestBPasswordConfirmed"] = confirmed
         }).Build();
         await Assert.ThrowsAsync<InvalidOperationException>(() => SyntheticStagingAccounts.SyncTestAPasswordAsync(
+            null!, configuration, new EnvironmentStub { EnvironmentName = environment }));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => SyntheticStagingAccounts.SyncTestBPasswordAsync(
             null!, configuration, new EnvironmentStub { EnvironmentName = environment }));
     }
 
@@ -82,6 +85,34 @@ public sealed class SyntheticStagingAccountsTests(ApiFixture fixture)
         await Assert.ThrowsAsync<InvalidOperationException>(() => SyntheticStagingAccounts.SyncTestAPasswordAsync(fixture.Factory.Services, Config(), new EnvironmentStub()));
         Assert.Equal(changed.PasswordHash, (await db.Users.AsNoTracking().SingleAsync(u => u.Id == a.Id)).PasswordHash);
         Assert.True(await db.Resumes.AnyAsync(r => r.Id == resumeId));
+
+        values["SyntheticAccounts:SyncTestBPasswordConfirmed"] = "true";
+        values["SyntheticAccounts:B:Password"] = "New-Synthetic.B-Password-81!";
+        var bProfile = await db.CandidateProfiles.AsNoTracking().SingleAsync(p => p.UserId == b.Id);
+        var bResumeId = Guid.NewGuid();
+        db.Resumes.Add(new Resume { Id = bResumeId, CandidateProfileId = bProfile.Id, Version = 1,
+            FileName = "synthetic-b-existing.pdf", ContentType = "application/pdf", StorageKey = "synthetic/b-existing.pdf",
+            Sha256 = new string('b', 64), Length = 512, CreatedAt = DateTime.UtcNow });
+        await db.SaveChangesAsync();
+        await SyntheticStagingAccounts.SyncTestBPasswordAsync(fixture.Factory.Services, Config(), new EnvironmentStub());
+        var changedB = await db.Users.AsNoTracking().SingleAsync(u => u.Id == b.Id);
+        Assert.NotEqual(PasswordVerificationResult.Failed, users.PasswordHasher.VerifyHashedPassword(changedB, changedB.PasswordHash!, values["SyntheticAccounts:B:Password"]!));
+        Assert.Equal(PasswordVerificationResult.Failed, users.PasswordHasher.VerifyHashedPassword(changedB, changedB.PasswordHash!, bPassword));
+        Assert.NotEqual(b.SecurityStamp, changedB.SecurityStamp);
+        Assert.Equal(bProfile.Id, (await db.CandidateProfiles.AsNoTracking().SingleAsync(p => p.UserId == b.Id)).Id);
+        Assert.Equal("synthetic/b-existing.pdf", (await db.Resumes.AsNoTracking().SingleAsync(r => r.Id == bResumeId)).StorageKey);
+        var unchangedA = await db.Users.AsNoTracking().SingleAsync(u => u.Id == a.Id);
+        Assert.Equal(changed.PasswordHash, unchangedA.PasswordHash);
+        Assert.Equal(changed.SecurityStamp, unchangedA.SecurityStamp);
+        Assert.Equal(changed.ConcurrencyStamp, unchangedA.ConcurrencyStamp);
+        await SyntheticStagingAccounts.SyncTestBPasswordAsync(fixture.Factory.Services, Config(), new EnvironmentStub());
+        Assert.Equal(changedB.SecurityStamp, (await db.Users.AsNoTracking().SingleAsync(u => u.Id == b.Id)).SecurityStamp);
+        foreach (var invalid in new[] { newPassword, "ALL-UPPERCASE-1234567890!", "Invalid\nMultiline-password-81!" })
+        {
+            values["SyntheticAccounts:B:Password"] = invalid;
+            await Assert.ThrowsAsync<InvalidOperationException>(() => SyntheticStagingAccounts.SyncTestBPasswordAsync(fixture.Factory.Services, Config(), new EnvironmentStub()));
+            Assert.Equal(changedB.PasswordHash, (await db.Users.AsNoTracking().SingleAsync(u => u.Id == b.Id)).PasswordHash);
+        }
     }
 
     private sealed class EnvironmentStub : IHostEnvironment

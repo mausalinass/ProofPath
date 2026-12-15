@@ -9,26 +9,33 @@ namespace ProofPath.Api.Production;
 public static class SyntheticStagingAccounts
 {
     public const string TestAEmail = "progress-test-a@example.test";
-    private const string TestBEmail = "progress-test-b@example.test";
+    public const string TestBEmail = "progress-test-b@example.test";
 
     // Explicit operator-only rotation. Never invoked by seeding or an HTTP route.
-    public static async Task SyncTestAPasswordAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment)
+    public static Task SyncTestAPasswordAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment)
+        => SyncPasswordAsync(services, config, environment, "A", TestAEmail, TestBEmail);
+
+    public static Task SyncTestBPasswordAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment)
+        => SyncPasswordAsync(services, config, environment, "B", TestBEmail, TestAEmail);
+
+    private static async Task SyncPasswordAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment,
+        string label, string email, string otherEmail)
     {
         if (environment.EnvironmentName != "Staging" || config["Deployment:EnvironmentName"] != "staging" ||
             config["Deployment:Platform"] != "Codespaces" || !config.GetValue<bool>("Deployment:SyntheticDataOnly") ||
-            !config.GetValue<bool>("SyntheticAccounts:SyncTestAPasswordConfirmed"))
+            !config.GetValue<bool>($"SyntheticAccounts:SyncTest{label}PasswordConfirmed"))
             throw new InvalidOperationException("Password synchronization requires explicitly confirmed synthetic Codespaces staging.");
-        var password = config["SyntheticAccounts:A:Password"] ?? "";
+        var password = config[$"SyntheticAccounts:{label}:Password"] ?? "";
         if (password.Length is < 16 or > 256 || password.IndexOfAny(['\r', '\n', '\0']) >= 0)
             throw new InvalidOperationException("The private synthetic password does not meet the required policy.");
         await using var scope = services.CreateAsyncScope();
         var database = scope.ServiceProvider.GetRequiredService<ProofPathDbContext>();
         var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
         await using var transaction = await database.Database.BeginTransactionAsync();
-        var user = await users.FindByEmailAsync(TestAEmail)
-            ?? throw new InvalidOperationException("Test A must already exist; no account was created.");
+        var user = await users.FindByEmailAsync(email)
+            ?? throw new InvalidOperationException($"Test {label} must already exist; no account was created.");
         _ = await database.Users.FromSqlInterpolated($"""SELECT * FROM "AspNetUsers" WHERE "Id" = {user.Id} FOR UPDATE""").SingleAsync();
-        var b = await database.Users.AsNoTracking().SingleAsync(u => u.Email == TestBEmail);
+        var b = await database.Users.AsNoTracking().SingleAsync(u => u.Email == otherEmail);
         if (b.PasswordHash is not null && users.PasswordHasher.VerifyHashedPassword(b, b.PasswordHash, password) != PasswordVerificationResult.Failed)
             throw new InvalidOperationException("Test A and Test B must use different passwords.");
         var beforeB = await OtherIdentityAsync();
@@ -42,20 +49,20 @@ public static class SyntheticStagingAccounts
                 throw new InvalidOperationException("The synthetic password failed validation; no changes were committed.");
         }
         if (user.LockoutEnd is not null && !(await users.SetLockoutEndDateAsync(user, null)).Succeeded)
-            throw new InvalidOperationException("Test A recovery failed; no changes were committed.");
+            throw new InvalidOperationException($"Test {label} recovery failed; no changes were committed.");
         if (user.AccessFailedCount > 0 && !(await users.ResetAccessFailedCountAsync(user)).Succeeded)
-            throw new InvalidOperationException("Test A recovery failed; no changes were committed.");
+            throw new InvalidOperationException($"Test {label} recovery failed; no changes were committed.");
         if (before != await SavedDataAsync() || beforeB != await OtherIdentityAsync())
             throw new InvalidOperationException("Preservation check failed; password synchronization rolled back.");
         await transaction.CommitAsync();
 
         async Task<string> OtherIdentityAsync() => System.Text.Json.JsonSerializer.Serialize(await database.Users.AsNoTracking()
-            .Where(u => u.Email == TestBEmail).Select(u => new { u.Id, u.PasswordHash, u.SecurityStamp, u.ConcurrencyStamp, u.AccessFailedCount, u.LockoutEnd }).SingleAsync());
+            .Where(u => u.Email == otherEmail).Select(u => new { u.Id, u.PasswordHash, u.SecurityStamp, u.ConcurrencyStamp, u.AccessFailedCount, u.LockoutEnd }).SingleAsync());
 
         async Task<string> SavedDataAsync()
         {
             var profiles = await database.CandidateProfiles.AsNoTracking().Where(p => p.UserId == user.Id).OrderBy(p => p.Id).ToArrayAsync();
-            if (profiles.Length != 1) throw new InvalidOperationException("Test A must have its existing profile.");
+            if (profiles.Length != 1) throw new InvalidOperationException($"Test {label} must have its existing profile.");
             var id = profiles[0].Id;
             var resumes = await database.Resumes.AsNoTracking().Where(r => r.CandidateProfileId == id).OrderBy(r => r.Id).ToArrayAsync();
             var resumeIds = resumes.Select(r => r.Id).ToArray();

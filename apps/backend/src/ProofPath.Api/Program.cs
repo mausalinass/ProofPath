@@ -151,6 +151,12 @@ if (args.Contains("--sync-synthetic-test-a-password", StringComparer.OrdinalIgno
     Console.WriteLine("Test A password synchronized. Existing data preserved; Test B unchanged. No credentials printed.");
     return;
 }
+if (args.Contains("--sync-synthetic-test-b-password", StringComparer.OrdinalIgnoreCase))
+{
+    await SyntheticStagingAccounts.SyncTestBPasswordAsync(app.Services, builder.Configuration, app.Environment);
+    Console.WriteLine("Test B password synchronized. Existing data preserved; Test A unchanged. No credentials printed.");
+    return;
+}
 if (args.Contains("--migrate", StringComparer.OrdinalIgnoreCase))
 {
     await using var scope = app.Services.CreateAsyncScope();

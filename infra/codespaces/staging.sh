@@ -6,7 +6,7 @@ export PROGRESS_RUNTIME_DIR="$HOME/.local/share/progress-staging/runtime"
 COMPOSE=(docker compose -f "$ROOT/infra/codespaces/compose.yml")
 case "${1:-help}" in
   help)
-    printf '%s\n' 'Progress staging: configure | build | start | enable-synthetic-processing | seed-accounts | sync-test-a-password | check | stop' \
+    printf '%s\n' 'Progress staging: configure | build | start | enable-synthetic-processing | seed-accounts | sync-test-a-password | sync-test-b-password | check | stop' \
       'No autoarranque, migraciones ni puertos públicos. Lee docs/Codespaces_Staging.md.' ;;
   configure)
     python3 "$ROOT/infra/codespaces/configure.py" ;;
@@ -21,11 +21,11 @@ case "${1:-help}" in
     if [[ "$1" = enable-synthetic-processing ]]; then export PROGRESS_PROCESSING_ENABLED=true; fi
     "${COMPOSE[@]}" up -d --no-build
     echo 'Worker pausado salvo enable-synthetic-processing. Comprueba readiness y luego los recorridos A/B.' ;;
-  seed-accounts|sync-test-a-password)
+  seed-accounts|sync-test-a-password|sync-test-b-password)
     test "${CODESPACES:-}" = true || { echo 'Solo Codespaces.'; exit 1; }
     # Hidden input or Codespaces secrets, never command arguments or Compose output.
-    if [[ "$1" = sync-test-a-password ]]; then
-      python3 "$ROOT/infra/codespaces/seed.py" sync-test-a-password
+    if [[ "$1" = sync-test-*-password ]]; then
+      python3 "$ROOT/infra/codespaces/seed.py" "$1"
     else
       python3 "$ROOT/infra/codespaces/seed.py"
     fi ;;
