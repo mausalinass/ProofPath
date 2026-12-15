@@ -31,3 +31,15 @@ Fecha: 15 de diciembre de 2026. Entorno: Codespaces privado + Supabase staging.
 5. La evidencia previa de 84 comprobaciones API y 18 comprobaciones de sincronización de contraseña no se volvió a ejecutar en esta revisión visual. No se presenta como nueva evidencia de OAuth B ni como una puntuación de preparación para producción.
 
 Estado final: Test A permanece autenticado en Mi espacio, en español, con movimiento activado. Sin cambios de plan, pagos ni acceso a producción. No se modificó código de la aplicación durante esta revisión.
+
+## Seguimiento: traducciones y preflight OAuth A/B
+
+- Corrección 6f06583 aplicada únicamente al contenedor web de staging. Build/update finalizó con código 0 y readiness HTTP 200. API, Worker, base de datos y antivirus no se reconstruyeron ni se recrearon.
+- Pruebas locales: 6 pruebas enfocadas aprobadas; comprobador de catálogo ES/EN (1455 entradas), lint y build aprobados.
+- Verificado en navegador: explicación GitHub en español; al cambiar a inglés se muestra la explicación original y Not analyzed en lugar de NeverScanned. Preferencia restaurada a español.
+- Se localizaron todas las explicaciones deterministas de detectores GitHub actuales mediante el traductor de texto del sistema. No se cambian citas ni nombres originales de tecnologías. También se hizo legible un conjunto de estados técnicos en inglés y se tradujo el estado transitorio Revoking.
+- Preflight contra API real de staging: 16/16 comprobaciones aprobadas. Incluye login A/B y cookies Secure/HttpOnly, ausencia de conexión y evidencia prestada a B, rechazo 403 GITHUB_INSTALLATION_NOT_AUTHORIZED al sustituir instalación, rechazo de reutilización de estado y de estados de otro usuario (400 GITHUB_STATE_REPLAYED), y conservación de conexión/selección de A.
+- Los estados de otro usuario no son visibles en esta configuración y responden GITHUB_STATE_REPLAYED. El primer borrador del verificador esperaba únicamente GITHUB_STATE_INVALID; se corrigió esa expectativa tras comprobar el rechazo efectivo. No se modificó la lógica de autorización.
+- Informe privado sin cookies ni secretos: ~/.local/share/progress-staging/oauth-isolation-preflight.json.
+- Este preflight usa callbacks manipulados y un código sintético inválido; no acredita el intercambio OAuth real de B ni la vinculación de locomaurcios. El recorrido manual de navegador B sigue pendiente: entrar a Progress como B, intentar vincular la identidad GitHub A y comprobar el conflicto; después cambiar GitHub a locomaurcios para completar OAuth propio y analizar solo proofpath-test-b.
+- No se ha abierto el puerto 8080 al público ni se ha contratado ningún plan. Si la sesión GitHub B pierde acceso al túnel privado, habrá que resolver el acceso sin presentar esta prueba como completada.
