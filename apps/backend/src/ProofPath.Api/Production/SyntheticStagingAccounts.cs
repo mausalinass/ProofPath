@@ -8,6 +8,64 @@ namespace ProofPath.Api.Production;
 
 public static class SyntheticStagingAccounts
 {
+    public const string TestAEmail = "progress-test-a@example.test";
+    private const string TestBEmail = "progress-test-b@example.test";
+
+    // Explicit operator-only rotation. Never invoked by seeding or an HTTP route.
+    public static async Task SyncTestAPasswordAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment)
+    {
+        if (environment.EnvironmentName != "Staging" || config["Deployment:EnvironmentName"] != "staging" ||
+            config["Deployment:Platform"] != "Codespaces" || !config.GetValue<bool>("Deployment:SyntheticDataOnly") ||
+            !config.GetValue<bool>("SyntheticAccounts:SyncTestAPasswordConfirmed"))
+            throw new InvalidOperationException("Password synchronization requires explicitly confirmed synthetic Codespaces staging.");
+        var password = config["SyntheticAccounts:A:Password"] ?? "";
+        if (password.Length is < 16 or > 256 || password.IndexOfAny(['\r', '\n', '\0']) >= 0)
+            throw new InvalidOperationException("The private synthetic password does not meet the required policy.");
+        await using var scope = services.CreateAsyncScope();
+        var database = scope.ServiceProvider.GetRequiredService<ProofPathDbContext>();
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        await using var transaction = await database.Database.BeginTransactionAsync();
+        var user = await users.FindByEmailAsync(TestAEmail)
+            ?? throw new InvalidOperationException("Test A must already exist; no account was created.");
+        _ = await database.Users.FromSqlInterpolated($"""SELECT * FROM "AspNetUsers" WHERE "Id" = {user.Id} FOR UPDATE""").SingleAsync();
+        var b = await database.Users.AsNoTracking().SingleAsync(u => u.Email == TestBEmail);
+        if (b.PasswordHash is not null && users.PasswordHasher.VerifyHashedPassword(b, b.PasswordHash, password) != PasswordVerificationResult.Failed)
+            throw new InvalidOperationException("Test A and Test B must use different passwords.");
+        var beforeB = await OtherIdentityAsync();
+        await DatabaseTenantContext.UseNewIdentityAsync(database, user.Id, default);
+        var before = await SavedDataAsync();
+        if (!await users.CheckPasswordAsync(user, password))
+        {
+            var token = await users.GeneratePasswordResetTokenAsync(user);
+            var result = await users.ResetPasswordAsync(user, token, password);
+            if (!result.Succeeded)
+                throw new InvalidOperationException("The synthetic password failed validation; no changes were committed.");
+        }
+        if (before != await SavedDataAsync() || beforeB != await OtherIdentityAsync())
+            throw new InvalidOperationException("Preservation check failed; password synchronization rolled back.");
+        await transaction.CommitAsync();
+
+        async Task<string> OtherIdentityAsync() => System.Text.Json.JsonSerializer.Serialize(await database.Users.AsNoTracking()
+            .Where(u => u.Email == TestBEmail).Select(u => new { u.Id, u.PasswordHash, u.SecurityStamp, u.ConcurrencyStamp, u.AccessFailedCount, u.LockoutEnd }).SingleAsync());
+
+        async Task<string> SavedDataAsync()
+        {
+            var profiles = await database.CandidateProfiles.AsNoTracking().Where(p => p.UserId == user.Id).OrderBy(p => p.Id).ToArrayAsync();
+            if (profiles.Length != 1) throw new InvalidOperationException("Test A must have its existing profile.");
+            var id = profiles[0].Id;
+            var resumes = await database.Resumes.AsNoTracking().Where(r => r.CandidateProfileId == id).OrderBy(r => r.Id).ToArrayAsync();
+            var resumeIds = resumes.Select(r => r.Id).ToArray();
+            return System.Text.Json.JsonSerializer.Serialize(new {
+                profiles, resumes,
+                extractions = await database.ResumeExtractions.AsNoTracking().Where(r => resumeIds.Contains(r.ResumeId)).OrderBy(r => r.Id).ToArrayAsync(),
+                jobs = await database.Jobs.AsNoTracking().Where(r => r.CandidateProfileId == id).OrderBy(r => r.Id).ToArrayAsync(),
+                analyses = await database.AnalysisJobs.AsNoTracking().Where(r => r.CandidateProfileId == id).OrderBy(r => r.Id).ToArrayAsync(),
+                matches = await database.MatchResults.AsNoTracking().Where(r => r.CandidateProfileId == id).OrderBy(r => r.Id).ToArrayAsync(),
+                evidence = await database.EvidenceItems.AsNoTracking().Where(r => r.CandidateProfileId == id).OrderBy(r => r.Id).ToArrayAsync()
+            });
+        }
+    }
+
     // One-off operator command, never an HTTP endpoint. Does not reset an existing password.
     public static async Task ProvisionAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment)
     {

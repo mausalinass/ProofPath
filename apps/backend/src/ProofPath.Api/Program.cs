@@ -145,6 +145,12 @@ builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
 }));
 
 var app = builder.Build();
+if (args.Contains("--sync-synthetic-test-a-password", StringComparer.OrdinalIgnoreCase))
+{
+    await SyntheticStagingAccounts.SyncTestAPasswordAsync(app.Services, builder.Configuration, app.Environment);
+    Console.WriteLine("Test A password synchronized. Existing data preserved; Test B unchanged. No credentials printed.");
+    return;
+}
 if (args.Contains("--migrate", StringComparer.OrdinalIgnoreCase))
 {
     await using var scope = app.Services.CreateAsyncScope();

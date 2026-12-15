@@ -7,12 +7,77 @@ using Microsoft.Extensions.Hosting;
 using ProofPath.Api.Production;
 using ProofPath.Infrastructure.Identity;
 using ProofPath.Infrastructure.Persistence;
+using ProofPath.Domain.Entities;
 
 namespace ProofPath.Api.Tests;
 
 [Collection("PostgreSQL API")]
 public sealed class SyntheticStagingAccountsTests(ApiFixture fixture)
 {
+    [Theory]
+    [InlineData("Production", "Codespaces", "staging", "true", "true")]
+    [InlineData("Staging", "AWS", "staging", "true", "true")]
+    [InlineData("Staging", "Codespaces", "production", "true", "true")]
+    [InlineData("Staging", "Codespaces", "staging", "false", "true")]
+    [InlineData("Staging", "Codespaces", "staging", "true", "false")]
+    public async Task PasswordSyncRefusesUnsafeContextsBeforeAccessingAnyUser(string environment, string platform,
+        string deployment, string synthetic, string confirmed)
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?> {
+            ["Deployment:Platform"] = platform, ["Deployment:EnvironmentName"] = deployment,
+            ["Deployment:SyntheticDataOnly"] = synthetic, ["SyntheticAccounts:SyncTestAPasswordConfirmed"] = confirmed
+        }).Build();
+        await Assert.ThrowsAsync<InvalidOperationException>(() => SyntheticStagingAccounts.SyncTestAPasswordAsync(
+            null!, configuration, new EnvironmentStub { EnvironmentName = environment }));
+    }
+
+    [Fact]
+    public async Task ExplicitTestASyncPreservesProfileResumeAndBAndRollsBackInvalidPassword()
+    {
+        const string oldPassword = "Old-Synthetic.A-Password-92!";
+        const string newPassword = "New-Synthetic.A-Password-73!";
+        const string bPassword = "Other-Synthetic.B-Password-84!";
+        var values = new Dictionary<string, string?> {
+            ["Deployment:Platform"] = "Codespaces", ["Deployment:EnvironmentName"] = "staging",
+            ["Deployment:SyntheticDataOnly"] = "true", ["SyntheticAccounts:PrivacyAcknowledged"] = "true",
+            ["SyntheticAccounts:SyncTestAPasswordConfirmed"] = "true",
+            ["SyntheticAccounts:A:Email"] = SyntheticStagingAccounts.TestAEmail,
+            ["SyntheticAccounts:B:Email"] = "progress-test-b@example.test",
+            ["SyntheticAccounts:A:Password"] = oldPassword, ["SyntheticAccounts:B:Password"] = bPassword
+        };
+        IConfiguration Config() => new ConfigurationBuilder().AddInMemoryCollection(values).Build();
+        await SyntheticStagingAccounts.ProvisionAsync(fixture.Factory.Services, Config(), new EnvironmentStub());
+        await using var scope = fixture.Factory.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<ProofPathDbContext>();
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var a = await db.Users.AsNoTracking().SingleAsync(u => u.Email == SyntheticStagingAccounts.TestAEmail);
+        var b = await db.Users.AsNoTracking().SingleAsync(u => u.Email == "progress-test-b@example.test");
+        var profile = await db.CandidateProfiles.AsNoTracking().SingleAsync(p => p.UserId == a.Id);
+        var resumeId = Guid.NewGuid();
+        db.Resumes.Add(new Resume { Id = resumeId, CandidateProfileId = profile.Id, Version = 1,
+            FileName = "synthetic-existing.pdf", ContentType = "application/pdf", StorageKey = "synthetic/existing.pdf",
+            Sha256 = new string('a', 64), Length = 512, CreatedAt = DateTime.UtcNow });
+        await db.SaveChangesAsync();
+        values["SyntheticAccounts:A:Password"] = newPassword;
+        await SyntheticStagingAccounts.SyncTestAPasswordAsync(fixture.Factory.Services, Config(), new EnvironmentStub());
+        var changed = await db.Users.AsNoTracking().SingleAsync(u => u.Id == a.Id);
+        Assert.Equal(PasswordVerificationResult.Failed, users.PasswordHasher.VerifyHashedPassword(changed, changed.PasswordHash!, oldPassword));
+        Assert.NotEqual(PasswordVerificationResult.Failed, users.PasswordHasher.VerifyHashedPassword(changed, changed.PasswordHash!, newPassword));
+        Assert.NotEqual(a.SecurityStamp, changed.SecurityStamp);
+        Assert.Equal(profile.Id, (await db.CandidateProfiles.AsNoTracking().SingleAsync(p => p.UserId == a.Id)).Id);
+        Assert.Equal("synthetic/existing.pdf", (await db.Resumes.AsNoTracking().SingleAsync(r => r.Id == resumeId)).StorageKey);
+        var unchangedB = await db.Users.AsNoTracking().SingleAsync(u => u.Id == b.Id);
+        Assert.Equal(b.PasswordHash, unchangedB.PasswordHash);
+        Assert.Equal(b.SecurityStamp, unchangedB.SecurityStamp);
+        Assert.Equal(b.ConcurrencyStamp, unchangedB.ConcurrencyStamp);
+        await SyntheticStagingAccounts.SyncTestAPasswordAsync(fixture.Factory.Services, Config(), new EnvironmentStub());
+        Assert.Equal(changed.SecurityStamp, (await db.Users.AsNoTracking().SingleAsync(u => u.Id == a.Id)).SecurityStamp);
+        values["SyntheticAccounts:A:Password"] = "ALL-UPPERCASE-1234567890!";
+        await Assert.ThrowsAsync<InvalidOperationException>(() => SyntheticStagingAccounts.SyncTestAPasswordAsync(fixture.Factory.Services, Config(), new EnvironmentStub()));
+        Assert.Equal(changed.PasswordHash, (await db.Users.AsNoTracking().SingleAsync(u => u.Id == a.Id)).PasswordHash);
+        Assert.True(await db.Resumes.AnyAsync(r => r.Id == resumeId));
+    }
+
     private sealed class EnvironmentStub : IHostEnvironment
     {
         public string EnvironmentName { get; set; }="Staging";
