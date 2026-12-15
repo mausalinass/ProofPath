@@ -10,6 +10,19 @@ Verificación local final: tres imágenes Docker compiladas; runtime API/Worker 
 
 ### Reanudación y aceptación API del 2026-12-15
 
+#### Sincronización privada posterior de Test A
+
+El propietario cambió únicamente `PROGRESS_TEST_A_PASSWORD` en Codespaces y autorizó sincronizar la cuenta existente sin perder sus datos. Se recargó Codespaces para tomar el secret más reciente y se ejecutó `bash infra/codespaces/staging.sh sync-test-a-password` mediante un contenedor efímero de API, sin publicar una ruta de administración ni pasar la contraseña como argumento.
+
+- La operación solo admite `progress-test-a@example.test`, exige Staging/Codespaces/datos sintéticos y confirmación explícita. No crea ni elimina cuentas y no altera el aprovisionamiento normal `seed-accounts`, que continúa rechazando contraseñas diferentes de cuentas existentes.
+- Usa Identity para validar y hashear la contraseña y recuperar, si existe, un bloqueo de Test A por intentos fallidos. Un cambio efectivo de contraseña invalida sus sesiones anteriores mediante el security stamp; no se desactiva ninguna protección global.
+- Antes de confirmar la transacción compara perfil, currículums/extracciones, ofertas, análisis, matches y evidencia de A, además de la identidad de B. Si cambia el contenido protegido, revierte la operación. Archivos Storage y filas de prueba no se borran ni se recrean.
+- Pruebas locales: 7/7 de cuentas sintéticas, incluyendo rechazo de producción/contextos inseguros, cambio de A conservando perfil/archivo y B, idempotencia, desbloqueo y reversión por contraseña inválida; 7/7 de configuración privada. El script Python también compiló correctamente.
+- Sincronización real terminada con salida 0. Verificación posterior 18/18: login con los secrets privados A/B, perfiles, IDs de currículums/ofertas/evaluaciones/matches conservados, los cuatro archivos PDF/DOCX idénticos byte a byte y rechazo de matches ajenos. Informe privado: `~/.local/share/progress-staging/test-a-password-sync.json`, permisos 600, sin contraseñas, cookies ni tokens.
+- No se imprimieron credenciales, no se amplió acceso, no se contrataron planes y no se tocó producción. El login queda listo para que el propietario introduzca en privado el secret nuevo de A.
+
+#### Verificaciones de la ronda A/B
+
 - Se recuperó `~/.local/share/progress-staging/acceptance.json`: fase `prepare` 54/54 aprobada, sin fallos, con dos currículums por cuenta. No se repitió la creación de cuentas ni de archivos/ofertas.
 - Las contraseñas A/B ya habían superado longitud de 16 caracteres, complejidad, una sola línea y distinción. El aprovisionador confirmó las dos cuentas en la sesión anterior, sin restablecer contraseñas existentes. El inicio de sesión A/B se volvió a verificar en esta sesión.
 - Se recrearon solo los cuatro contenedores de ejecución para recuperar Docker tras el reinicio del Codespace. Se conservaron imágenes, volúmenes, datos de Supabase y el informe privado. Worker habilitado para el conjunto sintético existente, con registro público deshabilitado.
