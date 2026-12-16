@@ -59,4 +59,12 @@ describe('GitHub evidence workspace', () => {
     expect(screen.queryByText('never-echo-this')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: language === 'es' ? 'Conectar GitHub' : 'Connect GitHub' })).toBeEnabled()
   })
+
+  it.each(['constructor', '__proto__', '<svg/onload=alert(1)>'])('handles unknown OAuth codes safely: %s', async code => {
+    window.history.replaceState(null, '', '/onboarding/github?github_error=' + encodeURIComponent(code))
+    vi.mocked(github.status).mockResolvedValue({ connected: false, login: null, targetLogin: null, status: null, connectedAt: null })
+    mount()
+    expect(await screen.findByRole('alert')).toHaveTextContent('GitHub could not verify your authorization.')
+    expect(document.querySelector('svg')).toBeNull()
+  })
 })

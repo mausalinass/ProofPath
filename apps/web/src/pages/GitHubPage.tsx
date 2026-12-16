@@ -33,7 +33,7 @@ const connectionMessages: Record<string, string> = {
 export function GitHubPage() {
   const client = useQueryClient(), [search, setSearch] = useState(''), [selectionOverride, setSelected] = useState<number[]>([]), [selectionTouched, setSelectionTouched] = useState(false), [jobs, setJobs] = useState<string[]>([])
   const callbackError = new URLSearchParams(window.location.search).get('github_error')
-  const connectionNotice = callbackError ? <ErrorNotice message={t(connectionMessages[callbackError] ?? 'GitHub could not verify your authorization. Start again in a moment.')} /> : null
+  const connectionNotice = callbackError ? <ErrorNotice message={t(Object.hasOwn(connectionMessages, callbackError) ? connectionMessages[callbackError] : 'GitHub could not verify your authorization. Start again in a moment.')} /> : null
   const status = useQuery({ queryKey: ['github-status'], queryFn: github.status })
   const repos = useQuery({ queryKey: ['github-repositories'], queryFn: () => github.repositories(false), enabled: status.data?.connected === true })
   const evidence = useQuery({ queryKey: ['github-evidence'], queryFn: github.evidence, enabled: status.data?.connected === true })
