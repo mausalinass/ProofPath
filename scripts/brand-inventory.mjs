@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 
 // Scan tracked text only. Never print source lines or secret values.
 const files = [...new Set([...execFileSync('git', ['ls-files', '-z'], {encoding:'utf8'}).split('\0'), ...execFileSync('git', ['ls-files', '--others', '--exclude-standard', '-z'], {encoding:'utf8'}).split('\0')])].filter(Boolean);

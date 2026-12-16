@@ -8548,5 +8548,11 @@
     "hash": "e85e375a084dbdb04202bd4977bbcc26427d0c0a1a11ad5cbfbc58f846825687",
     "count": 2,
     "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": ".gitleaksignore",
+    "hash": "aafa3facf979b33f1c07b354dd218469ef82b5fcd2745372931341fe259c4bd1",
+    "count": 1,
+    "reason": "Exact historical false-positive fingerprint of a deterministic test storage-object identifier"
   }
 ]
