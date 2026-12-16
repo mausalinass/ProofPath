@@ -8326,5 +8326,227 @@
     "hash": "7fca639507405dd788eee89e46a7b7d7620d9a81c35677d4df92678861ba6ef5",
     "count": 2,
     "reason": "Existing internal PostgreSQL policy roles recreated only in the disposable network-isolated synthetic audit container. Public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/Dockerfile.api",
+    "hash": "1c454bab872dd0d780206b1aa65590686803105dcc4e4e9a0027682343a352a6",
+    "count": 4,
+    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
+  },
+  {
+    "path": "apps/backend/Dockerfile.worker",
+    "hash": "7c50f20e2d344852d26198234fd573da0bbe06533101a24d7598874557e8fb31",
+    "count": 4,
+    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/SyntheticStagingAccounts.cs",
+    "hash": "c6a8106b976df6c65b4ac7d18258b8571d905bed5c146b3717831b08ceb82d10",
+    "count": 1,
+    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Program.cs",
+    "hash": "8256f828c5bd07c7b487840a0cb6ffd5ea5dd797e12eebb57053f83a883a632c",
+    "count": 1,
+    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Program.cs",
+    "hash": "a03deb389645303a0059f8f2fd694e1a97c69099f151064c7c4724f4b65ac142",
+    "count": 1,
+    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Program.cs",
+    "hash": "ed7de4cece8588d61a6ce2c589950736b2f24ee040e9b23e57dff7119263b7f6",
+    "count": 1,
+    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SyntheticStagingAccountsTests.cs",
+    "hash": "03ba5432732739657993ea08ad4e4c28b6df963c2d9507f42ae05c2662dd88a8",
+    "count": 1,
+    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/SyntheticStagingAccountsTests.cs",
+    "hash": "b782e60b01a1d1f1bf97cdcca2508fb6809db5fd5e48d716b5b1fdff2e5809f7",
+    "count": 1,
+    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
+  },
+  {
+    "path": "docs/Codespaces_Staging.md",
+    "hash": "d6a02633b5c77759f6773b371352564f90139e5ddb9680c91f131f0f63b6b8bd",
+    "count": 2,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Codespaces_Staging.md",
+    "hash": "5919c825ce9f823e5fcd99108fc8a1d8f2c9586d647098d8d38a74a904f7f174",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Codespaces_Staging.md",
+    "hash": "307149b4ed313f6da264b229a553b8c7b7917c507f6c5e7ca3ff6944b9e44c4b",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Codespaces_Staging.md",
+    "hash": "e4cd6cb887012c87b0ec134687dbcd9687d1bd7dfba38e3b3b26bd396f01db6c",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Codespaces_Staging.md",
+    "hash": "30ffbd5233b157fddce4f55364e093309675734fef4f19bfb11e064a5a46335d",
+    "count": 2,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/OAuth_AB_Staging_2026-12-16.md",
+    "hash": "fb288edd2b1428036b782698481e1313cf852c8664f206461b2d6dce0595d032",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/OAuth_AB_Staging_2026-12-16.md",
+    "hash": "4cbba84119af77ea785b40f2ab46ec089d5332453c2d5f4fe24ebfe9e1b5837a",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Staging_UI_OAuth_Test_A_2026-12-15.md",
+    "hash": "d21745702c0bf38f9702480806ff6bca94e76a8390209d1cb8c19cf561ec58c5",
+    "count": 2,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Staging_UI_OAuth_Test_A_2026-12-15.md",
+    "hash": "81fdf0d508a185e122f7c6205fc9f5c41db4eccd8f6a191c09f8568aae3ec948",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Supabase_Staging_Access_Status.md",
+    "hash": "6cc78d97171b055f4fd9128d0e4ee27e14212a9b56ac88995ce0054131722abf",
+    "count": 2,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Supabase_Staging_Access_Status.md",
+    "hash": "053b1674494cf3b4b74cc206c2c5827217e411e51a1cc7093a85c4a98593c097",
+    "count": 2,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Supabase_Staging_Access_Status.md",
+    "hash": "550cfefa4615386f6a4c0f7311fd40afe77f28a1b7bf4f9d316df6a596125fa5",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Supabase_Staging_Access_Status.md",
+    "hash": "f6c0d6184833933f0c0a4048055d4ae6685cbdbd8e91086a4a961dc9e6cc2442",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Test_B_Password_Sync_2026-12-16.md",
+    "hash": "866096c775dd816ba5d54d9890024bd21650f2dca21f91697874047176179cef",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Test_B_Password_Sync_2026-12-16.md",
+    "hash": "b182546f8d69d6ae235fcf514d4578c570dfc612301c6198547167d616799793",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "docs/Test_B_Password_Sync_2026-12-16.md",
+    "hash": "9a2c87cbe70396cd41f1a2d42a88330efe961ead1a5c7d610cf9588cb3d642ae",
+    "count": 1,
+    "reason": "Historical validation record or exact GitHub repository/operator identifier; not current product branding"
+  },
+  {
+    "path": "infra/portable/supabase-runtime-rls.sql",
+    "hash": "28457d3cbf4bc8f5b7b5f08fd6834127c6bb7b7de6581d9e1b2c9ab917e9b2cc",
+    "count": 1,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "infra/portable/supabase-runtime-rls.sql",
+    "hash": "fd6a60f189eec736a3b2f42f1b9980f3af9245799cccdb81df1b93f05d1c73e5",
+    "count": 2,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "infra/portable/supabase-runtime-rls.sql",
+    "hash": "851b327212ab7b3f22d88737d899d567f9322fc94e349e3a2ccfd23baa38d899",
+    "count": 1,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "infra/portable/supabase-runtime-rls.sql",
+    "hash": "352738d9946203c648965d25cd55221a30926f6b4f0994cf17b01f9174eaaf1d",
+    "count": 1,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "infra/portable/supabase-runtime-rls.sql",
+    "hash": "da1f432e4b8d53ef6f03a69bc3ea8f2a8e8720f744cf724ff2114c20582665e0",
+    "count": 1,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "tools/Progress.StagingDbProbe/Program.cs",
+    "hash": "e16dec261afff11f32989fe48f64bb168e0039aebfe5e131960d9ffee3052950",
+    "count": 1,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "tools/Progress.StagingDbProbe/Program.cs",
+    "hash": "dc95f8b9044c8a5ab57afc91ec4760466beacf91507aa5d7395880c09b59be05",
+    "count": 2,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "tools/Progress.StagingDbProbe/Program.cs",
+    "hash": "8d90353ac2100213837f50e1b812f71542dfc3e6dffa4f90d190842ad52c488e",
+    "count": 1,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "tools/Progress.StagingDbProbe/Program.cs",
+    "hash": "01464ecbfab92d49f232960e42d4f132c43a615942588eb628e70adda0e3865c",
+    "count": 2,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "tools/Progress.StagingDbProbe/Program.cs",
+    "hash": "2cf055e4502972aa630c26f4ff18afa5c386d24d924478d0418afa527efc534f",
+    "count": 1,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "tools/Progress.StagingDbProbe/Program.cs",
+    "hash": "be42613a4b3d17e6f951cf92b71dbf308f2894f33ea3c178f508447cebe6359e",
+    "count": 2,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "tools/Progress.StagingDbProbe/Program.cs",
+    "hash": "9f50cb986929cde10b5bf143ca6807e8f62855ac273685acbbd0c4cbf2e918fc",
+    "count": 1,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
+  },
+  {
+    "path": "tools/Progress.StagingDbProbe/Progress.StagingDbProbe.csproj",
+    "hash": "e85e375a084dbdb04202bd4977bbcc26427d0c0a1a11ad5cbfbc58f846825687",
+    "count": 2,
+    "reason": "Existing PostgreSQL runtime role, tenant setting, namespace or assembly reference required for compatibility"
   }
 ]

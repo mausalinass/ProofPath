@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { GitHubPage } from './GitHubPage'
 import { github } from '../api/github'
+import { setLanguage } from '../i18n'
 
 vi.mock('../api/github', () => ({
   github: {
@@ -17,7 +18,7 @@ function mount() {
   render(<QueryClientProvider client={client}><GitHubPage /></QueryClientProvider>)
 }
 
-beforeEach(() => vi.resetAllMocks())
+beforeEach(() => { vi.resetAllMocks(); window.history.replaceState(null, '', '/') })
 
 describe('GitHub evidence workspace', () => {
   it('requires an explicit repository selection and enforces the five repository limit', async () => {
@@ -41,5 +42,21 @@ describe('GitHub evidence workspace', () => {
 
     await user.click(screen.getByRole('button', { name: 'Save selection' }))
     expect(github.select).toHaveBeenCalledWith([1, 2, 3, 4, 5])
+    await user.type(screen.getByRole('searchbox'), 'missing-repository')
+    expect(screen.getByRole('status')).toHaveTextContent('No repositories match your search.')
+    await user.click(screen.getByRole('button', { name: 'Clear search' }))
+    expect(screen.getAllByRole('checkbox')).toHaveLength(6)
+    expect(screen.getByText('5 of 5 selected')).toBeInTheDocument()
+  })
+
+  it.each(['es', 'en'] as const)('shows safe OAuth recovery copy in %s without reflecting query content', async language => {
+    setLanguage(language)
+    window.history.replaceState(null, '', '/onboarding/github?github_error=GITHUB_INSTALLATION_ALREADY_LINKED&error_description=never-echo-this')
+    vi.mocked(github.status).mockResolvedValue({ connected: false, login: null, targetLogin: null, status: null, connectedAt: null })
+    mount()
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent(language === 'es' ? 'Cambia a tu propia cuenta de GitHub' : 'Switch to your own GitHub account')
+    expect(screen.queryByText('never-echo-this')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: language === 'es' ? 'Conectar GitHub' : 'Connect GitHub' })).toBeEnabled()
   })
 })

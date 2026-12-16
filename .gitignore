@@ -38,3 +38,5 @@ apps/web/vercel.json
 *.dpapi
 *.dump
 __pycache__/
+**/TestResults/
+/output/qa-*

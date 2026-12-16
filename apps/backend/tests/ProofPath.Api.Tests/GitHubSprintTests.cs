@@ -383,6 +383,15 @@ public sealed class GitHubSprintTests(ApiFixture fixture)
         Assert.Equal("GITHUB_INSTALLATION_NOT_AUTHORIZED", (await rejected.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("code").GetString());
         Assert.False((await bob.GetFromJsonAsync<GitHubConnectionView>("/api/v1/github/status"))!.Connected);
 
+        var browserState = await Start(bob);
+        using var browserAttempt = new HttpRequestMessage(HttpMethod.Get,
+            $"/api/v1/github/callback?state={browserState}&code=alice&error_description=never-echo-this");
+        browserAttempt.Headers.Accept.ParseAdd("text/html");
+        var browserConflict = await bob.SendAsync(browserAttempt);
+        Assert.Equal(HttpStatusCode.Redirect, browserConflict.StatusCode);
+        Assert.Equal("/onboarding/github?github_error=GITHUB_INSTALLATION_ALREADY_LINKED", browserConflict.Headers.Location!.ToString());
+        Assert.False((await bob.GetFromJsonAsync<GitHubConnectionView>("/api/v1/github/status"))!.Connected);
+
         bobState = await Start(bob);
         Assert.Equal(HttpStatusCode.Redirect, (await bob.GetAsync($"/api/v1/github/callback?state={bobState}&code=bob")).StatusCode);
         var aliceRepos = (await alice.GetFromJsonAsync<RepositoryView[]>("/api/v1/github/repositories"))!;

@@ -5818,5 +5818,25 @@
   "Revoking…": [
     "Revocando…",
     "Revoking…"
+  ],
+  "This GitHub account belongs to another Progress profile. Switch to your own GitHub account and connect again. Your existing connections are unchanged.": [
+    "Esta cuenta de GitHub está vinculada a otro perfil de Progress. Cambia a tu propia cuenta de GitHub y vuelve a conectar. Tus conexiones existentes se conservan.",
+    "This GitHub account belongs to another Progress profile. Switch to your own GitHub account and connect again. Your existing connections are unchanged."
+  ],
+  "GitHub authorization was not completed for your account. Connect again using your own GitHub account.": [
+    "No se completó la autorización de GitHub para tu cuenta. Vuelve a conectar utilizando tu propia cuenta de GitHub.",
+    "GitHub authorization was not completed for your account. Connect again using your own GitHub account."
+  ],
+  "No repositories match your search.": [
+    "Ningún repositorio coincide con tu búsqueda.",
+    "No repositories match your search."
+  ],
+  "No authorized repositories yet. Manage your GitHub installation, then refresh.": [
+    "Todavía no hay repositorios autorizados. Administra tu instalación de GitHub y después pulsa Actualizar.",
+    "No authorized repositories yet. Manage your GitHub installation, then refresh."
+  ],
+  "Clear search": [
+    "Limpiar búsqueda",
+    "Clear search"
   ]
 }
