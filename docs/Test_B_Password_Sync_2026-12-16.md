@@ -23,3 +23,5 @@ No se contrataron planes, no se hicieron pagos y no se accedió a producción.
 - Se dejó B en la pantalla Evidencia de GitHub, lista para una conexión nueva. El siguiente paso es cambiar únicamente la sesión de GitHub a locomaurcios y reiniciar Conectar GitHub; no reutilizar el callback fallido ni revocar la instalación de A.
 - Observación de UX pendiente: el rechazo se mostró como respuesta JSON del callback en vez de una pantalla de error traducida. El control de autorización funcionó; conviene presentar el conflicto dentro del frontend.
 - La autorización propia de locomaurcios y el análisis de proofpath-test-b permanecen pendientes hasta completar el cambio de identidad GitHub en el navegador.
+
+Actualización posterior del mismo día: OAuth propio de B y el análisis de proofpath-test-b se completaron; 32/32 comprobaciones de aislamiento aprobaron. Ver [informe final OAuth A/B](OAuth_AB_Staging_2026-12-16.md). Los puntos anteriores conservan el estado observado en cada etapa.
