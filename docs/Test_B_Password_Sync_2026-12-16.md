@@ -14,3 +14,12 @@ Fecha: 16 de diciembre de 2026. Codespaces privado + Supabase staging.
 Pendiente: login manual de B en el navegador y continuación del OAuth real. Mantener inicialmente GitHub en mausalinass para verificar que B no puede apropiarse de la conexión de A; cambiar luego a locomaurcios para autorizar su instalación y analizar únicamente proofpath-test-b. Esta recuperación de contraseña no acredita OAuth B completado.
 
 No se contrataron planes, no se hicieron pagos y no se accedió a producción.
+
+## OAuth real: rechazo de la identidad GitHub de A desde Progress B
+
+- Con la sesión de Progress autenticada como Synthetic B y la sesión GitHub en mausalinass, se inició Conectar GitHub desde Evidencia.
+- El intercambio OAuth real regresó al callback de staging y fue rechazado con HTTP 409, código GITHUB_INSTALLATION_ALREADY_LINKED. No se guardan el código OAuth, el estado ni la URL del callback en este informe.
+- Después del rechazo se comprobó en Configuración el correo progress-test-b@example.test y Sin conexión activa. B no adquirió la instalación de A.
+- Se dejó B en la pantalla Evidencia de GitHub, lista para una conexión nueva. El siguiente paso es cambiar únicamente la sesión de GitHub a locomaurcios y reiniciar Conectar GitHub; no reutilizar el callback fallido ni revocar la instalación de A.
+- Observación de UX pendiente: el rechazo se mostró como respuesta JSON del callback en vez de una pantalla de error traducida. El control de autorización funcionó; conviene presentar el conflicto dentro del frontend.
+- La autorización propia de locomaurcios y el análisis de proofpath-test-b permanecen pendientes hasta completar el cambio de identidad GitHub en el navegador.
