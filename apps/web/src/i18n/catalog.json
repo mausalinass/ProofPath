@@ -5838,5 +5838,17 @@
   "Clear search": [
     "Limpiar búsqueda",
     "Clear search"
+  ],
+  "This GitHub connection request expired or was already used. Start again.": [
+    "Esta solicitud de conexión a GitHub caducó o ya se utilizó. Vuelve a empezar.",
+    "This GitHub connection request expired or was already used. Start again."
+  ],
+  "The GitHub App must have read-only Contents and Metadata permissions.": [
+    "La aplicación de GitHub debe tener permisos de solo lectura para Contenido y Metadatos.",
+    "The GitHub App must have read-only Contents and Metadata permissions."
+  ],
+  "GitHub could not verify your authorization. Start again in a moment.": [
+    "GitHub no pudo verificar tu autorización. Vuelve a intentarlo en un momento.",
+    "GitHub could not verify your authorization. Start again in a moment."
   ]
 }

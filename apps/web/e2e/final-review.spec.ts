@@ -30,6 +30,8 @@ test('authenticated screens fit mobile and desktop in both languages with safe O
     await expect(page.getByRole('alert')).toContainText(language === 'es' ? 'Cambia a tu propia cuenta' : 'Switch to your own GitHub account')
     await expect(page.getByText('do-not-reflect', { exact: true })).toHaveCount(0)
     await page.screenshot({ path: testInfo.outputPath(`oauth-recovery-${language}.png`), fullPage: true, animations: 'disabled' })
+    await page.goto('/onboarding/github?github_error=GITHUB_STATE_INVALID')
+    await expect(page.getByRole('alert')).toContainText(language === 'es' ? 'caducó' : 'expired')
   }
   expect(errors).toEqual([])
 })

@@ -23,17 +23,20 @@ const scanMessages: Record<string, string> = {
   GITHUB_INVALID_RESPONSE: 'GitHub returned an unexpected response. Contact support if this persists.',
   GITHUB_REQUEST_REJECTED: 'GitHub rejected the analysis request. Contact support if this persists.',
 }
-const connectionMessages: Record<string, string> = {
-  GITHUB_INSTALLATION_ALREADY_LINKED: 'This GitHub account belongs to another Progress profile. Switch to your own GitHub account and connect again. Your existing connections are unchanged.',
-  GITHUB_INSTALLATION_NOT_AUTHORIZED: 'GitHub authorization was not completed for your account. Connect again using your own GitHub account.',
-  GITHUB_STATE_INVALID: 'This GitHub connection request expired or was already used. Start again.',
-  GITHUB_STATE_REPLAYED: 'This GitHub connection request expired or was already used. Start again.',
-  GITHUB_PERMISSIONS_INVALID: 'The GitHub App must have read-only Contents and Metadata permissions.',
+function connectionMessage(code: string) {
+  const messages: Record<string, string> = {
+    GITHUB_INSTALLATION_ALREADY_LINKED: t('This GitHub account belongs to another Progress profile. Switch to your own GitHub account and connect again. Your existing connections are unchanged.'),
+    GITHUB_INSTALLATION_NOT_AUTHORIZED: t('GitHub authorization was not completed for your account. Connect again using your own GitHub account.'),
+    GITHUB_STATE_INVALID: t('This GitHub connection request expired or was already used. Start again.'),
+    GITHUB_STATE_REPLAYED: t('This GitHub connection request expired or was already used. Start again.'),
+    GITHUB_PERMISSIONS_INVALID: t('The GitHub App must have read-only Contents and Metadata permissions.'),
+  }
+  return Object.hasOwn(messages, code) ? messages[code] : t('GitHub could not verify your authorization. Start again in a moment.')
 }
 export function GitHubPage() {
   const client = useQueryClient(), [search, setSearch] = useState(''), [selectionOverride, setSelected] = useState<number[]>([]), [selectionTouched, setSelectionTouched] = useState(false), [jobs, setJobs] = useState<string[]>([])
   const callbackError = new URLSearchParams(window.location.search).get('github_error')
-  const connectionNotice = callbackError ? <ErrorNotice message={t(Object.hasOwn(connectionMessages, callbackError) ? connectionMessages[callbackError] : 'GitHub could not verify your authorization. Start again in a moment.')} /> : null
+  const connectionNotice = callbackError ? <ErrorNotice message={connectionMessage(callbackError)} /> : null
   const status = useQuery({ queryKey: ['github-status'], queryFn: github.status })
   const repos = useQuery({ queryKey: ['github-repositories'], queryFn: () => github.repositories(false), enabled: status.data?.connected === true })
   const evidence = useQuery({ queryKey: ['github-evidence'], queryFn: github.evidence, enabled: status.data?.connected === true })

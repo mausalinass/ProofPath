@@ -15,7 +15,7 @@ vi.mock('../api/github', () => ({
 
 function mount() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
-  render(<QueryClientProvider client={client}><GitHubPage /></QueryClientProvider>)
+  return render(<QueryClientProvider client={client}><GitHubPage /></QueryClientProvider>)
 }
 
 beforeEach(() => { vi.resetAllMocks(); window.history.replaceState(null, '', '/') })
@@ -66,5 +66,22 @@ describe('GitHub evidence workspace', () => {
     mount()
     expect(await screen.findByRole('alert')).toHaveTextContent('GitHub could not verify your authorization.')
     expect(document.querySelector('svg')).toBeNull()
+  })
+
+  it.each([
+    ['GITHUB_STATE_INVALID', 'caducó', 'expired'],
+    ['GITHUB_STATE_REPLAYED', 'caducó', 'expired'],
+    ['GITHUB_PERMISSIONS_INVALID', 'solo lectura', 'read-only'],
+    ['GITHUB_INSTALLATION_NOT_AUTHORIZED', 'No se completó', 'was not completed'],
+  ])('localizes the recovery path for %s in both languages', async (code, spanish, english) => {
+    window.history.replaceState(null, '', '/onboarding/github?github_error=' + code)
+    vi.mocked(github.status).mockResolvedValue({ connected: false, login: null, targetLogin: null, status: null, connectedAt: null })
+    setLanguage('es')
+    const view = mount()
+    expect(await screen.findByRole('alert')).toHaveTextContent(spanish)
+    view.unmount()
+    setLanguage('en')
+    mount()
+    expect(await screen.findByRole('alert')).toHaveTextContent(english)
   })
 })
