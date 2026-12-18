@@ -413,6 +413,10 @@ class Operations:
         expected = '10f95fa2bebe9f7bb7789d4e795befb6c1d300a7860008e8b410b37b3ed330f9'
         asset = '/usr/share/nginx/html/assets/index-BgoIZJen.js'
         candidates = set(run(['docker', 'image', 'ls', '-q', '--filter', 'dangling=true']).decode().split())
+        try:
+            candidates.add(run(['docker', 'image', 'inspect', 'progress-staging-rollback:12c63a1', '--format', '{{.Id}}']).decode().strip())
+        except subprocess.CalledProcessError:
+            pass
         baseline = None
         for image in candidates:
             info = json.loads(run(['docker', 'image', 'inspect', image]))[0]
