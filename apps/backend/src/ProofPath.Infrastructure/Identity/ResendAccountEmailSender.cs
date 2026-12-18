@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Net.Mail;
 using Microsoft.Extensions.Configuration;
 
 namespace ProofPath.Infrastructure.Identity;
@@ -11,6 +12,20 @@ public sealed class ResendAccountEmailSender(HttpClient client, IConfiguration c
 
     private async Task SendAsync(string email, string action, string link, CancellationToken ct)
     {
+        var testRecipient = configuration["Email:StagingRecipient"];
+        if (!string.IsNullOrWhiteSpace(testRecipient))
+        {
+            // Reserved test addresses cannot receive email. Route only synthetic test
+            // mail to the privately configured owner inbox; never reroute real users.
+            if (!string.Equals(configuration["Deployment:Platform"], "Codespaces", StringComparison.Ordinal) ||
+                !string.Equals(configuration["Deployment:EnvironmentName"], "staging", StringComparison.Ordinal) ||
+                !configuration.GetValue<bool>("Deployment:SyntheticDataOnly") ||
+                !email.EndsWith("@example.test", StringComparison.OrdinalIgnoreCase) ||
+                testRecipient.Length > 254 || testRecipient.Contains('\r') || testRecipient.Contains('\n') ||
+                !MailAddress.TryCreate(testRecipient, out var address) || address.Address != testRecipient)
+                throw new InvalidOperationException("Synthetic email routing is restricted to the reviewed staging profile.");
+            email = testRecipient;
+        }
         var key = configuration["Email:ApiKey"] ?? throw new InvalidOperationException("Configure the email API credential.");
         var sender = configuration["Email:SenderAddress"] ?? throw new InvalidOperationException("Configure a verified email sender.");
         using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.resend.com/emails");

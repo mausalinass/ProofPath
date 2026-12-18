@@ -39,6 +39,8 @@ El monitor comprueba la disponibilidad real y los cuatro servicios, el antivirus
 
 La configuración actual tiene `Email__Enabled=false`. Un HTTP 202 de `forgot-password` no prueba entrega. El backend ya admite Resend; requiere cuenta gratuita, credencial de envío y remitente/destinatario de prueba verificados. No habilitar ni simular una entrega exitosa sin comprobar el mensaje y el enlace de un solo uso. Las pruebas automatizadas del mecanismo Identity en una base aislada se registran por separado de la entrega real. No cambiar las contraseñas de A/B como parte de este ensayo.
 
+Las cuentas A/B usan direcciones reservadas `@example.test`. `Email__StagingRecipient` permite enviarlas al buzón privado verificado del propietario únicamente con el perfil Codespaces + staging + datos sintéticos. Rechaza producción y cuentas con correo real. No modifica la dirección de A/B, la cuenta asociada al enlace ni sus contraseñas. El valor y la clave del proveedor no deben escribirse en este documento. La entrega sigue sin verificarse hasta configurar ese buzón y recibir el mensaje.
+
 ## Cierre
 
 9.5 permanece abierto mientras falten la restauración del respaldo actual, una copia externa recuperable, correo real y alertas con entrega y supervisión independientes. Los ensayos parciales no acreditan esas condiciones. Después siguen la métrica 9.6 y la preparación aislada de producción.

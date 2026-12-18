@@ -7,6 +7,33 @@ namespace ProofPath.Api.Tests;
 
 public sealed class PortableEmailTests
 {
+    [Theory]
+    [InlineData("staging", "candidate@example.test", true)]
+    [InlineData("production", "candidate@example.test", false)]
+    [InlineData("staging", "candidate@example.com", false)]
+    public async Task OwnerTestInboxCannotInterceptProductionOrRealAccountMail(string environment, string account, bool allowed)
+    {
+        var calls = 0;
+        var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["Deployment:Platform"] = "Codespaces", ["Deployment:EnvironmentName"] = environment,
+            ["Deployment:SyntheticDataOnly"] = "true", ["Email:StagingRecipient"] = "owner@example.com",
+            ["Email:ApiKey"] = "synthetic-key", ["Email:SenderAddress"] = "sender@example.test"
+        }).Build();
+        var sender = new ResendAccountEmailSender(new HttpClient(new Handler(async request =>
+        {
+            calls++;
+            using var json = JsonDocument.Parse(await request.Content!.ReadAsStringAsync());
+            Assert.Equal("owner@example.com", json.RootElement.GetProperty("to")[0].GetString());
+            Assert.Contains("email=candidate%40example.test", json.RootElement.GetProperty("text").GetString());
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        })), config);
+        var task = sender.SendPasswordResetAsync(account, "https://synthetic.example/reset-password?email=candidate%40example.test&token=synthetic", default);
+        if (allowed) await task;
+        else await Assert.ThrowsAsync<InvalidOperationException>(() => task);
+        Assert.Equal(allowed ? 1 : 0, calls);
+    }
+
     private sealed class Handler(Func<HttpRequestMessage,Task<HttpResponseMessage>> respond) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct)=>respond(request);
