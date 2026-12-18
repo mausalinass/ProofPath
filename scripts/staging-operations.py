@@ -176,6 +176,39 @@ class Operations:
                           'scope': 'runs only while Codespace is running'}), flush=True)
         return healthy
 
+    def alert_check(self):
+        if not self.ready():
+            raise ValueError('Start from healthy staging')
+        web = self.compose('ps', '-q', 'web').decode().strip()
+        original_ops = self.ops
+        self.ops = self.ops / ('alert-rehearsal-' + secrets.token_hex(6))
+        self.ops.mkdir(mode=0o700)
+        try:
+            self.monitor()
+            try:
+                run(['docker', 'stop', '-t', '10', web])
+                for _ in range(3):
+                    if self.monitor():
+                        raise ValueError('Fault was not detected')
+            finally:
+                run(['docker', 'start', web])
+            for _ in range(30):
+                if self.ready():
+                    break
+                time.sleep(2)
+            if not self.monitor() or not self.monitor():
+                raise ValueError('Recovery not detected')
+            events = [json.loads(line) for line in (self.ops / 'alerts.jsonl').read_text().splitlines()]
+            if [x['event'] for x in events] != ['unhealthy', 'recovered']:
+                raise ValueError('Incident/recovery/dedup differs')
+            result = {'realWebOutageDetected': True, 'recoveryDetected': True, 'deduplicated': True,
+                      'externalEmailDelivered': False, 'databaseOrWorkerStopped': False,
+                      'scope': 'local incident journal only; independent external delivery pending'}
+            private_write(self.ops / 'result.json', json.dumps(result, indent=2).encode())
+            print(json.dumps(result), flush=True)
+        finally:
+            self.ops = original_ops
+
     def storage(self, folder):
         objects = folder / 'objects'
         objects.mkdir(mode=0o700)
@@ -432,7 +465,7 @@ class Operations:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=['storage-backup', 'database-backup', 'rollback-check', 'monitor', 'watch'])
+    parser.add_argument('command', choices=['storage-backup', 'database-backup', 'rollback-check', 'alert-check', 'monitor', 'watch'])
     args = parser.parse_args()
     ops = Operations()
     if args.command == 'storage-backup':
@@ -441,6 +474,8 @@ def main():
         ops.database_backup()
     elif args.command == 'rollback-check':
         ops.rollback_check()
+    elif args.command == 'alert-check':
+        ops.alert_check()
     elif args.command == 'watch':
         while True:
             ops.monitor()

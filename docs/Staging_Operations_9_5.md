@@ -10,6 +10,7 @@ Desde la raíz del repositorio en el Codespace:
 python3 scripts/staging-operations.py monitor
 python3 scripts/staging-operations.py storage-backup
 python3 scripts/staging-operations.py rollback-check
+python3 scripts/staging-operations.py alert-check
 python3 scripts/staging-operations.py database-backup
 ```
 
@@ -31,6 +32,8 @@ El último comando solicita la contraseña **existente** de `postgres` mediante 
 ## Alertas
 
 El monitor comprueba la disponibilidad real y los cuatro servicios, el antivirus y OOM. Tres fallos consecutivos generan un incidente privado y una recuperación lo cierra una sola vez. `watch` repite cada minuto. No envía correos si no existe proveedor configurado, y **no puede detectar su propia VM apagada**. Deben verificarse tanto un destinatario externo real como un monitor independiente antes de acreditar alertas operativas completas. Los avisos anteriores de AWS no cubren este entorno.
+
+`alert-check` detiene brevemente solo el contenedor web de staging y lo vuelve a iniciar en un bloque de recuperación obligatorio. Comprueba tres fallos reales, un incidente y una recuperación sin duplicados en un registro aislado. No detiene base de datos ni Worker. No acredita entrega de correo externa.
 
 ## Recuperación por correo
 
