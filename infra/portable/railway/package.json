@@ -1,0 +1,7 @@
+{
+  "name": "progress-staging-infrastructure",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "tsc --noEmit --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 .railway/railway.ts" },
+  "devDependencies": { "railway": "3.21.0", "typescript": "6.0.2", "@types/node": "24.13.3" }
+}

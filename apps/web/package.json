@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview", "test": "vitest run"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check:i18n": "node ../../scripts/check-translations.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.103.1",

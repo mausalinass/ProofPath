@@ -1,0 +1,4 @@
+# Resolve and record the verified image digest before a hosted rollout.
+FROM clamav/clamav:stable
+# No public domain or TCP proxy. API and Worker use Railway private networking, TCP 3310.
+# Mount the signature database at /var/lib/clamav if available within the approved free quota.

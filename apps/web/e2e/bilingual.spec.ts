@@ -1,0 +1,28 @@
+import { test, expect } from '@playwright/test'
+test('Spanish default, persistent English settings and unchanged user content with real API',async({page},testInfo)=>{
+ const email=`bilingual-${Date.now()}@example.test`
+ await page.goto('/signup')
+ await expect(page.locator('html')).toHaveAttribute('lang','es')
+ await page.getByLabel('Nombre',{exact:true}).fill('Alex')
+ await page.getByLabel('Correo electrónico',{exact:true}).fill(email)
+ await page.getByLabel('Contraseña',{exact:true}).fill('Synthetic-only.P4ssword!')
+ await page.getByLabel('Confirmar contraseña',{exact:true}).fill('Synthetic-only.P4ssword!')
+ await page.getByRole('checkbox').check();await page.getByRole('button',{name:'Crear cuenta',exact:true}).click()
+ await page.waitForURL('**/sources')
+ await page.goto('/profile');await page.getByLabel('Titular profesional').fill('Backend Engineer — Python')
+ await page.getByRole('button',{name:'Guardar perfil',exact:true}).click()
+ await expect(page.getByRole('status')).toContainText('Perfil guardado')
+ await page.goto('/settings');await page.getByLabel('Idioma',{exact:true}).selectOption('en')
+ await expect(page.locator('html')).toHaveAttribute('lang','en')
+ await expect(page.getByRole('heading',{name:'Preferences',exact:true})).toBeVisible()
+ await expect(page.getByRole('link',{name:'My workspace',exact:true})).toBeVisible()
+ await page.reload();await expect(page.getByLabel('Language',{exact:true})).toHaveValue('en')
+ for(const width of [1440,390]){await page.setViewportSize({width,height:950});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();await page.screenshot({path:testInfo.outputPath('settings-en-'+width+'.png'),fullPage:true,animations:'disabled'})}
+ await page.goto('/profile');await expect(page.getByLabel('Headline')).toHaveValue('Backend Engineer — Python')
+ await page.goto('/history');await expect(page.getByRole('heading',{name:'Your journey, saved.'})).toBeVisible()
+ await page.goto('/settings');await page.getByLabel('Language',{exact:true}).selectOption('es')
+ await expect(page.getByRole('heading',{name:'Preferencias',exact:true})).toBeVisible()
+ await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','es')
+ await page.screenshot({path:testInfo.outputPath('settings-es.png'),fullPage:true,animations:'disabled'})
+ await page.goto('/profile');await expect(page.getByLabel('Titular profesional')).toHaveValue('Backend Engineer — Python')
+})

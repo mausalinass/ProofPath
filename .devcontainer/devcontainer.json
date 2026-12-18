@@ -1,0 +1,16 @@
+{
+  "name": "Progress · staging sintético",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.13" }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Progress staging privado", "onAutoForward": "notify", "visibility": "private" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "postCreateCommand": "bash infra/codespaces/staging.sh help",
+  "shutdownAction": "stopContainer"
+}

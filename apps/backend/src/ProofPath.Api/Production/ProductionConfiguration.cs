@@ -4,13 +4,21 @@ public static class ProductionConfiguration
 {
     public static void Validate(IConfiguration configuration, IHostEnvironment environment)
     {
+        ProofPath.Infrastructure.PortableStagingProfile.Validate(configuration, environment.EnvironmentName);
         if (environment.IsDevelopment() || environment.IsEnvironment("Testing")) return;
 
         var origins = configuration.GetSection("Frontend:Origins").Get<string[]>() ?? [];
         Require(origins.Length > 0 && origins.All(origin => Uri.TryCreate(origin, UriKind.Absolute, out _) && origin != "*"),
             "Configure explicit Frontend:Origins for production.");
-        Require(string.Equals(configuration["Storage:Provider"], "S3", StringComparison.OrdinalIgnoreCase),
-            "Production requires Storage:Provider=S3.");
+        var supabase = string.Equals(configuration["Storage:Provider"], "Supabase", StringComparison.OrdinalIgnoreCase);
+        Require(supabase || string.Equals(configuration["Storage:Provider"], "S3", StringComparison.OrdinalIgnoreCase),
+            "Hosted deployments require reviewed private S3 or Supabase storage.");
+        if (configuration.GetValue<bool>("Email:Enabled") && string.Equals(configuration["Email:Provider"], "Resend", StringComparison.OrdinalIgnoreCase))
+        {
+            Require(!string.IsNullOrWhiteSpace(configuration["Email:ApiKey"]) && configuration["Email:ApiKey"] != "REPLACE" &&
+                !string.IsNullOrWhiteSpace(configuration["Email:SenderAddress"]) && configuration["Email:SenderAddress"] != "REPLACE",
+                "Configure the verified portable email sender and its server credential.");
+        }
         Require(string.Equals(configuration["FileSecurity:Provider"], "ClamAV", StringComparison.OrdinalIgnoreCase),
             "Production requires FileSecurity:Provider=ClamAV.");
         Require(configuration.GetValue<bool>("Storage:FileSecurityReviewed"),
@@ -37,7 +45,8 @@ public static class ProductionConfiguration
                 Require(!string.IsNullOrWhiteSpace(configuration[key]) && configuration[key] != "REPLACE",
                     $"Configure {key} securely for production.");
         }
-        foreach (var key in new[] { "Storage:Bucket", "Storage:Region", "OpenAI:ApiKey", "GitHub:AppId", "GitHub:AppSlug", "GitHub:PrivateKeyPem" })
+        var storageKeys = supabase ? new[] { "Storage:SupabaseUrl", "Storage:SupabaseServiceKey" } : new[] { "Storage:Region" };
+        foreach (var key in storageKeys.Concat(new[] { "Storage:Bucket", "OpenAI:ApiKey", "GitHub:AppId", "GitHub:AppSlug", "GitHub:PrivateKeyPem" }))
             Require(!string.IsNullOrWhiteSpace(configuration[key]) && !string.Equals(configuration[key], "REPLACE", StringComparison.Ordinal), $"Configure {key} securely for production.");
     }
 
