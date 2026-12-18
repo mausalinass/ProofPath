@@ -30,6 +30,30 @@ MAGIC = 'PROGRESS-STAGING-OPS-1'
 MAX_BYTES = 256 * 1024 * 1024
 
 
+def safe_failure(error):
+    """Identify our guard without exposing provider errors or private input."""
+    guards = {
+        'Invalid private input': 'PRIVATE_INPUT_EMPTY_OR_MULTILINE',
+        'Certificate differs': 'CERTIFICATE_MISMATCH',
+        'Source must be the owner in read-only mode': 'OWNER_READ_ONLY_CHECK_FAILED',
+        'Non-synthetic users; no export authorized': 'NON_SYNTHETIC_USERS',
+        'Wait for in-flight analysis before maintenance': 'ANALYSIS_IN_PROGRESS',
+        'Unexpected schema': 'SCHEMA_REVIEW_REQUIRED',
+        'Unexpected policy role': 'POLICY_ROLE_REVIEW_REQUIRED',
+        'A database file reference cannot be restored intact': 'FILE_REFERENCE_MISMATCH',
+        'Source, restored rows or identity/keyring hashes differ': 'RESTORED_DATA_MISMATCH',
+        'Sequence positions or RLS policies differ': 'RESTORED_POLICY_OR_SEQUENCE_MISMATCH',
+    }
+    code = guards.get(error.args[0], 'UNCLASSIFIED') if type(error) is ValueError and error.args and isinstance(error.args[0], str) else 'UNCLASSIFIED'
+    line = None
+    trace = error.__traceback__
+    while trace:
+        if Path(trace.tb_frame.f_code.co_filename).resolve() == Path(__file__).resolve():
+            line = trace.tb_lineno
+        trace = trace.tb_next
+    return {'errorType': type(error).__name__, 'code': code, 'scriptLine': line}
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -492,5 +516,5 @@ if __name__ == '__main__':
     try:
         main()
     except Exception as error:
-        print('OPERATION_FAILED', type(error).__name__, 'No credentials or response bodies printed.', flush=True)
+        print('OPERATION_FAILED', json.dumps(safe_failure(error)), 'No credentials or response bodies printed.', flush=True)
         raise SystemExit(1)

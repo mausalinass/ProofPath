@@ -12,6 +12,14 @@ spec.loader.exec_module(ops)
 
 
 class OperationsTests(unittest.TestCase):
+    def test_failure_diagnostics_never_echo_private_values_or_provider_output(self):
+        for error in [ValueError('synthetic-private-password'), RuntimeError('provider response with synthetic secret')]:
+            diagnostic = ops.safe_failure(error)
+            self.assertEqual(diagnostic['code'], 'UNCLASSIFIED')
+            self.assertNotIn('synthetic', json.dumps(diagnostic))
+        self.assertEqual(ops.safe_failure(ValueError('Invalid private input'))['code'], 'PRIVATE_INPUT_EMPTY_OR_MULTILINE')
+        self.assertEqual(ops.safe_failure(ValueError('Unexpected schema'))['code'], 'SCHEMA_REVIEW_REQUIRED')
+
     def test_incidents_are_debounced_and_recovery_is_emitted_once(self):
         state = {}
         events = []
