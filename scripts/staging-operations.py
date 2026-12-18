@@ -291,10 +291,10 @@ class Operations:
         if not password or any(c in password for c in '\r\n\x00'):
             raise ValueError('Invalid private input')
         private_write(credential, ('PGHOST=' + PG_HOST + '\nPGPORT=5432\nPGDATABASE=postgres\nPGUSER=postgres.' + PROJECT +
-            '\nPGPASSWORD=' + password + '\nPGSSLMODE=verify-full\nPGSSLROOTCERT=/run/supabase-ca.crt\n'
+            '\nPGPASSWORD=' + password + '\nPGCONNECT_TIMEOUT=15\nPGSSLMODE=verify-full\nPGSSLROOTCERT=/run/supabase-ca.crt\n'
             'PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=120000\n').encode())
         del password
-        client = ['docker', 'run', '--rm', '--env-file', str(credential),
+        client = ['docker', 'run', '--rm', '-i', '--env-file', str(credential),
                   '-v', str(certificate) + ':/run/supabase-ca.crt:ro',
                   '-v', str(folder) + ':/private', 'postgres:18-alpine']
 
