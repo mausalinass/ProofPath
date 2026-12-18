@@ -72,6 +72,14 @@ def run(args, **kwargs):
                           stderr=subprocess.PIPE, **kwargs).stdout
 
 
+def read_only_source(client, sql):
+    # Poolers can ignore startup PGOPTIONS. Enforce protection in the SQL
+    # transaction itself; psql stops before COMMIT if any statement fails.
+    statement = 'BEGIN READ ONLY; SET LOCAL statement_timeout=120000;\n' + sql + '\nCOMMIT;'
+    return run(client + ['psql', '-XAtq', '-v', 'ON_ERROR_STOP=1'],
+               input=statement.encode()).decode().strip()
+
+
 def digest(path):
     with Path(path).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
@@ -323,7 +331,7 @@ class Operations:
                   '-v', str(folder) + ':/private', 'postgres:18-alpine']
 
         def source(sql):
-            return run(client + ['psql', '-XAtq', '-v', 'ON_ERROR_STOP=1'], input=sql.encode()).decode().strip()
+            return read_only_source(client, sql)
 
         stopped = False
         target = 'progress-restore-' + secrets.token_hex(6)
@@ -351,7 +359,7 @@ class Operations:
             policies_sql = "SELECT coalesce(json_agg(x ORDER BY tablename,policyname),'[]') FROM (SELECT tablename,policyname,permissive,roles,cmd,qual,with_check FROM pg_policies WHERE schemaname='public') x;"
             sequences, policies = json.loads(source(sequences_sql)), json.loads(source(policies_sql))
             references = json.loads(source('SELECT coalesce(json_agg(json_build_object(\'key\',"StorageKey",\'bytes\',"Length",\'sha256\',"Sha256")),\'[]\') FROM public."Resumes";'))
-            run(client + ['pg_dump', '--format=custom', '--no-owner', '--no-privileges', '--schema=public', '--file=/private/database.dump'])
+            run(client + ['pg_dump', '--serializable-deferrable', '--format=custom', '--no-owner', '--no-privileges', '--schema=public', '--file=/private/database.dump'])
             # The official PostgreSQL client writes as root; keep files private for this operator.
             run(['sudo', 'chown', f'{os.getuid()}:{os.getgid()}', str(folder / 'database.dump')])
             (folder / 'database.dump').chmod(0o600)
