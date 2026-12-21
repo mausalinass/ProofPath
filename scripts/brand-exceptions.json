@@ -8554,5 +8554,17 @@
     "hash": "aafa3facf979b33f1c07b354dd218469ef82b5fcd2745372931341fe259c4bd1",
     "count": 1,
     "reason": "Exact historical false-positive fingerprint of a deterministic test storage-object identifier"
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/RecoveryDeliveryFailureTests.cs",
+    "hash": "8f4c1b2c759b2597248078208851022c898b272268bc62553ccccab98ccedac2",
+    "count": 1,
+    "reason": "Compatibility-only existing backend assembly namespace in regression tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/RecoveryDeliveryFailureTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Compatibility-only existing backend assembly namespace in regression tests; not user-visible branding."
   }
 ]

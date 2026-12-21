@@ -51,7 +51,7 @@ Preparación del 21 de diciembre: el propietario confirmó que conserva respaldo
 - **Healthchecks.io Hobbyist:** un check `Progress staging`, período **1 minuto**, margen **3 minutos** y notificación por correo habilitada/verificada. La señal contiene únicamente éxito/fallo; no envía cuerpos HTTP, datos de A/B, registros o credenciales. Si se apaga el Codespace o el observador deja de funcionar, el proveedor detecta que faltan señales. Los apagados intencionales también pueden generar avisos.
 - Fuentes oficiales: https://resend.com/pricing, https://resend.com/docs/knowledge-base/403-error-resend-dev-domain, https://healthchecks.io/, https://healthchecks.io/docs/http_api/.
 
-Cuando existan las cuentas, desde `/workspaces/ProofPath`:
+Cuando existan las cuentas, desde la raíz del repositorio en Codespaces:
 
 ```bash
 python3 scripts/staging-notifications.py configure-email

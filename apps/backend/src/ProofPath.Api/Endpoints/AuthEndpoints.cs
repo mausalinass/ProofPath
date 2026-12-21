@@ -153,7 +153,7 @@ public static class AuthEndpoints
 
         endpoints.MapPost($"{prefix}/forgot-password", async (ForgotPasswordRequest request,
             UserManager<ApplicationUser> users, IAccountEmailSender emails, IConfiguration configuration,
-            CancellationToken cancellationToken) =>
+            ILoggerFactory loggerFactory, CancellationToken cancellationToken) =>
         {
             var user = IsValidEmailInput(request.Email) ? await users.FindByEmailAsync(request.Email!) : null;
             if (user is not null && await users.IsEmailConfirmedAsync(user))
@@ -162,7 +162,18 @@ public static class AuthEndpoints
                 var origin = configuration["Frontend:PublicUrl"] ?? configuration.GetSection("Frontend:Origins").Get<string[]>()?.FirstOrDefault()
                     ?? throw new InvalidOperationException("Frontend:PublicUrl is not configured.");
                 var link = $"{origin.TrimEnd('/')}/reset-password?email={Uri.EscapeDataString(user.Email!)}&token={Uri.EscapeDataString(token)}";
-                await emails.SendPasswordResetAsync(user.Email!, link, cancellationToken);
+                try
+                {
+                    await emails.SendPasswordResetAsync(user.Email!, link, cancellationToken);
+                }
+                catch (Exception) when (!cancellationToken.IsCancellationRequested)
+                {
+                    // Delivery failures must not identify registered accounts. Do not
+                    // log the exception: providers may include recipients or tokens.
+                    loggerFactory.CreateLogger("AccountRecovery").LogWarning(
+                        new EventId(4101, "RecoveryEmailDeliveryFailed"),
+                        "Account recovery email delivery failed.");
+                }
             }
             return Results.Accepted(value: new { message = "If that verified account exists, a reset link has been sent." });
         }).RequireRateLimiting("auth");
