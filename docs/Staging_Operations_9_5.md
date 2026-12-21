@@ -43,4 +43,28 @@ Las cuentas A/B usan direcciones reservadas `@example.test`. `Email__StagingReci
 
 ## Cierre
 
+## Configuración gratuita de correo y alertas externas
+
+Preparación del 21 de diciembre: el propietario confirmó que conserva respaldo y clave por separado. La copia descargada se restauró offline con 37 tablas, 256 filas y 8 archivos coincidentes. Los controles de correo y alertas externas siguen abiertos hasta comprobar recepción real.
+
+- **Resend Free:** crear/iniciar sesión con un correo que el propietario pueda consultar. El remitente de prueba `onboarding@resend.dev` solo puede enviar a ese correo de cuenta; no hace falta comprar dominio para este ensayo. Crear una API key con **Sending access** para staging; no conceder acceso completo. No contratar Pro ni activar sobrecostes.
+- **Healthchecks.io Hobbyist:** un check `Progress staging`, período **1 minuto**, margen **3 minutos** y notificación por correo habilitada/verificada. La señal contiene únicamente éxito/fallo; no envía cuerpos HTTP, datos de A/B, registros o credenciales. Si se apaga el Codespace o el observador deja de funcionar, el proveedor detecta que faltan señales. Los apagados intencionales también pueden generar avisos.
+- Fuentes oficiales: https://resend.com/pricing, https://resend.com/docs/knowledge-base/403-error-resend-dev-domain, https://healthchecks.io/, https://healthchecks.io/docs/http_api/.
+
+Cuando existan las cuentas, desde `/workspaces/ProofPath`:
+
+```bash
+python3 scripts/staging-notifications.py configure-email
+python3 scripts/staging-notifications.py configure-alerts
+python3 scripts/staging-notifications.py request-recovery
+python3 scripts/staging-notifications.py heartbeat
+python3 scripts/staging-notifications.py watch
+```
+
+Las dos primeras operaciones solicitan las credenciales con entrada oculta y las guardan únicamente en `runtime/`, fuera de Git, con permisos privados. La primera activa solo el remitente de pruebas del API y recrea exclusivamente ese contenedor sin compilar ni cambiar usuarios o contraseñas. El origen del enlace debe coincidir exactamente con la URL HTTPS del Codespace actual. La segunda guarda solo la Ping URL de un check, no una clave administrativa de Healthchecks.
+
+No ejecutar observadores duplicados: `watch` usa un bloqueo exclusivo. El envío es cada minuto cuando los cuatro servicios están sanos; tres fallos consecutivos generan una señal de fallo. El proveedor externo mantiene el temporizador aunque la VM desaparezca. La aceptación de una señal NO prueba recepción del correo.
+
+Ensayo pendiente: recibir el correo de recuperación y revisar un enlace válido; probar el cambio de contraseña y el uso único con una cuenta sintética dedicada, preservando A/B. Para alertas, comprobar recepción de fallo y recuperación y después detener solo el observador durante más de cuatro minutos para verificar una señal ausente, sin apagar servicios ni la base. Confirmar la llegada de ambos correos antes de acreditar cierre. La dirección privada, API key, Ping URL y tokens de recuperación nunca se pegan en chat ni se imprimen.
+
 9.5 permanece abierto mientras falten la restauración del respaldo actual, una copia externa recuperable, correo real y alertas con entrega y supervisión independientes. Los ensayos parciales no acreditan esas condiciones. Después siguen la métrica 9.6 y la preparación aislada de producción.
