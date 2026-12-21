@@ -1,6 +1,7 @@
 """Private staging-only setup for free test mail and external dead-man alerts."""
 import argparse
 import getpass
+import http.client
 import json
 import os
 from pathlib import Path
@@ -55,6 +56,9 @@ def configure_email(ops):
     expected_origin = 'https://' + ops.host
     if ops.settings.get('Frontend__PublicUrl') != expected_origin:
         raise ValueError('Review the staging recovery-link origin before enabling mail')
+    # Validate the saved key against a real send before changing the runtime.
+    # The provider's response can contain private values; only fixed codes escape.
+    validate_mail_delivery(key, recipient)
     replace_settings(ops.runtime / 'api.env', {
         'Email__Enabled': 'true', 'Email__Provider': 'Resend', 'Email__ApiKey': key,
         'Email__SenderAddress': 'Progress staging <onboarding@resend.dev>',
@@ -62,6 +66,34 @@ def configure_email(ops):
     # Existing identities, passwords, Worker and database settings are untouched.
     ops.compose('up', '-d', '--no-build', '--no-deps', 'api')
     print('MAIL_CONFIGURED; inbox delivery and recovery link verification still pending', flush=True)
+
+
+def validate_mail_delivery(key, recipient):
+    connection = http.client.HTTPSConnection('api.resend.com', timeout=20)
+    try:
+        connection.request('POST', '/emails', json.dumps({
+            'from': 'Progress staging <onboarding@resend.dev>', 'to': [recipient],
+            'subject': 'Progress staging - prueba de configuracion',
+            'text': 'Prueba de correo de staging. No contiene claves ni enlaces de acceso.'}),
+            {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+             'User-Agent': 'Progress-staging/1.0'})
+        response = connection.getresponse()
+        status = response.status
+        body = response.read(65536)
+    finally:
+        connection.close()
+    if status == 401:
+        raise ValueError('RESEND_KEY_REJECTED_401')
+    if status == 403:
+        raise ValueError('RESEND_SEND_POLICY_REJECTED_403')
+    if status != 200:
+        raise ValueError('RESEND_SEND_NOT_ACCEPTED')
+    try:
+        accepted = bool(json.loads(body).get('id'))
+    except (ValueError, AttributeError):
+        accepted = False
+    if not accepted:
+        raise ValueError('RESEND_SEND_NOT_ACCEPTED')
 
 
 def configure_alerts(ops):
@@ -137,5 +169,7 @@ if __name__ == '__main__':
     try:
         main()
     except (Exception, KeyboardInterrupt) as error:
-        print('NOTIFICATIONS_STOPPED', type(error).__name__, 'No private values printed.', flush=True)
+        allowed = {'RESEND_KEY_REJECTED_401', 'RESEND_SEND_POLICY_REJECTED_403', 'RESEND_SEND_NOT_ACCEPTED'}
+        code = str(error) if type(error) is ValueError and str(error) in allowed else 'CHECK_PRIVATE_CONFIGURATION'
+        print('NOTIFICATIONS_STOPPED', type(error).__name__, code, 'No private values printed.', flush=True)
         raise SystemExit(1)

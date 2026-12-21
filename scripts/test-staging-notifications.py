@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 spec = importlib.util.spec_from_file_location('notifications', Path(__file__).with_name('staging-notifications.py'))
 module = importlib.util.module_from_spec(spec)
@@ -13,6 +13,26 @@ URL = 'https://hc-ping.com/123e4567-e89b-42d3-a456-426614174000'
 
 
 class NotificationsTests(unittest.TestCase):
+    def test_rejected_mail_key_cannot_change_runtime_or_expose_response(self):
+        connection = MagicMock()
+        response = connection.getresponse.return_value
+        response.status = 401
+        response.read.return_value = b'{"message":"synthetic private provider response"}'
+        with patch.object(module.http.client, 'HTTPSConnection', return_value=connection):
+            with self.assertRaisesRegex(ValueError, '^RESEND_KEY_REJECTED_401$'):
+                module.validate_mail_delivery('synthetic-key', 'owner@example.test')
+        connection.close.assert_called_once()
+
+    def test_mail_configuration_is_not_written_when_send_is_rejected(self):
+        ops = SimpleNamespace(settings={'Deployment__Platform':'Codespaces',
+            'Frontend__PublicUrl':'https://synthetic-staging.example.test'},host='synthetic-staging.example.test')
+        with patch.object(module, 'private_setting', side_effect=['re_synthetic_valid_format', 'owner@example.test']), \
+             patch.object(module, 'validate_mail_delivery', side_effect=ValueError('RESEND_KEY_REJECTED_401')), \
+             patch.object(module, 'replace_settings') as write:
+            with self.assertRaises(ValueError):
+                module.configure_email(ops)
+            write.assert_not_called()
+
     def test_heartbeat_rejects_other_destinations_before_any_request(self):
         for value in ['http://hc-ping.com/123e4567-e89b-42d3-a456-426614174000',
                       'https://attacker.example/secret', URL + '?secret=value', URL + '/extra',
