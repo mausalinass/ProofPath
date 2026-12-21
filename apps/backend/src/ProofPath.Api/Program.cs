@@ -35,9 +35,10 @@ builder.Services.AddDbContext<ProofPathDbContext>((services, options) =>
     options.UseNpgsql(DatabaseConfiguration.Resolve(builder.Configuration))
         .AddInterceptors(services.GetRequiredService<DatabaseTenantContext>()));
 builder.Services.AddHealthChecks().AddDbContextCheck<ProofPathDbContext>("postgres");
-builder.Services.AddDataProtection()
+var keyProtection = builder.Services.AddDataProtection()
     .SetApplicationName("ProofPath")
     .PersistKeysToDbContext<ProofPathDbContext>();
+KeyRingProtection.Configure(keyProtection, builder.Configuration);
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(resource => resource.AddService("proofpath-api"))
     .WithMetrics(metrics => metrics.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation().AddRuntimeInstrumentation())
@@ -145,6 +146,11 @@ builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
 }));
 
 var app = builder.Build();
+if (args.Contains("--prepare-key-protection-sql", StringComparer.OrdinalIgnoreCase))
+{
+    await KeyRingProtection.PrepareStagingSqlAsync(app.Services, builder.Configuration, app.Environment);
+    return;
+}
 if (args.Contains("--sync-synthetic-test-a-password", StringComparer.OrdinalIgnoreCase))
 {
     await SyntheticStagingAccounts.SyncTestAPasswordAsync(app.Services, builder.Configuration, app.Environment);

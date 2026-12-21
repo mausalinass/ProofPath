@@ -8566,5 +8566,35 @@
     "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
     "count": 1,
     "reason": "Compatibility-only existing backend assembly namespace in regression tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/KeyRingProtection.cs",
+    "hash": "e16dec261afff11f32989fe48f64bb168e0039aebfe5e131960d9ffee3052950",
+    "count": 1,
+    "reason": "Existing internal assembly and namespace compatibility for key-ring hardening; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/KeyRingProtection.cs",
+    "hash": "2ba6065d238d11e272a49a55038b57d2c06c271659129626db2e9ca00abcd47c",
+    "count": 1,
+    "reason": "Existing internal assembly and namespace compatibility for key-ring hardening; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/KeyRingProtection.cs",
+    "hash": "c6a8106b976df6c65b4ac7d18258b8571d905bed5c146b3717831b08ceb82d10",
+    "count": 1,
+    "reason": "Existing internal assembly and namespace compatibility for key-ring hardening; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/KeyRingProtectionTests.cs",
+    "hash": "8003987fd08e65da1700dec4e69c72cb9793906025fefc36b937a04b1a2908a0",
+    "count": 1,
+    "reason": "Existing internal assembly and namespace compatibility for key-ring hardening; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/KeyRingProtectionTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Existing internal assembly and namespace compatibility for key-ring hardening; not user-visible branding."
   }
 ]
