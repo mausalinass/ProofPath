@@ -28,6 +28,13 @@ public static class ResumeRegistration
             configuration, provider.GetRequiredService<ProviderCircuit>()));
         services.AddSingleton<IPrivateFileStore>(_ =>
         {
+            if (string.Equals(configuration["Storage:Provider"], "Supabase", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!configuration.GetValue<bool>("Storage:FileSecurityReviewed")) throw new InvalidOperationException("Review private storage before enabling uploads.");
+                return new SupabasePrivateFileStore(new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(60) },
+                    configuration["Storage:SupabaseUrl"] ?? "", configuration["Storage:Bucket"] ?? "",
+                    configuration["Storage:SupabaseServiceKey"] ?? "");
+            }
             if (configuration["Storage:Provider"] == "S3")
             {
                 if (!configuration.GetValue<bool>("Storage:FileSecurityReviewed")) throw new InvalidOperationException("Review file security before enabling S3 uploads.");

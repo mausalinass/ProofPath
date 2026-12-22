@@ -27,11 +27,18 @@ using Amazon.SimpleEmailV2;
 var builder = WebApplication.CreateBuilder(args);
 ProductionConfiguration.Validate(builder.Configuration, builder.Environment);
 builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
-builder.Services.AddDbContext<ProofPathDbContext>(options => options.UseNpgsql(DatabaseConfiguration.Resolve(builder.Configuration)));
+if (ProofPath.Infrastructure.PortableStagingProfile.IsEnabled(builder.Configuration))
+    builder.Services.AddHttpsRedirection(options => options.HttpsPort = 443);
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<DatabaseTenantContext>();
+builder.Services.AddDbContext<ProofPathDbContext>((services, options) =>
+    options.UseNpgsql(DatabaseConfiguration.Resolve(builder.Configuration))
+        .AddInterceptors(services.GetRequiredService<DatabaseTenantContext>()));
 builder.Services.AddHealthChecks().AddDbContextCheck<ProofPathDbContext>("postgres");
-builder.Services.AddDataProtection()
+var keyProtection = builder.Services.AddDataProtection()
     .SetApplicationName("ProofPath")
     .PersistKeysToDbContext<ProofPathDbContext>();
+KeyRingProtection.Configure(keyProtection, builder.Configuration);
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(resource => resource.AddService("proofpath-api"))
     .WithMetrics(metrics => metrics.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation().AddRuntimeInstrumentation())
@@ -61,8 +68,14 @@ if (builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Te
     builder.Services.AddSingleton<IAccountEmailSender, DisabledAccountEmailSender>();
 else
 {
-    builder.Services.AddSingleton<IAmazonSimpleEmailServiceV2>(_ => new AmazonSimpleEmailServiceV2Client());
-    builder.Services.AddSingleton<IAccountEmailSender, SesAccountEmailSender>();
+    if (string.Equals(builder.Configuration["Email:Provider"], "Resend", StringComparison.OrdinalIgnoreCase))
+        builder.Services.AddSingleton<IAccountEmailSender>(_ => new ResendAccountEmailSender(
+            new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(30) }, builder.Configuration));
+    else
+    {
+        builder.Services.AddSingleton<IAmazonSimpleEmailServiceV2>(_ => new AmazonSimpleEmailServiceV2Client());
+        builder.Services.AddSingleton<IAccountEmailSender, SesAccountEmailSender>();
+    }
 }
 builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddCookie(IdentityConstants.ApplicationScheme, options =>
 {
@@ -90,10 +103,17 @@ builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddCooki
     options.Events.OnRedirectToAccessDenied = context => { context.Response.StatusCode = 403; return Task.CompletedTask; };
 });
 builder.Services.AddAuthorization();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<AbuseAdmission>();
 builder.Services.AddProblemDetails();
-builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    options.SerializerOptions.UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow;
+});
 builder.Services.AddScoped<ICandidateProfileStore, CandidateProfileStore>();
 builder.Services.AddScoped<CandidateProfileService>();
+builder.Services.AddScoped<CandidateHistory>();
 builder.Services.AddScoped<IAnalysisQueue, PostgresAnalysisQueue>();
 builder.Services.AddResumeModule(builder.Configuration, builder.Environment.EnvironmentName, builder.Environment.ContentRootPath);
 builder.Services.AddGitHubModule(builder.Configuration);
@@ -128,10 +148,33 @@ builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
 }));
 
 var app = builder.Build();
+if (args.Contains("--prepare-key-protection-sql", StringComparer.OrdinalIgnoreCase))
+{
+    await KeyRingProtection.PrepareStagingSqlAsync(app.Services, builder.Configuration, app.Environment);
+    return;
+}
+if (args.Contains("--sync-synthetic-test-a-password", StringComparer.OrdinalIgnoreCase))
+{
+    await SyntheticStagingAccounts.SyncTestAPasswordAsync(app.Services, builder.Configuration, app.Environment);
+    Console.WriteLine("Test A password synchronized. Existing data preserved; Test B unchanged. No credentials printed.");
+    return;
+}
+if (args.Contains("--sync-synthetic-test-b-password", StringComparer.OrdinalIgnoreCase))
+{
+    await SyntheticStagingAccounts.SyncTestBPasswordAsync(app.Services, builder.Configuration, app.Environment);
+    Console.WriteLine("Test B password synchronized. Existing data preserved; Test A unchanged. No credentials printed.");
+    return;
+}
 if (args.Contains("--migrate", StringComparer.OrdinalIgnoreCase))
 {
     await using var scope = app.Services.CreateAsyncScope();
     await scope.ServiceProvider.GetRequiredService<ProofPathDbContext>().Database.MigrateAsync();
+    return;
+}
+if (args.Contains("--seed-synthetic-staging", StringComparer.OrdinalIgnoreCase))
+{
+    await SyntheticStagingAccounts.ProvisionAsync(app.Services,builder.Configuration,app.Environment);
+    Console.WriteLine("Two synthetic staging accounts are ready. Credentials were not printed.");
     return;
 }
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
@@ -139,10 +182,12 @@ if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"
 var forwardedHeaders = new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
-    ForwardedProtoHeaderName = "CloudFront-Forwarded-Proto",
+    ForwardedProtoHeaderName = ProofPath.Infrastructure.PortableStagingProfile.IsEnabled(builder.Configuration)
+        ? "X-Forwarded-Proto" : "CloudFront-Forwarded-Proto",
     ForwardLimit = 2
 };
-// Production ingress is restricted by security group to the reviewed load balancer/CloudFront path.
+// AWS ingress is restricted by security group. Portable ingress must overwrite forwarded headers;
+// Codespaces exposes only its local nginx gateway, never the API port. Verify cookies/spoofing in QA.
 forwardedHeaders.KnownIPNetworks.Clear();
 forwardedHeaders.KnownProxies.Clear();
 app.UseForwardedHeaders(forwardedHeaders);
@@ -165,7 +210,9 @@ app.Use(async (context, next) =>
         Stopwatch.GetElapsedTime(started).TotalMilliseconds, traceId);
 });
 app.UseCors("Frontend");
-if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing")) app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"))
+    app.UseWhen(context => !(ProofPath.Infrastructure.PortableStagingProfile.IsEnabled(builder.Configuration)
+        && context.Request.Path.StartsWithSegments("/health")), branch => branch.UseHttpsRedirection());
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
@@ -182,6 +229,9 @@ app.Use(async (context, next) =>
     }
     await next(context);
 });
+if (builder.Configuration.GetValue<bool?>("Security:AbuseProtectionEnabled") ??
+    !(app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing")))
+    app.UseMiddleware<AbuseProtection>();
 app.MapGet("/api/v1/auth/csrf", (HttpContext context, IAntiforgery antiforgery) =>
 {
     context.Response.Headers.CacheControl = "no-store";
@@ -193,6 +243,7 @@ app.MapHealthChecks("/health", HealthResponse.Ready);
 app.MapAuthEndpoints();
 app.MapAuthEndpoints("/api/v1/auth");
 app.MapCandidateEndpoints();
+app.MapHistoryEndpoints();
 app.MapAnalysisEndpoints();
 app.MapResumeEndpoints();
 app.MapGitHubEndpoints();

@@ -23,3 +23,20 @@ Thumbs.db
 # Test artifacts
 playwright-report/
 test-results/
+
+# Local visual review captures (the approved study sources remain tracked)
+output/progress-integration/
+output/progress-studio/desktop.png
+output/progress-studio/home.png
+output/progress-studio/mobile.png
+output/progress-screen-reference/
+output/progress-screen-*.jpg
+# Generated for the owner-selected staging API; contains no credentials.
+apps/web/vercel.json
+# Migration payloads and recovery material never belong in the repository.
+*.progressbundle
+*.dpapi
+*.dump
+__pycache__/
+**/TestResults/
+/output/qa-*

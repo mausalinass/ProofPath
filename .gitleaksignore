@@ -1,0 +1,4 @@
+# Reviewed false positives: deterministic opaque storage-object IDs in synthetic tests.
+# These are file identifiers, not API keys; only these exact historical findings are excluded.
+4fd23ff7473f902394d7e35d74dafcc51c57352f:scripts/migration-data.test.mjs:generic-api-key:15
+e4a2516df477035611b51067566e3f0fba8ab369:apps/backend/tests/ProofPath.Api.Tests/SupabaseStorageTests.cs:generic-api-key:11

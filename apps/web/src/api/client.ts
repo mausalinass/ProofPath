@@ -28,7 +28,7 @@ export async function request<T>(path: string, method = 'GET', body?: unknown): 
   })
   if (!response.ok) {
     const problem = await response.json().catch(() => ({})) as { detail?: string; title?: string; errors?: Record<string, string[]> }
-    const message = problem.errors ? Object.values(problem.errors).flat().join(' ') : problem.detail ?? problem.title ?? 'Request failed. Please retry.'
+    const message = problem.errors ? Object.values(problem.errors).flat().join('\n') : problem.detail ?? problem.title ?? 'Request failed. Please retry.'
     throw new ApiError(response.status, message)
   }
   return response.status === 204 ? undefined as T : await response.json() as T
