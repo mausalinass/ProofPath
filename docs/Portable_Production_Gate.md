@@ -4,7 +4,7 @@ Estado: **NO-GO**. Este documento prepara operaciones; no autoriza pagos, secret
 
 ## Evidencia de partida
 
-- Commit de staging `bb1a98d`; seis trabajos de CI correctos en [Actions](https://github.com/mausalinass/ProofPath/actions/runs/51093563665). Puntuación de QA informada: 85,03 % (supera 80 %, no sustituye criterios operativos).
+- Commit de staging `bb1a98d`; seis trabajos de CI correctos en la ejecución de Actions `51093563665`. Puntuación de QA informada: 85,03 % (supera 80 %, no sustituye criterios operativos).
 - Comprobación del 22 de diciembre: API, Worker, nginx y ClamAV activos; `/health/ready` saludable. Memoria observada: 78 MiB API, 77 MiB Worker, 958 MiB ClamAV, 3 MiB web. Es una muestra en reposo, no una prueba de carga.
 - Cookies originales de A/B aceptadas; las 14 respuestas protegidas conservan el SHA-256 del archivo privado `ops95/rollback-baseline-95264cf.json`. No imprimir ese archivo ni `rollback-sessions-95264cf.json`.
 - Ensayo anterior: imagen API mínima compatible `6c31bb8`, Worker anterior; la vuelta a `95264cf` preservó sesiones y huellas. Nginx necesitó reinicio después de **cada** sustitución del API para resolver la dirección del contenedor nuevo.
