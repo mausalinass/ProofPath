@@ -103,6 +103,8 @@ builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddCooki
     options.Events.OnRedirectToAccessDenied = context => { context.Response.StatusCode = 403; return Task.CompletedTask; };
 });
 builder.Services.AddAuthorization();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<AbuseAdmission>();
 builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -227,6 +229,9 @@ app.Use(async (context, next) =>
     }
     await next(context);
 });
+if (builder.Configuration.GetValue<bool?>("Security:AbuseProtectionEnabled") ??
+    !(app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing")))
+    app.UseMiddleware<AbuseProtection>();
 app.MapGet("/api/v1/auth/csrf", (HttpContext context, IAntiforgery antiforgery) =>
 {
     context.Response.Headers.CacheControl = "no-store";

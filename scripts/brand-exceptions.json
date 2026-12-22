@@ -8596,5 +8596,23 @@
     "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
     "count": 1,
     "reason": "Existing internal assembly and namespace compatibility for key-ring hardening; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/AbuseProtection.cs",
+    "hash": "2ba6065d238d11e272a49a55038b57d2c06c271659129626db2e9ca00abcd47c",
+    "count": 1,
+    "reason": "Existing internal namespace compatibility for bounded abuse protection; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/AbuseProtectionTests.cs",
+    "hash": "8003987fd08e65da1700dec4e69c72cb9793906025fefc36b937a04b1a2908a0",
+    "count": 1,
+    "reason": "Existing internal namespace compatibility for bounded abuse protection; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/AbuseProtectionTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Existing internal namespace compatibility for bounded abuse protection; not user-visible branding."
   }
 ]

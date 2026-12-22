@@ -51,6 +51,10 @@ def configure():
     folder = Path.home() / ".local/share/progress-staging/runtime"
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     folder.chmod(0o700)
+    # Never overwrite an active encrypted key-ring or enabled mail configuration
+    # through initial provisioning. Deliberate updates use private atomic setters.
+    if (folder / 'api.env').exists() and 'DataProtection__RequireEncryptedKeyRing=true' in (folder / 'api.env').read_text():
+        raise ValueError("El staging ya tiene llavero protegido. Conserva la configuración privada y usa el procedimiento de actualización.")
     api_password = secret("PROGRESS_DB_API_PASSWORD")
     worker_password = secret("PROGRESS_DB_WORKER_PASSWORD")
     if any(c in api_password + worker_password for c in "\r\n"):

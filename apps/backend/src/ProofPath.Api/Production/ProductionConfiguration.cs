@@ -6,6 +6,8 @@ public static class ProductionConfiguration
     {
         ProofPath.Infrastructure.PortableStagingProfile.Validate(configuration, environment.EnvironmentName);
         if (environment.IsDevelopment() || environment.IsEnvironment("Testing")) return;
+        Require(configuration.GetValue<bool?>("Security:AbuseProtectionEnabled") != false,
+            "Hosted deployments require abuse admission control.");
 
         var origins = configuration.GetSection("Frontend:Origins").Get<string[]>() ?? [];
         Require(origins.Length > 0 && origins.All(origin => Uri.TryCreate(origin, UriKind.Absolute, out _) && origin != "*"),
@@ -27,6 +29,9 @@ public static class ProductionConfiguration
             "Production requires OpenAI:PrivacyReviewed=true.");
         if (string.Equals(configuration["Deployment:EnvironmentName"], "production", StringComparison.OrdinalIgnoreCase))
         {
+            Require(configuration.GetValue<bool>("DataProtection:RequireEncryptedKeyRing") &&
+                !string.IsNullOrWhiteSpace(configuration["DataProtection:CertificatePath"]),
+                "Production requires an explicitly encrypted key ring.");
             Require(configuration.GetValue<bool>("OpenAI:RealDataProcessingApproved"),
                 "Production real-data processing requires explicit owner approval or an approved provider retention control.");
             Require(!configuration.GetValue<bool>("Auth:RegistrationEnabled"),

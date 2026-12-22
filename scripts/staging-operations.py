@@ -172,7 +172,11 @@ class Operations:
 
     def compose(self, *args):
         env = dict(os.environ, PROGRESS_RUNTIME_DIR=str(self.runtime), PROGRESS_PROCESSING_ENABLED='true')
-        return run(['docker', 'compose', '-f', str(self.repo / 'infra/codespaces/compose.yml'), *args], env=env)
+        command = ['docker', 'compose', '-f', str(self.repo / 'infra/codespaces/compose.yml')]
+        protected_keys = self.root / 'key-protection/compose-key-protection.json'
+        if protected_keys.is_file():
+            command += ['-f', str(protected_keys)]
+        return run(command + list(args), env=env)
 
     def ready(self):
         try:

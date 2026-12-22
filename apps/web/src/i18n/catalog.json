@@ -5299,6 +5299,14 @@
     "Resultados inmutables guardados: {count}",
     "Saved immutable results: {count}"
   ],
+  "Too many requests. Please wait and try again.": [
+    "Demasiadas solicitudes. Espera unos minutos y vuelve a intentarlo.",
+    "Too many requests. Please wait and try again."
+  ],
+  "Invalid request.": [
+    "La solicitud no es válida. Revisa los datos e inténtalo de nuevo.",
+    "Invalid request."
+  ],
   "Invalid credentials.": [
     "Correo o contraseña incorrectos.",
     "Invalid credentials."

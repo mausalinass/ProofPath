@@ -4,6 +4,8 @@ COPY apps/backend/ ./
 RUN dotnet restore src/ProofPath.Api/ProofPath.Api.csproj && dotnet publish src/ProofPath.Api/ProofPath.Api.csproj -c Release -o /app --no-restore /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine@sha256:9dd98219c969bce690111b002347724bbcb903c4604ec3bd09b452ed640b816a AS final
+ARG PROGRESS_REVISION=development
+LABEL org.opencontainers.image.revision=$PROGRESS_REVISION
 USER root
 RUN apk upgrade --no-cache
 WORKDIR /app

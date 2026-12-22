@@ -4,6 +4,8 @@ set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 export PROGRESS_RUNTIME_DIR="$HOME/.local/share/progress-staging/runtime"
 COMPOSE=(docker compose -f "$ROOT/infra/codespaces/compose.yml")
+KEY_OVERRIDE="$HOME/.local/share/progress-staging/key-protection/compose-key-protection.json"
+if [[ -f "$KEY_OVERRIDE" ]]; then COMPOSE+=(-f "$KEY_OVERRIDE"); fi
 case "${1:-help}" in
   help)
     printf '%s\n' 'Progress staging: configure | build | start | enable-synthetic-processing | seed-accounts | sync-test-a-password | sync-test-b-password | check | stop' \
