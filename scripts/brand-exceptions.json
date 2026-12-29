@@ -8908,5 +8908,35 @@
     "hash": "b3dca4b5c61fdb8d42c8b0fa877f7c439b09769201adfa1bfad7f109a5f3ba95",
     "count": 1,
     "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Identity/AccountEmailContent.cs",
+    "hash": "9308b41bea6064f5af9b172fa2f92ea0d8ba2b2906114d72f292bc9f75c07226",
+    "count": 1,
+    "reason": "Existing assembly namespace or synthetic local rehearsal identifier; not user-visible branding."
+  },
+  {
+    "path": "scripts/rehearse-rollback.mjs",
+    "hash": "122aaa15de5959797129dedb704c588dd5309309f3f13ce2564eb000c948b7b4",
+    "count": 2,
+    "reason": "Existing assembly namespace or synthetic local rehearsal identifier; not user-visible branding."
+  },
+  {
+    "path": "scripts/rehearse-rollback.mjs",
+    "hash": "9b6abeed4e0841a2ccb5a0e0819c1b28227399233649edc499a9400f4096be6d",
+    "count": 2,
+    "reason": "Existing assembly namespace or synthetic local rehearsal identifier; not user-visible branding."
+  },
+  {
+    "path": "scripts/rehearse-rollback.mjs",
+    "hash": "9bc1eda7d04ef19ac833b44c43a0fade186c8a66d5dc4f05e8aa4398de349aec",
+    "count": 1,
+    "reason": "Existing assembly namespace or synthetic local rehearsal identifier; not user-visible branding."
+  },
+  {
+    "path": "scripts/rehearse-rollback.mjs",
+    "hash": "f5ed21e7985274c1fc96b7e85688b5225bccd922079f682c4f34d11c9f34cc2a",
+    "count": 2,
+    "reason": "Existing assembly namespace or synthetic local rehearsal identifier; not user-visible branding."
   }
 ]

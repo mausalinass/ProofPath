@@ -8,12 +8,12 @@ namespace ProofPath.Infrastructure.Identity;
 public sealed class ResendAccountEmailSender(HttpClient client, IConfiguration configuration) : IAccountEmailSender
 {
     /// <inheritdoc />
-    public Task SendVerificationAsync(string email, string link, CancellationToken ct) => SendAsync(email, "Verify your email", link, ct);
+    public Task SendVerificationAsync(string email, string link, CancellationToken ct) => SendAsync(email, AccountEmailContent.Verification(link), ct);
     /// <inheritdoc />
-    public Task SendPasswordResetAsync(string email, string link, CancellationToken ct) => SendAsync(email, "Reset your password", link, ct);
+    public Task SendPasswordResetAsync(string email, string link, CancellationToken ct) => SendAsync(email, AccountEmailContent.PasswordReset(link), ct);
 
-    /// <summary>Sends an email with one link through Resend; synthetic staging mail goes to the owner's inbox.</summary>
-    private async Task SendAsync(string email, string action, string link, CancellationToken ct)
+    /// <summary>Sends an account email through Resend; synthetic staging mail goes to the owner's inbox.</summary>
+    private async Task SendAsync(string email, AccountEmailContent content, CancellationToken ct)
     {
         var testRecipient = configuration["Email:StagingRecipient"];
         if (!string.IsNullOrWhiteSpace(testRecipient))
@@ -33,8 +33,7 @@ public sealed class ResendAccountEmailSender(HttpClient client, IConfiguration c
         var sender = configuration["Email:SenderAddress"] ?? throw new InvalidOperationException("Configure a verified email sender.");
         using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.resend.com/emails");
         request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", key);
-        request.Content = JsonContent.Create(new { from = sender, to = new[] { email }, subject = $"{ProductBrand.Name}: {action}",
-            text = $"{action}: {link}\n\nIf you did not request this action, ignore this message." });
+        request.Content = JsonContent.Create(new { from = sender, to = new[] { email }, subject = content.Subject, text = content.Text, html = content.Html });
         using var response = await client.SendAsync(request, ct);
         if (!response.IsSuccessStatusCode) throw new IOException("Account email could not be sent.");
     }

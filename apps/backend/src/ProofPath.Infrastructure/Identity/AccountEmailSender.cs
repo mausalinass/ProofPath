@@ -14,19 +14,16 @@ public sealed class SesAccountEmailSender(IAmazonSimpleEmailServiceV2 ses, IConf
 {
     /// <inheritdoc />
     public Task SendVerificationAsync(string email, string link, CancellationToken cancellationToken) =>
-        SendAsync(email, $"Verify your {ProductBrand.Name} email", "Verify email", link,
-            $"This link expires according to the {ProductBrand.Name} identity-token policy. If you did not create an account, ignore this message.", cancellationToken);
+        SendAsync(email, AccountEmailContent.Verification(link), cancellationToken);
 
     /// <inheritdoc />
     public Task SendPasswordResetAsync(string email, string link, CancellationToken cancellationToken) =>
-        SendAsync(email, $"Reset your {ProductBrand.Name} password", "Reset password", link,
-            $"This single-use link expires according to the {ProductBrand.Name} identity-token policy. If you did not request it, ignore this message.", cancellationToken);
+        SendAsync(email, AccountEmailContent.PasswordReset(link), cancellationToken);
 
-    /// <summary>Sends an email with one link, as text and escaped HTML, through Amazon SES.</summary>
-    private async Task SendAsync(string email, string subject, string action, string link, string explanation, CancellationToken cancellationToken)
+    /// <summary>Sends an account email through Amazon SES.</summary>
+    private async Task SendAsync(string email, AccountEmailContent content, CancellationToken cancellationToken)
     {
         var sender = configuration["Email:SenderAddress"] ?? throw new InvalidOperationException("Email:SenderAddress is not configured.");
-        var safeLink = System.Net.WebUtility.HtmlEncode(link);
         await ses.SendEmailAsync(new SendEmailRequest
         {
             FromEmailAddress = sender,
@@ -35,11 +32,11 @@ public sealed class SesAccountEmailSender(IAmazonSimpleEmailServiceV2 ses, IConf
             {
                 Simple = new Message
                 {
-                    Subject = new Content { Data = subject, Charset = "UTF-8" },
+                    Subject = new Content { Data = content.Subject, Charset = "UTF-8" },
                     Body = new Body
                     {
-                        Text = new Content { Data = $"{action}: {link}\n\n{explanation}", Charset = "UTF-8" },
-                        Html = new Content { Data = $"<p><a href=\"{safeLink}\">{action}</a></p><p>{System.Net.WebUtility.HtmlEncode(explanation)}</p>", Charset = "UTF-8" }
+                        Text = new Content { Data = content.Text, Charset = "UTF-8" },
+                        Html = new Content { Data = content.Html, Charset = "UTF-8" }
                     }
                 }
             }

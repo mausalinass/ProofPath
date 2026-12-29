@@ -34,6 +34,24 @@ public sealed class PortableEmailTests
         Assert.Equal(allowed ? 1 : 0, calls);
     }
 
+    [Fact]
+    public async Task AccountMailIsBilingualAndEscapesTheLink()
+    {
+        const string link = "https://synthetic.example/verify-email?email=a%40example.test&token=synthetic";
+        var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+            { ["Email:ApiKey"] = "synthetic-key", ["Email:SenderAddress"] = "sender@example.test" }).Build();
+        JsonElement sent = default;
+        await new ResendAccountEmailSender(new HttpClient(new Handler(async request =>
+        {
+            sent = JsonDocument.Parse(await request.Content!.ReadAsStringAsync()).RootElement;
+            return new HttpResponseMessage(HttpStatusCode.OK);
+        })), config).SendVerificationAsync("a@example.test", link, default);
+        Assert.Equal("Progress: Verifica tu correo / Verify your email", sent.GetProperty("subject").GetString());
+        Assert.Contains(link, sent.GetProperty("text").GetString());
+        Assert.Contains(link.Replace("&", "&amp;"), sent.GetProperty("html").GetString());
+        Assert.DoesNotContain(link, sent.GetProperty("html").GetString());
+    }
+
     private sealed class Handler(Func<HttpRequestMessage,Task<HttpResponseMessage>> respond) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct)=>respond(request);
