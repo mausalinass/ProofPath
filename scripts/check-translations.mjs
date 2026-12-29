@@ -7,8 +7,8 @@ const ts=require('typescript');
 const catalog=JSON.parse(fs.readFileSync(new URL('../apps/web/src/i18n/catalog.json',import.meta.url),'utf8'));
 const native=new Set(['Español','English']);
 const missing=[];
-for(const dir of ['apps/web/src','apps/web/src/pages','apps/web/src/components'])for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.tsx')&&!n.includes('.test.'))){
- const file=dir+'/'+name,source=fs.readFileSync(file,'utf8'),ast=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+for(const name of fs.readdirSync('apps/web/src',{recursive:true}).map(n=>n.replaceAll('\\','/')).filter(n=>n.endsWith('.tsx')&&!n.includes('.test.')).sort()){
+ const file='apps/web/src/'+name,source=fs.readFileSync(file,'utf8'),ast=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
  /** Record a UI string that has no catalog entry, with its file and line. */
  function check(value,node){const key=value.replace(/\s+/g,' ').trim();if(key&&/[A-Za-zÁÉÍÓÚáéíóúñ¿]/.test(key)&&!native.has(key)&&!Object.hasOwn(catalog,key))missing.push(`${file}:${ast.getLineAndCharacterOfPosition(node.getStart(ast)).line+1}: ${key}`)}
  /** Check every translatable string in a syntax node and its descendants. */
