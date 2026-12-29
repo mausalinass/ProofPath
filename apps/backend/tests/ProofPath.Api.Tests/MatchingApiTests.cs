@@ -115,10 +115,32 @@ public sealed class MatchingApiTests(ApiFixture fixture)
         var latest = (await owner.GetFromJsonAsync<MatchView>($"/api/v1/jobs/{jobId}/matches/latest", ResumeJson.Options))!;
         Assert.Equal(second.Id, latest.Id);
         Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/api/v1/jobs/{jobId}/matches/latest")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await other.GetAsync($"/api/v1/jobs/{jobId}/matches/{first.Id}")).StatusCode);
+        const string profileHistory = "/api/v1/profile/history/matches?limit=1";
+        Assert.Equal(HttpStatusCode.Unauthorized, (await anonymous.GetAsync(profileHistory)).StatusCode);
+        var page = await owner.GetFromJsonAsync<JsonElement>(profileHistory);
+        var entry = Assert.Single(page.GetProperty("items").EnumerateArray());
+        Assert.Equal(second.Id, entry.GetProperty("id").GetGuid());
+        Assert.Equal(jobId, entry.GetProperty("jobId").GetGuid());
+        Assert.Equal("Engineer", entry.GetProperty("jobTitle").GetString());
+        Assert.False(entry.TryGetProperty("candidateSnapshotJson", out _));
+        var next = profileHistory + "&cursor=" + page.GetProperty("nextCursor").GetString();
+        var secondPage = await owner.GetFromJsonAsync<JsonElement>(next);
+        Assert.Equal(first.Id, Assert.Single(secondPage.GetProperty("items").EnumerateArray()).GetProperty("id").GetGuid());
+        Assert.Empty((await other.GetFromJsonAsync<JsonElement>(profileHistory)).GetProperty("items").EnumerateArray());
+        Assert.Empty((await other.GetFromJsonAsync<JsonElement>(next)).GetProperty("items").EnumerateArray());
         await using var verifyScope = fixture.Factory.Services.CreateAsyncScope();
         var verify = verifyScope.ServiceProvider.GetRequiredService<ProofPathDbContext>();
         Assert.Equal(2, await verify.MatchResults.CountAsync(item => item.JobId == jobId));
         Assert.Equal(2, await verify.RequirementMatchRecords.CountAsync(item => item.RequirementId == first.Result.Requirements.Single().RequirementId));
+
+        // A requirement as long as the review allows must not break the calculation: its recommendation is shortened.
+        await verify.EvidenceItems.Where(item => item.CandidateProfileId == verify.Jobs.Single(job => job.Id == jobId).CandidateProfileId).ExecuteDeleteAsync();
+        await verify.JobRequirements.Where(item => verify.RequirementSets.Any(set => set.Id == item.RequirementSetId && set.JobId == jobId)).ExecuteUpdateAsync(set => set.SetProperty(item => item.OriginalWording, new string('w', 4_000)));
+        Assert.Equal(HttpStatusCode.Created, (await Post(owner, $"/api/v1/jobs/{jobId}/matches/", new { })).StatusCode);
+        var recommendations = await owner.GetFromJsonAsync<JsonElement>($"/api/v1/jobs/{jobId}/recommendations");
+        Assert.All(recommendations.EnumerateArray(), item => Assert.InRange(item.GetProperty("title").GetString()!.Length, 1, 255));
+        Assert.Contains(recommendations.EnumerateArray(), item => item.GetProperty("title").GetString()!.EndsWith('…'));
     }
 
     private static async Task<HttpResponseMessage> Post(HttpClient client, string path, object body)

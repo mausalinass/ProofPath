@@ -8,6 +8,7 @@ import yaml
 
 root = yaml.compose(Path("infra/production.yml").read_text())
 def field(node, name):
+    """Return the value for a key in a YAML mapping node."""
     return next(value for key, value in node.value if key.value == name)
 resources = field(root, "Resources")
 containers = field(field(field(resources, "ApiTask"), "Properties"), "ContainerDefinitions")

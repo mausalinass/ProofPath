@@ -7,6 +7,7 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public sealed class AnalysisJobConfiguration : IEntityTypeConfiguration<AnalysisJob>
 {
+    /// <summary>Maps analysis jobs, unique per candidate, kind, resource and input version.</summary>
     public void Configure(EntityTypeBuilder<AnalysisJob> entity)
     {
         entity.HasKey(job => job.Id);

@@ -37,25 +37,43 @@ public sealed record GitHubEvidenceView(Guid Id, Guid RepositoryId, string Repos
 
 public interface IGitHubWorkspace
 {
+    /// <summary>Starts linking the user's GitHub account and returns the URL to visit.</summary>
     Task<Uri> BeginConnectionAsync(string userId, CancellationToken ct);
+    /// <summary>Consumes the installation callback state and returns the user authorization URL.</summary>
     Task<Uri> AuthorizeInstallationAsync(string userId, string state, long installationId, string setupAction, CancellationToken ct);
+    /// <summary>Verifies the authorization and links the account; returns a further URL when installation is still needed, otherwise null.</summary>
     Task<Uri?> CompleteConnectionAsync(string userId, string state, string code, long? returnedInstallationId, CancellationToken ct);
+    /// <summary>Returns the user's GitHub connection status.</summary>
     Task<GitHubConnectionView> StatusAsync(string userId, CancellationToken ct);
+    /// <summary>Disconnects the user's GitHub account.</summary>
     Task DisconnectAsync(string userId, CancellationToken ct);
+    /// <summary>Lists the user's repositories, optionally synchronizing with GitHub first.</summary>
     Task<IReadOnlyList<RepositoryView>> RepositoriesAsync(string userId, bool synchronize, CancellationToken ct);
+    /// <summary>Replaces the set of repositories the user selected for analysis.</summary>
     Task SaveSelectionAsync(string userId, IReadOnlyCollection<long> repositoryIds, CancellationToken ct);
+    /// <summary>Includes or excludes one of the user's repositories from analysis.</summary>
+    Task SetRepositorySelectionAsync(string userId, long repositoryId, bool include, CancellationToken ct);
+    /// <summary>Queues analysis of the selected repositories and returns the job ids.</summary>
     Task<IReadOnlyList<Guid>> ScanAsync(string userId, CancellationToken ct);
+    /// <summary>Lists the user's repository evidence.</summary>
     Task<IReadOnlyList<GitHubEvidenceView>> EvidenceAsync(string userId, CancellationToken ct);
 }
 
 public interface IGitHubProvider
 {
+    /// <summary>Builds the app installation URL carrying the state value.</summary>
     Uri BuildInstallationUri(string state);
+    /// <summary>Builds the user authorization URL with state and code challenge.</summary>
     Uri BuildAuthorizationUri(string state, string challenge);
+    /// <summary>Exchanges the code and returns the user's verified personal installation, or null when there is none to link.</summary>
     Task<VerifiedGitHubInstallation?> VerifyInstallationAsync(string code, string verifier, long? installationId, CancellationToken ct);
+    /// <summary>Creates a short-lived installation token, limited to the given repositories when any are listed.</summary>
     Task<GitHubInstallationAccess> CreateInstallationAccessAsync(long installationId,
         IReadOnlyCollection<long> repositoryIds, CancellationToken ct);
+    /// <summary>Lists the repositories granted to the installation.</summary>
     Task<IReadOnlyList<GitHubRepositoryDescriptor>> ListRepositoriesAsync(long installationId, CancellationToken ct);
+    /// <summary>Reads a size-bounded snapshot of a repository's default branch.</summary>
     Task<GitHubRepositorySnapshot> ReadSnapshotAsync(long installationId, long repositoryId, CancellationToken ct);
+    /// <summary>Removes the app installation on GitHub.</summary>
     Task RevokeInstallationAsync(long installationId, CancellationToken ct);
 }

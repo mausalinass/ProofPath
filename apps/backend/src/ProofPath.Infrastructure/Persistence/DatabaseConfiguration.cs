@@ -5,6 +5,7 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public static class DatabaseConfiguration
 {
+    /// <summary>Returns the configured connection string, or builds one from the database settings (SSL required by default).</summary>
     public static string Resolve(IConfiguration configuration)
     {
         var direct = configuration.GetConnectionString("DefaultConnection");
@@ -31,6 +32,7 @@ public static class DatabaseConfiguration
         }.ConnectionString;
     }
 
+    /// <summary>Returns a setting's value; throws when it is missing.</summary>
     private static string Required(IConfiguration configuration, string key) =>
         configuration[key] is { Length: > 0 } value
             ? value

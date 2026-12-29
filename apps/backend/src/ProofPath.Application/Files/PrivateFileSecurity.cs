@@ -4,6 +4,7 @@ namespace ProofPath.Application.FileSecurity;
 
 public interface IPrivateFileSecurityScanner
 {
+    /// <summary>Scans file content; throws when it is rejected or scanning is unavailable.</summary>
     Task ScanAsync(ReadOnlyMemory<byte> content, CancellationToken ct);
 }
 

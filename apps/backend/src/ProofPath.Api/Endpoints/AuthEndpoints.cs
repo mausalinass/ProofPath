@@ -5,11 +5,13 @@ using Microsoft.AspNetCore.Identity;
 using ProofPath.Infrastructure.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Text;
+using ProofPath.Api.Production;
 
 namespace ProofPath.Api.Endpoints;
 
 public static class AuthEndpoints
 {
+    /// <summary>Maps the account routes: registration, sessions, email verification and password recovery.</summary>
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder endpoints, string prefix = "/api/auth")
     {
         endpoints.MapPost($"{prefix}/register", async (
@@ -20,13 +22,13 @@ public static class AuthEndpoints
             IAccountEmailSender emails,
             IConfiguration configuration,
             IHostEnvironment environment,
+            ILoggerFactory loggerFactory,
             CancellationToken cancellationToken) =>
         {
             var registrationEnabled = configuration.GetValue<bool?>("Auth:RegistrationEnabled")
                 ?? environment.IsDevelopment() || environment.IsEnvironment("Testing");
             if (!registrationEnabled)
-                return Results.Problem("Public registration is not enabled for this environment.", statusCode: 403,
-                    extensions: new Dictionary<string, object?> { ["code"] = "REGISTRATION_DISABLED" });
+                return EndpointSupport.CodedProblem("REGISTRATION_DISABLED", "Public registration is not enabled for this environment.", 403);
             if (string.IsNullOrWhiteSpace(request.Email))
             {
                 return Results.ValidationProblem(new Dictionary<string, string[]>
@@ -45,6 +47,13 @@ public static class AuthEndpoints
 
             if (string.IsNullOrWhiteSpace(request.FirstName))
                 return Results.ValidationProblem(new Dictionary<string, string[]> { ["firstName"] = ["Name is required."] });
+
+            if (request.Email.Length > 256 || request.Password.Length > 256)
+                return Results.Problem("Email or password exceeds the allowed length.", statusCode: 400);
+
+            var profile = new ProfileInput(request.FirstName, request.LastName, null, null, null, null);
+            var profileErrors = profile.Validate();
+            if (profileErrors.Count != 0) return Results.ValidationProblem(profileErrors);
 
             var privacyVersion = configuration["Privacy:CurrentVersion"] ?? "2026-10-30";
             var privacyRequired = configuration.GetValue<bool?>("Auth:RequirePrivacyConsent")
@@ -72,17 +81,12 @@ public static class AuthEndpoints
                 return Results.ValidationProblem(errors);
             }
 
-            await profiles.SaveAsync(user.Id, new ProfileInput(request.FirstName, request.LastName, null, null, null, null), cancellationToken);
+            await DatabaseTenantContext.UseNewIdentityAsync(database, user.Id, cancellationToken);
+            await profiles.SaveAsync(user.Id, profile, cancellationToken);
             await transaction.CommitAsync(cancellationToken);
             var confirmationRequired = userManager.Options.SignIn.RequireConfirmedEmail;
-            if (confirmationRequired)
-            {
-                var token = EncodeToken(await userManager.GenerateEmailConfirmationTokenAsync(user));
-                var origin = configuration["Frontend:PublicUrl"] ?? configuration.GetSection("Frontend:Origins").Get<string[]>()?.FirstOrDefault()
-                    ?? throw new InvalidOperationException("Frontend:PublicUrl is not configured.");
-                var link = $"{origin.TrimEnd('/')}/verify-email?email={Uri.EscapeDataString(user.Email!)}&token={Uri.EscapeDataString(token)}";
-                await emails.SendVerificationAsync(user.Email!, link, cancellationToken);
-            }
+            // The account already exists here: a delivery failure must not fail the request, the user can ask for another email.
+            if (confirmationRequired) await TrySendVerificationAsync(user, userManager, emails, configuration, loggerFactory, cancellationToken);
             return Results.Created($"{prefix}/register/{user.Id}", new
             {
                 user.Id,
@@ -112,6 +116,9 @@ public static class AuthEndpoints
                 });
             }
 
+            if (request.Email.Length > 256 || request.Password.Length > 256)
+                return Results.Problem("Invalid credentials.", statusCode: 401);
+
             var user = await userManager.FindByEmailAsync(request.Email);
             if (user is null)
             {
@@ -119,9 +126,8 @@ public static class AuthEndpoints
             }
 
             var result = await signInManager.PasswordSignInAsync(user, request.Password, isPersistent: false, lockoutOnFailure: true);
-            if (result.IsNotAllowed)
-                return Results.Problem("Verify your email before signing in.", statusCode: 403,
-                    extensions: new Dictionary<string, object?> { ["code"] = "EMAIL_NOT_VERIFIED" });
+            if (result.IsNotAllowed && await userManager.CheckPasswordAsync(user, request.Password))
+                return EndpointSupport.CodedProblem("EMAIL_NOT_VERIFIED", "Verify your email before signing in.", 403);
             if (!result.Succeeded)
             {
                 return Results.Problem("Invalid credentials.", statusCode: 401);
@@ -133,24 +139,42 @@ public static class AuthEndpoints
         endpoints.MapPost($"{prefix}/confirm-email", async (ConfirmEmailRequest request,
             UserManager<ApplicationUser> users, CancellationToken cancellationToken) =>
         {
-            var user = string.IsNullOrWhiteSpace(request.Email) ? null : await users.FindByEmailAsync(request.Email);
+            var user = IsValidEmailInput(request.Email) ? await users.FindByEmailAsync(request.Email!) : null;
             if (user is null || !TryDecodeToken(request.Token, out var token)) return Results.Problem("The verification link is invalid.", statusCode: 400);
             var result = await users.ConfirmEmailAsync(user, token);
             return result.Succeeded ? Results.NoContent() : Results.Problem("The verification link is invalid or expired.", statusCode: 400);
         }).RequireRateLimiting("auth");
 
+        endpoints.MapPost($"{prefix}/resend-verification", async (ResendVerificationRequest request,
+            UserManager<ApplicationUser> users, IAccountEmailSender emails, IConfiguration configuration,
+            ILoggerFactory loggerFactory, CancellationToken cancellationToken) =>
+        {
+            var user = IsValidEmailInput(request.Email) ? await users.FindByEmailAsync(request.Email!) : null;
+            if (user is not null && !await users.IsEmailConfirmedAsync(user))
+                await TrySendVerificationAsync(user, users, emails, configuration, loggerFactory, cancellationToken);
+            return Results.Accepted(value: new { message = "If that account still needs verification, a new link has been sent." });
+        }).RequireRateLimiting("auth");
+
         endpoints.MapPost($"{prefix}/forgot-password", async (ForgotPasswordRequest request,
             UserManager<ApplicationUser> users, IAccountEmailSender emails, IConfiguration configuration,
-            CancellationToken cancellationToken) =>
+            ILoggerFactory loggerFactory, CancellationToken cancellationToken) =>
         {
-            var user = string.IsNullOrWhiteSpace(request.Email) ? null : await users.FindByEmailAsync(request.Email);
+            var user = IsValidEmailInput(request.Email) ? await users.FindByEmailAsync(request.Email!) : null;
             if (user is not null && await users.IsEmailConfirmedAsync(user))
             {
-                var token = EncodeToken(await users.GeneratePasswordResetTokenAsync(user));
-                var origin = configuration["Frontend:PublicUrl"] ?? configuration.GetSection("Frontend:Origins").Get<string[]>()?.FirstOrDefault()
-                    ?? throw new InvalidOperationException("Frontend:PublicUrl is not configured.");
-                var link = $"{origin.TrimEnd('/')}/reset-password?email={Uri.EscapeDataString(user.Email!)}&token={Uri.EscapeDataString(token)}";
-                await emails.SendPasswordResetAsync(user.Email!, link, cancellationToken);
+                var link = AccountLink(configuration, "reset-password", user, await users.GeneratePasswordResetTokenAsync(user));
+                try
+                {
+                    await emails.SendPasswordResetAsync(user.Email!, link, cancellationToken);
+                }
+                catch (Exception) when (!cancellationToken.IsCancellationRequested)
+                {
+                    // Delivery failures must not identify registered accounts. Do not
+                    // log the exception: providers may include recipients or tokens.
+                    loggerFactory.CreateLogger("AccountRecovery").LogWarning(
+                        new EventId(4101, "RecoveryEmailDeliveryFailed"),
+                        "Account recovery email delivery failed.");
+                }
             }
             return Results.Accepted(value: new { message = "If that verified account exists, a reset link has been sent." });
         }).RequireRateLimiting("auth");
@@ -158,8 +182,8 @@ public static class AuthEndpoints
         endpoints.MapPost($"{prefix}/reset-password", async (ResetPasswordRequest request,
             UserManager<ApplicationUser> users) =>
         {
-            var user = string.IsNullOrWhiteSpace(request.Email) ? null : await users.FindByEmailAsync(request.Email);
-            if (user is null || !TryDecodeToken(request.Token, out var token) || string.IsNullOrWhiteSpace(request.Password))
+            var user = IsValidEmailInput(request.Email) ? await users.FindByEmailAsync(request.Email!) : null;
+            if (user is null || !TryDecodeToken(request.Token, out var token) || string.IsNullOrWhiteSpace(request.Password) || request.Password.Length > 256)
                 return Results.Problem("The password reset link is invalid or expired.", statusCode: 400);
             var result = await users.ResetPasswordAsync(user, token, request.Password);
             if (!result.Succeeded)
@@ -176,7 +200,7 @@ public static class AuthEndpoints
         {
             await signInManager.SignOutAsync();
             return Results.NoContent();
-        });
+        }).RequireAuthorization();
 
         endpoints.MapGet($"{prefix}/me", (ClaimsPrincipal principal) =>
         {
@@ -190,11 +214,37 @@ public static class AuthEndpoints
         return endpoints;
     }
 
+    /// <summary>Emails a verification link; a delivery failure is logged without identifying the account.</summary>
+    private static async Task TrySendVerificationAsync(ApplicationUser user, UserManager<ApplicationUser> users, IAccountEmailSender emails,
+        IConfiguration configuration, ILoggerFactory loggerFactory, CancellationToken cancellationToken)
+    {
+        var link = AccountLink(configuration, "verify-email", user, await users.GenerateEmailConfirmationTokenAsync(user));
+        try { await emails.SendVerificationAsync(user.Email!, link, cancellationToken); }
+        catch (Exception) when (!cancellationToken.IsCancellationRequested)
+        {
+            // Do not log the exception: providers may include recipients or tokens.
+            loggerFactory.CreateLogger("AccountVerification").LogWarning(
+                new EventId(4102, "VerificationEmailDeliveryFailed"), "Account verification email delivery failed.");
+        }
+    }
+
+    /// <summary>Builds the link of an account email; throws when the public address is not configured.</summary>
+    private static string AccountLink(IConfiguration configuration, string page, ApplicationUser user, string token)
+    {
+        var origin = configuration["Frontend:PublicUrl"] ?? configuration.GetSection("Frontend:Origins").Get<string[]>()?.FirstOrDefault()
+            ?? throw new InvalidOperationException("Frontend:PublicUrl is not configured.");
+        return $"{origin.TrimEnd('/')}/{page}?email={Uri.EscapeDataString(user.Email!)}&token={Uri.EscapeDataString(EncodeToken(token))}";
+    }
+
+    /// <summary>Encodes an identity token for use in a link.</summary>
     private static string EncodeToken(string token) => WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+    /// <summary>Tells whether the email is present and within the length limit.</summary>
+    private static bool IsValidEmailInput(string? email) => email is { Length: <= 256 } && !string.IsNullOrWhiteSpace(email);
+    /// <summary>Decodes a token taken from a link; returns false when it is malformed.</summary>
     private static bool TryDecodeToken(string? value, out string token)
     {
         token = "";
-        if (string.IsNullOrWhiteSpace(value)) return false;
+        if (string.IsNullOrWhiteSpace(value) || value.Length > 2048) return false;
         try { token = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(value)); return true; }
         catch (FormatException) { return false; }
     }
@@ -204,5 +254,6 @@ public static class AuthEndpoints
     public sealed record LoginRequest(string? Email, string? Password);
     public sealed record ConfirmEmailRequest(string? Email, string? Token);
     public sealed record ForgotPasswordRequest(string? Email);
+    public sealed record ResendVerificationRequest(string? Email);
     public sealed record ResetPasswordRequest(string? Email, string? Token, string? Password);
 }

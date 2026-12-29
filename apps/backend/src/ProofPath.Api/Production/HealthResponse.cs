@@ -13,6 +13,7 @@ public static class HealthResponse
 
     public static readonly HealthCheckOptions Ready = new() { ResponseWriter = Write };
 
+    /// <summary>Writes the overall status and the status of each check, without error details.</summary>
     private static Task Write(HttpContext context, Microsoft.Extensions.Diagnostics.HealthChecks.HealthReport report)
     {
         context.Response.ContentType = "application/json";

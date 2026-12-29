@@ -153,6 +153,8 @@ Progress 2026-11-09: the three frontend findings from staging validation section
 
 Progress 2026-11-11: [`22bea18` staging validation](Final_Staging_Validation.md) records the corrected frontend, browser checks, the timed frontend rollback and the repeated synthetic database restore. The [active `main` ruleset](https://github.com/mausalinass/ProofPath/rules/27049708) requires a PR and four CI checks. The final decision remains on hold pending an authenticated staging run, recovery/rotation follow-up and owner production approvals.
 
+The [Phase 3 security record](Phase_3_Security_Hardening.md) tracks additional database, API and CI controls and the remaining launch blockers.
+
 Exit criterion: a specific immutable commit is approved as the production release candidate.
 
 ## 6. Approve production launch
@@ -207,3 +209,78 @@ After Session 5 report:
 
 `Terminamos las cinco sesiones. ProofPath esta listo para el rediseno visual y la validacion final.`
 
+
+## Phase 7 — Progress rebranding (screen-reference checkpoint)
+
+- [x] Capture prebrand Git tag and dedicated branch.
+- [x] Centralize public brand in frontend and email runtime constants.
+- [x] Update visible brand and HTML metadata without changing technical identity.
+- [x] Add reproducible inventory and exact-line exception gate.
+- [x] Record Spanish default, English setting, and nonblocking match decisions.
+- [x] Receive and approve screen references before new UX implementation.
+- [x] Complete bilingual UI and browser preference persistence with approved screens.
+- [ ] Obtain explicit approval for AWS staging deployment.
+- [ ] Validate deployed branding and synthetic authenticated journeys in staging.
+- [ ] Resolve existing CI security dependency blocker before release approval.
+
+See `Phase_7_Rebranding.md`. Production is not authorized.
+
+## Approved Progress screen integration — local candidate
+
+- [x] Receive visual, motion and logo references and approve the navigable studio.
+- [x] Integrate the approved visual system and motion into React.
+- [x] Wire dashboard offers, employer links, profile navigation and history to existing APIs.
+- [x] Preserve upload/review/confirmation, repository selection and account controls.
+- [x] Validate local frontend compilation, lint, tests and synthetic API browser journeys.
+- [x] Complete bilingual catalog and English preference UI.
+- [x] Validate frontend against a real isolated local API, PostgreSQL and Worker with synthetic data.
+- [ ] Validate deployed changes in staging with A/B synthetic data.
+- [ ] Obtain approval before any AWS deployment.
+
+See `Progress_Frontend_Integration.md` for the exact scope and recovery procedure. This is not a production release.
+
+## Bilingual validation — local, no AWS deployment
+
+- [x] Spanish default and persistent English selector in Settings.
+- [x] Preserve user data and API values when changing locale.
+- [x] 19 frontend tests, 117 backend tests and 5 real local API browser journeys passed.
+- [x] Add static ES/EN catalog gate to CI.
+- [ ] Live staging/provider verification and release approval.
+
+See `Progress_Bilingual_Validation.md` for fixtures, limitations and recovery.
+
+## Approved studio alignment — 2026-12-09
+
+- [x] Compare all 17 real route variants with the approved study.
+- [x] Restore authentication, dashboard, offers, match, sources, resume, GitHub, profile, settings and privacy compositions.
+- [x] Preserve API operations, layered motion, scroll illumination and system/browser motion preferences.
+- [x] Keep Spanish default and the persistent English selector.
+- [ ] Deploy and validate this candidate in AWS staging after separate approval.
+
+See `Progress_Studio_Alignment.md`. Local verification does not close production or live-provider gates.
+
+## Portable staging preparation — 2026-12-09
+
+- [x] Prepare private Supabase storage adapter and optional portable account-email adapter.
+- [x] Prepare current Railway IaC, Vercel proxy/SPA configuration and safe generator.
+- [x] Preserve closed registration, synthetic scope, secure cookies, CSRF and antivirus.
+- [x] Prepare restricted PostgreSQL logins, browser-role lockdown and synthetic A/B bootstrap.
+- [ ] Confirm owner free-tier accounts/quotas, connect provider credentials and review the remote plan.
+- [ ] Deploy the new staging only within approved free resources.
+- [ ] Verify remote A/B journeys, OAuth, near-limit uploads, deletion, backups, alerts and email.
+- [ ] Obtain separate production approval; no production promotion is authorized.
+
+See `Portable_Staging_Migration.md`. AWS data recovery is separate from a clean synthetic staging.
+
+## Staging data transfer preparation — 2026-12-10
+
+- [x] Create and authenticate an encrypted local synthetic data bundle outside Git.
+- [x] Restore the snapshot and decrypted dump in isolated databases and compare ownership/counts.
+- [x] Preserve UUID, historical matches, identity hashes and the database key ring in the dump.
+- [x] Pause processing/deletion queues in the migration profile.
+- [x] Prepare explicit fresh-staging vs restored-backup import paths without overwriting existing data.
+- [ ] Obtain free-provider access and solve the runtime/antivirus capacity gate.
+- [ ] Import and validate the chosen synthetic dataset remotely.
+- [ ] Recover/verify original AWS data only if a permitted backup becomes available; no AWS reactivation authorized.
+
+See `Staging_Data_Migration.md`. Preparation is not a hosted migration or a production release.

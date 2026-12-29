@@ -8,11 +8,13 @@ namespace ProofPath.Infrastructure.Files;
 
 public sealed class S3PrivateFileStore(IAmazonS3 client, string bucket) : IPrivateFileStore
 {
+    /// <summary>Maps a key to its object name; throws for a malformed key.</summary>
     private static string ObjectKey(string key)
     {
         if (key.Length != 32 || !Guid.TryParseExact(key, "N", out _)) throw new ArgumentException("Invalid private file key.");
         return "resumes/" + key;
     }
+    /// <summary>Throws unless the bucket blocks all public access.</summary>
     private async Task VerifyPrivateBucket(CancellationToken ct)
     {
         var response = await client.GetPublicAccessBlockAsync(new GetPublicAccessBlockRequest { BucketName = bucket }, ct);
@@ -21,7 +23,9 @@ public sealed class S3PrivateFileStore(IAmazonS3 client, string bucket) : IPriva
             policy.IgnorePublicAcls != true || policy.RestrictPublicBuckets != true)
             throw new InvalidOperationException("S3 bucket must block all public access.");
     }
+    /// <inheritdoc />
     public Task<StoredPrivateFile> PutAsync(Stream content, CancellationToken ct) => PutAsync(Guid.NewGuid().ToString("N"), content, ct);
+    /// <summary>Uploads an encrypted object of bounded size to a private bucket without overwriting.</summary>
     public async Task<StoredPrivateFile> PutAsync(string key, Stream content, CancellationToken ct)
     {
         var objectKey = ObjectKey(key); using var bytes = new MemoryStream(); var buffer = new byte[32768]; int count;
@@ -43,6 +47,7 @@ public sealed class S3PrivateFileStore(IAmazonS3 client, string bucket) : IPriva
         }, ct);
         return new StoredPrivateFile(key, bytes.Length, hash);
     }
+    /// <summary>Returns the object's content buffered in memory, or null when it does not exist.</summary>
     public async Task<Stream?> OpenReadAsync(string key, CancellationToken ct)
     {
         var objectKey = ObjectKey(key); await VerifyPrivateBucket(ct);
@@ -64,6 +69,7 @@ public sealed class S3PrivateFileStore(IAmazonS3 client, string bucket) : IPriva
         }
         catch (AmazonS3Exception exception) when (exception.StatusCode == HttpStatusCode.NotFound) { return null; }
     }
+    /// <summary>Permanently deletes every version of the object.</summary>
     public async Task DeleteAsync(string key, CancellationToken ct)
     {
         var objectKey = ObjectKey(key);

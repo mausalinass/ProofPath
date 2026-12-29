@@ -8,18 +8,20 @@ namespace ProofPath.Application.Resumes;
 public sealed class ResumeWorkspaceService(IResumePersistence database, IPrivateFileStore files, IDocumentTextExtractor extractor,
     IAnalysisQueue queue, IPrivateFileSecurityScanner securityScanner) : IResumeWorkspace, IResumeInputReader
 {
+    /// <summary>Validates and malware-scans a resume, reserves its record, stores the file and queues analysis; compensates if storing fails.</summary>
     public async Task<ResumeUploadResult> UploadAsync(string userId, string fileName, string contentType, byte[] content, CancellationToken ct)
     {
-        extractor.Validate(content, fileName, contentType);
+        var safeName = Path.GetFileName(fileName.Replace('\\', '/'));
+        var verifiedContentType = extractor.Validate(content, safeName, contentType);
         try { await securityScanner.ScanAsync(content, ct); }
         catch (UnsafePrivateFileException) { throw new ResumeProblem("MALWARE_DETECTED", 422); }
         catch (PrivateFileSecurityUnavailableException) { throw new ResumeProblem("FILE_SECURITY_UNAVAILABLE", 503); }
         var resume = new Resume
         {
             Id = Guid.NewGuid(),
-            FileName = Path.GetFileName(fileName.Replace('\\', '/')),
+            FileName = safeName,
             StorageKey = Guid.NewGuid().ToString("N"),
-            ContentType = contentType,
+            ContentType = verifiedContentType,
             CreatedAt = DateTime.UtcNow
         };
         // Persist the key before touching object storage. Interrupted uploads remain discoverable for cleanup.
@@ -47,7 +49,9 @@ public sealed class ResumeWorkspaceService(IResumePersistence database, IPrivate
             throw;
         }
     }
+    /// <inheritdoc />
     public Task<ResumeSummary[]> ListAsync(string userId, CancellationToken ct) => database.ListAsync(userId, ct);
+    /// <summary>Returns the user's resume file, or null when not owned or not in a downloadable state.</summary>
     public async Task<ResumeDownload?> DownloadAsync(string userId, Guid id, CancellationToken ct)
     {
         var resume = await database.FindAsync(userId, id, ct);
@@ -55,14 +59,18 @@ public sealed class ResumeWorkspaceService(IResumePersistence database, IPrivate
         var stream = await files.OpenReadAsync(resume.StorageKey, ct);
         return stream is null ? null : new ResumeDownload(stream, resume.ContentType, resume.FileName);
     }
+    /// <inheritdoc />
     public Task<ResumeInput?> GetInputAsync(Guid candidateProfileId, Guid resumeId, CancellationToken ct) => database.GetInputAsync(candidateProfileId, resumeId, ct);
+    /// <summary>Returns the review of the user's resume, or null when there is no extraction.</summary>
     public async Task<ResumeReview?> ReviewAsync(string userId, Guid id, CancellationToken ct)
     {
         var extraction = await database.ExtractionAsync(userId, id, ct);
         return extraction is null ? null : View(extraction);
     }
+    /// <summary>Maps an extraction to its review view.</summary>
     private static ResumeReview View(ResumeExtraction extraction) => new(extraction.ResumeId, extraction.Revision,
         ResumeJson.Read<ResumeAnalysisResult>(extraction.MachineJson), ResumeJson.Read<ResumeDraft>(extraction.DraftJson), extraction.ConfirmedAt, extraction.Active);
+    /// <summary>Saves an edited draft; throws when missing, already confirmed, stale or invalid.</summary>
     public async Task<ResumeReview> SaveAsync(string userId, Guid id, int revision, ResumeDraft draft, CancellationToken ct)
     {
         await using var transaction = await database.BeginAsync(userId, ct);
@@ -75,6 +83,7 @@ public sealed class ResumeWorkspaceService(IResumePersistence database, IPrivate
         extraction.DraftJson = ResumeJson.Serialize(draft); extraction.Revision++;
         await database.SaveAsync(ct); await transaction.CommitAsync(ct); return View(extraction);
     }
+    /// <summary>Turns the reviewed draft into the user's active facts and evidence in one transaction; confirming again does nothing.</summary>
     public async Task ConfirmAsync(string userId, Guid id, int revision, CancellationToken ct)
     {
         await using var transaction = await database.BeginAsync(userId, ct);

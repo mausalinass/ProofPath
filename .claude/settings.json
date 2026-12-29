@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Read(**/*.pem)",
+      "Read(**/*.pfx)",
+      "Read(**/*.p12)",
+      "Read(**/*.dpapi)",
+      "Read(**/*.recovery-key)",
+      "Read(~/**/*.pem)",
+      "Read(~/**/*.pfx)",
+      "Read(~/.proofpath/**)",
+      "Read(~/AppData/Local/Progress/RecoveryKeys/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-secret-paths.mjs\"" }
+        ]
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public static class RecommendationModelConfiguration
 {
+    /// <summary>Maps job tracking and match recommendations.</summary>
     public static void ConfigureRecommendations(this ModelBuilder builder)
     {
         builder.Entity<JobTracking>(entity =>

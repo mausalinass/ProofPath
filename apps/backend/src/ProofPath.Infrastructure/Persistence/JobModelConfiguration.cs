@@ -5,6 +5,7 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public static class JobModelConfiguration
 {
+    /// <summary>Maps jobs, extractions, requirement sets and requirements.</summary>
     public static void ConfigureJobs(this ModelBuilder builder)
     {
         builder.Entity<Job>(entity =>

@@ -67,6 +67,7 @@ public sealed record MatchResultDraft(string ScoringVersion, double? OverallScor
 
 public static class MatchingEngine
 {
+    /// <summary>Scores the candidate snapshot against the job requirements, using V1 configuration by default, and returns classification, confidence, coverage, gaps and safeguards.</summary>
     public static MatchResultDraft Calculate(CandidateEvidenceSnapshot candidate,
         JobRequirementSnapshot job, MatchingConfiguration? configuration = null)
     {
@@ -128,6 +129,7 @@ public static class MatchingEngine
             evaluationCoverage, RequiredCoverage(matches, config), components, matches, gaps, behavioral, safeguards.ToArray());
     }
 
+    /// <summary>Evaluates one requirement against the candidate snapshot; unscorable or unsupported cases are returned as not evaluated or uncertain.</summary>
     private static RequirementMatchDraft Match(JobRequirementItemSnapshot requirement,
         CandidateEvidenceSnapshot candidate, MatchingConfiguration config)
     {
@@ -215,6 +217,7 @@ public static class MatchingEngine
             MatchSemanticRelation.None, "NOT_EVALUATED", "This requirement is outside matching-v1.", []);
     }
 
+    /// <summary>Combines evidence from distinct sources into a 0-1 score with diminishing returns, and lists each item's contribution.</summary>
     private static (double Score, MatchEvidenceContribution[] Evidence) Aggregate(
         CandidateEvidenceItemSnapshot[] items, MatchingConfiguration config)
     {
@@ -236,6 +239,7 @@ public static class MatchingEngine
         return (Clamp(score), evidence);
     }
 
+    /// <summary>Keeps only the best-supported requirement of each any-of group scored; the other alternatives become not evaluated.</summary>
     private static RequirementMatchDraft[] ApplyAnyOf(RequirementMatchDraft[] matches, JobRequirementItemSnapshot[] requirements)
     {
         var output = matches.ToDictionary(item => item.RequirementId);
@@ -251,6 +255,7 @@ public static class MatchingEngine
         return matches.Select(item => output[item.RequirementId]).ToArray();
     }
 
+    /// <summary>Builds one weighted score component; it is not applicable without relevant requirements and insufficient below minimum coverage.</summary>
     private static MatchComponentDraft Component(string name, RequirementCategory category,
         RequirementMatchDraft[] matches, double weight, MatchingConfiguration config, bool evidence = false)
     {
@@ -265,6 +270,7 @@ public static class MatchingEngine
         if (coverage < config.MinimumComponentCoverage)
             return new(name, MatchComponentStatus.InsufficientInformation, null, Math.Round(coverage, 4), Math.Round(confidence, 4), weight);
 
+        // Maps a classification to its technical presence value.
         double Presence(RequirementMatchDraft item) => item.Classification switch
         {
             MatchClassification.Strong => 1,
@@ -272,10 +278,13 @@ public static class MatchingEngine
             MatchClassification.Weak => .70,
             _ => 0
         };
+        // Technical score (0-100) of a match, reduced for related-only evidence.
         double TechnicalValue(RequirementMatchDraft item) => 100 * Presence(item) *
             (item.Relation == MatchSemanticRelation.RelatedOnly ? config.RelatedScore : 1);
+        // Evidence score of a match, rescaled for related-only evidence.
         double EvidenceValue(RequirementMatchDraft item) => item.Relation == MatchSemanticRelation.RelatedOnly
             ? item.Score!.Value / config.RelatedScore * config.RelatedEvidenceFactor : item.Score!.Value;
+        // Importance-weighted average of the selected value; zero when there is no weight.
         double WeightedAverage(RequirementMatchDraft[] values, Func<RequirementMatchDraft, double> selector)
         {
             var denominator = values.Sum(item => Importance(item.Importance, config));
@@ -312,6 +321,7 @@ public static class MatchingEngine
         return new(name, MatchComponentStatus.Applicable, Math.Round(score, 2), Math.Round(coverage, 4), Math.Round(confidence, 4), weight);
     }
 
+    /// <summary>Importance-weighted score (0-1) of evaluated, scorable required items; null when there are none.</summary>
     private static double? RequiredCoverage(RequirementMatchDraft[] matches, MatchingConfiguration config)
     {
         var required = matches.Where(item => item.Level == RequirementLevel.Required && item.EvaluationStatus == MatchEvaluationStatus.Evaluated && item.Score is not null && item.Category is not (RequirementCategory.Behavioral or RequirementCategory.Contextual)).ToArray();
@@ -320,6 +330,7 @@ public static class MatchingEngine
         return Math.Round(required.Sum(item => item.Score!.Value * Importance(item.Importance, config)) / denominator / 100, 4);
     }
 
+    /// <summary>Builds a requirement match, deriving the confidence band, strength flag, gap type and priority.</summary>
     private static RequirementMatchDraft Result(JobRequirementItemSnapshot item, MatchEvaluationStatus evaluation,
         MatchClassification? classification, double? score, double confidence, MatchSemanticRelation relation,
         string reason, string details, MatchEvidenceContribution[] evidence)
@@ -337,17 +348,29 @@ public static class MatchingEngine
             reason, details, classification == MatchClassification.Strong, gap, gap is null ? null : Priority(item.Importance), evidence);
     }
 
+    /// <summary>Numeric value of an evidence strength label; unrecognized labels count as weak.</summary>
     private static double Strength(string value, MatchingConfiguration c) => value.ToLowerInvariant() switch { "strong" => c.StrongStrength, "moderate" => c.ModerateStrength, _ => c.WeakStrength };
+    /// <summary>Score factor for an evidence lifecycle; unrecognized values count in full.</summary>
     private static double Lifecycle(string value, MatchingConfiguration c) => value.ToLowerInvariant() switch { "inactive" or "removed" => c.InactiveFactor, "stale" => c.StaleFactor, _ => 1 };
+    /// <summary>Average lifecycle factor of the items; zero when empty.</summary>
     private static double Freshness(CandidateEvidenceItemSnapshot[] items, MatchingConfiguration c) => items.Length == 0 ? 0 : items.Average(item => Lifecycle(item.Lifecycle, c));
+    /// <summary>Weight of a requirement importance; unrecognized values count as medium.</summary>
     private static double Importance(RequirementImportance value, MatchingConfiguration c) => value switch { RequirementImportance.Critical => c.CriticalImportance, RequirementImportance.High => c.HighImportance, RequirementImportance.Low => c.LowImportance, _ => c.MediumImportance };
+    /// <summary>Weight of a requirement level.</summary>
     private static double Level(RequirementLevel value, MatchingConfiguration c) => value switch { RequirementLevel.Required => c.RequiredLevelFactor, RequirementLevel.Preferred => c.PreferredLevelFactor, _ => c.UnspecifiedLevelFactor };
+    /// <summary>Gap priority tier for a requirement importance.</summary>
     private static MatchPriorityTier Priority(RequirementImportance value) => value switch { RequirementImportance.Critical => MatchPriorityTier.Critical, RequirementImportance.High => MatchPriorityTier.High, RequirementImportance.Low => MatchPriorityTier.Low, _ => MatchPriorityTier.Medium };
+    /// <summary>Classifies a 0-1 score as strong, moderate, weak or missing.</summary>
     private static MatchClassification Classify(double value) => value >= .80 ? MatchClassification.Strong : value >= .55 ? MatchClassification.Moderate : value >= .20 ? MatchClassification.Weak : MatchClassification.Missing;
+    /// <summary>Classifies a 0-100 overall score.</summary>
     private static OverallMatchClassification ClassifyOverall(double value) => value >= 85 ? OverallMatchClassification.StrongMatch : value >= 70 ? OverallMatchClassification.GoodMatch : value >= 55 ? OverallMatchClassification.PartialMatch : value >= 40 ? OverallMatchClassification.WeakMatch : OverallMatchClassification.LowMatch;
+    /// <summary>Confidence band for a 0-1 confidence value.</summary>
     private static MatchConfidenceBand Band(double value) => value >= .85 ? MatchConfidenceBand.High : value >= .65 ? MatchConfidenceBand.Medium : MatchConfidenceBand.Low;
+    /// <summary>Limits a classification so it is no better than the cap; returns the cap when there is no classification.</summary>
     private static OverallMatchClassification? Cap(OverallMatchClassification? value, OverallMatchClassification cap) => value is null || value.Value < cap ? cap : value;
+    /// <summary>Clamps a value to the 0-1 range.</summary>
     private static double Clamp(double value) => Math.Clamp(value, 0, 1);
+    /// <summary>Seniority tier (0-5) inferred from keywords in the text; zero when none is found.</summary>
     private static int Seniority(string text)
     {
         var value = text.ToLowerInvariant();
@@ -358,6 +381,7 @@ public static class MatchingEngine
         if (value.Contains("junior") || value.Contains("entry-level") || value.Contains("intern")) return 1;
         return 0;
     }
+    /// <summary>Distinct, sorted, lowercase words of four or more characters, excluding generic job wording.</summary>
     private static string[] SignificantTerms(string text)
     {
         var ignored = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -366,6 +390,7 @@ public static class MatchingEngine
             .Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(term => term.Length >= 4 && !ignored.Contains(term))
             .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(term => term, StringComparer.Ordinal).ToArray();
     }
+    /// <summary>First number found in the qualifiers, read as required years; null when none parses.</summary>
     private static double? ParseRequiredYears(IEnumerable<string> qualifiers)
     {
         foreach (var qualifier in qualifiers)
@@ -375,6 +400,7 @@ public static class MatchingEngine
         }
         return null;
     }
+    /// <summary>Total years covered by the dated experiences, counting overlapping periods once.</summary>
     private static double ExperienceYears(CandidateFactSnapshot[] facts, DateTime snapshotAt)
     {
         var ranges = facts.Select(item => (Start: ParseDate(item.StartDateText, snapshotAt), End: ParseDate(item.EndDateText, snapshotAt) ?? snapshotAt.Date))
@@ -384,6 +410,7 @@ public static class MatchingEngine
         foreach (var range in ranges.Skip(1)) { if (range.Item1 <= end) end = range.Item2 > end ? range.Item2 : end; else { total += end - start; start = range.Item1; end = range.Item2; } }
         total += end - start; return total.TotalDays / 365.2425;
     }
+    /// <summary>Parses a date text, treating "present" and "current" as the snapshot date; null when unreadable.</summary>
     private static DateTime? ParseDate(string? text, DateTime snapshotAt)
     {
         if (string.IsNullOrWhiteSpace(text)) return null;

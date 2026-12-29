@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $stack = if ($env:AWS_STACK_NAME) { $env:AWS_STACK_NAME } else { 'proofpath-production' }
 $outputs = aws cloudformation describe-stacks --stack-name $stack --query 'Stacks[0].Outputs' | ConvertFrom-Json
+# Returns the value of a CloudFormation stack output by key.
 function Output([string]$key) { ($outputs | Where-Object OutputKey -eq $key).OutputValue }
 $cluster = Output 'ClusterName'
 $task = Output 'ApiTaskDefinition'

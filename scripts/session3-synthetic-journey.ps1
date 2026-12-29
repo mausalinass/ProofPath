@@ -11,6 +11,7 @@ $handler.UseCookies = $true
 $client = [System.Net.Http.HttpClient]::new($handler)
 $client.BaseAddress = [Uri]$BaseUrl
 
+# Returns the parsed JSON body, or null if empty; throws on an unsuccessful status.
 function Read-Json([System.Net.Http.HttpResponseMessage]$response) {
     $body = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
     if (-not $response.IsSuccessStatusCode) {
@@ -20,6 +21,7 @@ function Read-Json([System.Net.Http.HttpResponseMessage]$response) {
     return $body | ConvertFrom-Json
 }
 
+# Sends an API request with the current CSRF token and returns the parsed response.
 function Send-Json([string]$method, [string]$path, $body = $null) {
     $request = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::$method, $path)
     if ($script:csrf) { $request.Headers.Add("X-CSRF-TOKEN", $script:csrf) }
@@ -30,6 +32,7 @@ function Send-Json([string]$method, [string]$path, $body = $null) {
     return Read-Json ($client.SendAsync($request).GetAwaiter().GetResult())
 }
 
+# Uploads PDF bytes as a resume and returns the raw HTTP response.
 function Send-Upload([byte[]]$bytes, [string]$fileName) {
     $multipart = [System.Net.Http.MultipartFormDataContent]::new()
     $file = [System.Net.Http.ByteArrayContent]::new($bytes)
@@ -41,6 +44,7 @@ function Send-Upload([byte[]]$bytes, [string]$fileName) {
     return $client.SendAsync($request).GetAwaiter().GetResult()
 }
 
+# Waits for an analysis job to reach a final state, throwing on timeout.
 function Wait-Analysis([string]$id, [int]$seconds = 300) {
     $deadline = [DateTime]::UtcNow.AddSeconds($seconds)
     do {
@@ -51,6 +55,7 @@ function Wait-Analysis([string]$id, [int]$seconds = 300) {
     throw "Timed out waiting for analysis job."
 }
 
+# Builds a synthetic PDF containing the EICAR antivirus test signature.
 function New-EicarPdfBytes {
     $signature = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
     $content = 'BT /F1 12 Tf 72 720 Td (Synthetic antivirus validation document) Tj ET'

@@ -8,6 +8,7 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public class ProofPathDbContext : IdentityDbContext<ApplicationUser>, IDataProtectionKeyContext
 {
+    /// <summary>Creates the context with the given options.</summary>
     public ProofPathDbContext(DbContextOptions<ProofPathDbContext> options)
         : base(options)
     {
@@ -45,6 +46,7 @@ public class ProofPathDbContext : IdentityDbContext<ApplicationUser>, IDataProte
     public DbSet<MatchRecommendation> MatchRecommendations => Set<MatchRecommendation>();
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
+    /// <summary>Applies the identity and application entity mappings.</summary>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

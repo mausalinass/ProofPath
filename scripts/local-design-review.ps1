@@ -7,6 +7,7 @@ $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $stateRoot = Join-Path $env:LOCALAPPDATA 'ProofPath\DesignReview'
 $manifest = Join-Path $stateRoot 'runtime.json'
 
+# Stops the recorded review processes and removes its disposable database container.
 function Stop-Review($runtime) {
     foreach ($entry in $runtime.processes) {
         $process = Get-Process -Id $entry.id -ErrorAction SilentlyContinue
@@ -43,7 +44,9 @@ $settings = @{
     GitHub__AppId = ''
     Security__AuthRequestsPerMinute = '10000'
 }
+# Persists the current review runtime to the manifest.
 function Save-State { $runtime | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $manifest }
+# Starts a hidden, logged, tracked service and waits until its health URL returns 200.
 function Start-ServiceProcess($name, $exe, $arguments, $directory, $health) {
     $process = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory $directory -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtime.directory "$name.log") -RedirectStandardError (Join-Path $runtime.directory "$name-error.log")
     $runtime.processes += @{ id = $process.Id; startedTicks = $process.StartTime.ToUniversalTime().Ticks; name = $name }

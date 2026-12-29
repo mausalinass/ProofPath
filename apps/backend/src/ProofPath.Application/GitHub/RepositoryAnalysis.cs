@@ -48,9 +48,11 @@ public sealed class DeterministicRepositoryAnalyzer
     public const string PolicyVersion = "github-policy-v1";
     private const string DetectorVersion = "detectors-v1";
 
+    /// <summary>Derives technology evidence, strength and coverage from a repository snapshot using deterministic detectors.</summary>
     public RepositoryAnalysisResult Analyze(GitHubRepositorySnapshot snapshot)
     {
         var signals = new Dictionary<string, List<(string Type, string Detail, string Path, string Detector, decimal Confidence)>>();
+        // Records a signal once per technology, type, path and detector.
         void Add(string key, string type, string detail, string path, string detector, decimal confidence)
         {
             if (!signals.TryGetValue(key, out var values)) signals[key] = values = [];
@@ -121,13 +123,16 @@ public sealed class DeterministicRepositoryAnalyzer
             coverage.Limited ? "CompletedLimited" : "Completed", coverage, signals.Keys.Order().ToArray(), evidence,
             snapshot.Warnings);
     }
+    /// <summary>Ranks evidence types so the strongest one represents a technology.</summary>
     private static int Rank(string type) => type switch { "Implementation" => 5, "Testing" => 5, "Workflow" => 5, "Deployment" => 5, "Configuration" => 4, "Presence" => 2, _ => 1 };
+    /// <summary>Collects dependency names from a package manifest; returns false when it is not a JSON object.</summary>
     private static bool TryDependencies(string content, out HashSet<string> dependencies)
     {
         dependencies = new(StringComparer.OrdinalIgnoreCase);
         try
         {
             using var json = JsonDocument.Parse(content);
+            if (json.RootElement.ValueKind != JsonValueKind.Object) return false;
             foreach (var name in new[] { "dependencies", "devDependencies", "peerDependencies" })
                 if (json.RootElement.TryGetProperty(name, out var group) && group.ValueKind == JsonValueKind.Object)
                     foreach (var item in group.EnumerateObject()) dependencies.Add(item.Name);

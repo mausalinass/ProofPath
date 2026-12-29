@@ -8,6 +8,7 @@ public sealed class ResumeAnalysisHandler(IResumeInputReader inputs, IPrivateFil
     IDocumentTextExtractor extractor, ILlmProvider provider) : IAnalysisHandler
 {
     public AnalysisKind Kind => AnalysisKind.Resume;
+    /// <summary>Reads the resume file, extracts its text and returns a validated draft; unsupported behavioral statements are omitted with a warning.</summary>
     public async Task<AnalysisOutput> ProcessAsync(AnalysisLease lease, CancellationToken ct)
     {
         var input = await inputs.GetInputAsync(lease.CandidateProfileId, lease.ResourceId, ct)
@@ -31,6 +32,6 @@ public sealed class ResumeAnalysisHandler(IResumeInputReader inputs, IPrivateFil
         }
         result = result with { Draft = result.Draft with { Behaviors = behaviors.Distinct().ToArray() } };
         return new AnalysisOutput(ResumeJson.Serialize(new ResumeAnalysisResult(source, result.Draft, result.Model,
-            result.InputTokens, result.OutputTokens, result.DurationMs)), source.Warnings.Length > 0);
+            result.InputTokens, result.OutputTokens, result.DurationMs, PromptVersion: "resume-prompt-v2")), source.Warnings.Length > 0);
     }
 }

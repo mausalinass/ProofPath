@@ -5,6 +5,7 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public static class ResumeModelConfiguration
 {
+    /// <summary>Maps the resume, candidate fact and evidence entities.</summary>
     public static void ConfigureResumes(this ModelBuilder builder)
     {
         builder.Entity<Resume>(entity =>

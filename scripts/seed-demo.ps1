@@ -6,6 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $plain = [System.Net.NetworkCredential]::new('', $Password).Password
+# Sends a JSON request in the demo session with a fresh CSRF token.
 function Write-Api([string]$method, [string]$path, [hashtable]$body) {
   $csrf = Invoke-RestMethod "$BaseUrl/api/v1/auth/csrf" -WebSession $session
   Invoke-RestMethod "$BaseUrl$path" -Method $method -WebSession $session -Headers @{ 'X-CSRF-TOKEN' = $csrf.token } -ContentType 'application/json' -Body ($body | ConvertTo-Json -Depth 8)

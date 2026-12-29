@@ -1,6 +1,6 @@
-# ProofPath
+# Progress
 
-ProofPath is a private, evidence-based career intelligence workspace. It connects a candidate's résumé and selected GitHub work to job requirements, explains strengths and gaps, recommends practical next steps, and tracks applications over time.
+Progress is a private, evidence-based career intelligence workspace. It connects a candidate's résumé and selected GitHub work to job requirements, explains strengths and gaps, recommends practical next steps, and tracks applications over time.
 
 ## Product flow
 
