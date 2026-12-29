@@ -48,7 +48,7 @@ public static class CandidateEndpoints
         });
         group.MapDelete("/account", async ([FromBody] DeleteAccountRequest request, ClaimsPrincipal principal,
             UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
-            ProofPathDbContext database, IGitHubProvider github, CancellationToken ct) =>
+            ProofPathDbContext database, IGitHubProvider github, ILoggerFactory loggerFactory, CancellationToken ct) =>
         {
             var user = await users.FindByIdAsync(principal.UserId());
             if (user is null) return Results.Unauthorized();
@@ -62,7 +62,17 @@ public static class CandidateEndpoints
                                          where profileIds.Contains(account.CandidateProfileId) &&
                                              account.Status == ConnectedAccountStatus.Active && account.OwnershipVerifiedAt != null
                                          select installation.InstallationId).Distinct().ToArrayAsync(ct);
-            foreach (var installationId in installationIds) await github.RevokeInstallationAsync(installationId, ct);
+            foreach (var installationId in installationIds)
+            {
+                try { await github.RevokeInstallationAsync(installationId, ct); }
+                catch (Exception) when (!ct.IsCancellationRequested)
+                {
+                    // Deleting personal data must not depend on GitHub. Without the stored connection the
+                    // installation is unused, and its owner can still remove it from GitHub.
+                    loggerFactory.CreateLogger("AccountDeletion").LogWarning(
+                        new EventId(4103, "GitHubRevocationFailed"), "GitHub access could not be revoked during account deletion.");
+                }
+            }
             var keys = await database.Resumes.Where(resume => profileIds.Contains(resume.CandidateProfileId)).Select(resume => resume.StorageKey).ToArrayAsync();
             foreach (var key in keys) database.PrivateFileDeletions.Add(new PrivateFileDeletion
             { Id = Guid.NewGuid(), StorageKey = key, CreatedAt = DateTime.UtcNow, NextAttemptAt = DateTime.UtcNow });

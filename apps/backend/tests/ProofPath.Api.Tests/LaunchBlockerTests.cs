@@ -107,6 +107,32 @@ public sealed class LaunchBlockerTests(ApiFixture fixture)
         Assert.Equal(("Failed", "Failed"), await Status(owner, id));
     }
 
+    [Fact]
+    public async Task AccountDeletionDoesNotDependOnGitHub()
+    {
+        await using var app = fixture.Factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<IGitHubProvider>();
+            services.AddSingleton(System.Reflection.DispatchProxy.Create<IGitHubProvider, UnavailableGitHub>());
+        }));
+        var (client, email) = await SignedIn(app);
+        using var owner = client;
+        await using (var scope = app.Services.CreateAsyncScope())
+        {
+            var database = scope.ServiceProvider.GetRequiredService<ProofPathDbContext>();
+            var profile = await database.CandidateProfiles.SingleAsync(item => database.Users.Any(user => user.Id == item.UserId && user.Email == email));
+            var account = new ConnectedAccount { Id = Guid.NewGuid(), CandidateProfileId = profile.Id, Provider = "GitHub", ExternalAccountId = Random.Shared.NextInt64(1, long.MaxValue),
+                ExternalLogin = "synthetic", Status = ConnectedAccountStatus.Active, OwnershipVerifiedAt = DateTime.UtcNow, ConnectedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow };
+            database.ConnectedAccounts.Add(account);
+            database.GitHubInstallations.Add(new GitHubInstallation { Id = Guid.NewGuid(), ConnectedAccountId = account.Id, InstallationId = Random.Shared.NextInt64(1, long.MaxValue),
+                TargetLogin = "synthetic", CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow });
+            await database.SaveChangesAsync();
+        }
+        Assert.Equal(HttpStatusCode.NoContent, (await Send(owner, HttpMethod.Delete, "/api/v1/account", new { confirm = true, password = Password })).StatusCode);
+        await using var verification = app.Services.CreateAsyncScope();
+        Assert.False(await verification.ServiceProvider.GetRequiredService<ProofPathDbContext>().Users.AnyAsync(user => user.Email == email));
+    }
+
     [Theory]
     [InlineData("[]")]
     [InlineData("\"text\"")]

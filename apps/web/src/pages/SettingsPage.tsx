@@ -217,6 +217,11 @@ export function SettingsPage({ session }: { session: Session }) {
                     onChange={(e) => setPassword(e.target.value)}
                   />
                 </label>
+                <p className="hint">
+                  {t(
+                    'También retiramos el acceso a GitHub. Si GitHub no responde, quita la instalación desde la configuración de tu cuenta de GitHub.',
+                  )}
+                </p>
                 {deletion.isError && <ErrorNotice message={deletion.error.message} />}
                 <div className="actions">
                   <button className="danger" disabled={deletion.isPending}>
