@@ -5,7 +5,7 @@ public static class ProductionConfiguration
     /// <summary>Stops a hosted deployment from starting with unsafe or incomplete configuration.</summary>
     public static void Validate(IConfiguration configuration, IHostEnvironment environment)
     {
-        ProofPath.Infrastructure.PortableStagingProfile.Validate(configuration, environment.EnvironmentName);
+        ProofPath.Infrastructure.PortableHostingProfile.Validate(configuration, environment.EnvironmentName);
         if (environment.IsDevelopment() || environment.IsEnvironment("Testing")) return;
         Require(configuration.GetValue<bool?>("Security:AbuseProtectionEnabled") != false,
             "Hosted deployments require abuse admission control.");
@@ -35,8 +35,8 @@ public static class ProductionConfiguration
                 "Production requires an explicitly encrypted key ring.");
             Require(configuration.GetValue<bool>("OpenAI:RealDataProcessingApproved"),
                 "Production real-data processing requires explicit owner approval or an approved provider retention control.");
-            Require(!configuration.GetValue<bool>("Auth:RegistrationEnabled"),
-                "Public registration must remain disabled until production privacy approval is recorded.");
+            Require(!configuration.GetValue<bool>("Auth:RegistrationEnabled") || configuration.GetValue<bool>("Auth:PublicRegistrationApproved"),
+                "Public registration requires the owner's recorded approval: Auth:PublicRegistrationApproved=true.");
             Require(configuration.GetValue<bool>("Auth:RequireConfirmedEmail"),
                 "Production requires Auth:RequireConfirmedEmail=true.");
             Require(configuration.GetValue<bool>("Auth:RequirePrivacyConsent"),

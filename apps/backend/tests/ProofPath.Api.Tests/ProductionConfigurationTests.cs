@@ -46,6 +46,32 @@ public sealed class ProductionConfigurationTests
     [Fact]
     public void CompleteProductionConfigurationIsAccepted() => Validate(Settings());
 
+    [Fact]
+    public void PublicRegistrationNeedsTheRecordedApproval()
+    {
+        var settings = Settings(); settings["Auth:RegistrationEnabled"] = "true";
+        Assert.Throws<InvalidOperationException>(() => Validate(settings));
+        settings["Auth:PublicRegistrationApproved"] = "true";
+        Validate(settings);
+    }
+
+    [Theory]
+    [InlineData(null, null, true)]
+    [InlineData("Deployment:SyntheticDataOnly", "true", false)]
+    [InlineData("Deployment:EnvironmentName", "staging", false)]
+    [InlineData("Deployment:EnvironmentName", null, false)]
+    [InlineData("Frontend:Origins:0", "http://synthetic.example", false)]
+    [InlineData("Frontend:PublicUrl", "https://different.example", false)]
+    [InlineData("Deployment:Platform", "Codespaces", false)]
+    [InlineData("Deployment:Platform", "Railway", false)]
+    [InlineData("OpenAI:RealDataProcessingApproved", "false", false)]
+    public void ContainerProductionKeepsEverySafeguard(string? key, string? value, bool accepted)
+    {
+        var settings = Settings(); settings["Deployment:Platform"] = "Container";
+        if (key is not null) settings[key] = value;
+        if (accepted) Validate(settings); else Assert.Throws<InvalidOperationException>(() => Validate(settings));
+    }
+
     [Theory]
     [InlineData("Development")]
     [InlineData("Testing")]

@@ -19,7 +19,7 @@ using ProofPath.Infrastructure.Resumes;
 var builder = WebApplication.CreateBuilder(args);
 ProductionConfiguration.Validate(builder.Configuration, builder.Environment);
 builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
-if (ProofPath.Infrastructure.PortableStagingProfile.IsEnabled(builder.Configuration))
+if (ProofPath.Infrastructure.PortableHostingProfile.IsEnabled(builder.Configuration))
     builder.Services.AddHttpsRedirection(options => options.HttpsPort = 443);
 
 // Data access, encrypted session keys and telemetry.

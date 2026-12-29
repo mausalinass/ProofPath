@@ -14,7 +14,7 @@ internal static class RequestPipeline
         var forwardedHeaders = new ForwardedHeadersOptions
         {
             ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
-            ForwardedProtoHeaderName = PortableStagingProfile.IsEnabled(configuration)
+            ForwardedProtoHeaderName = PortableHostingProfile.IsEnabled(configuration)
                 ? "X-Forwarded-Proto" : "CloudFront-Forwarded-Proto",
             ForwardLimit = 2
         };
@@ -48,7 +48,7 @@ internal static class RequestPipeline
     public static void UseHostedHttps(this WebApplication app, IConfiguration configuration)
     {
         if (app.Environment.IsLocal()) return;
-        app.UseWhen(context => !(PortableStagingProfile.IsEnabled(configuration)
+        app.UseWhen(context => !(PortableHostingProfile.IsEnabled(configuration)
             && context.Request.Path.StartsWithSegments("/health")), branch => branch.UseHttpsRedirection());
     }
 
