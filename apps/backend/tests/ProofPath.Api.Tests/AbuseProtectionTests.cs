@@ -61,6 +61,38 @@ public sealed class AbuseProtectionTests
     }
 
     [Fact]
+    public async Task EverydayWritesDoNotUseUpTheAnalysisQuota()
+    {
+        var admission = new AbuseAdmission(TimeProvider.System);
+        var middleware = new AbuseProtection(_ => Task.CompletedTask);
+        var job = "/api/v1/jobs/" + Guid.NewGuid();
+        async Task<int> Send(string path, string method)
+        {
+            var context = Context(path, "{}"); context.Request.Method = method;
+            context.User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "synthetic-a")], "test"));
+            await middleware.InvokeAsync(context, admission); return context.Response.StatusCode;
+        }
+        for (var i = 0; i < 300; i++) Assert.Equal(200, await Send(job + "/tracking", "PUT"));
+        Assert.Equal(429, await Send(job + "/confirm", "POST"));
+        foreach (var (path, method) in new[] { (job, "PUT"), (job + "/matches/", "POST"), (job + "/rescan", "POST"), ("/api/v1/jobs/", "POST"),
+            ("/api/v1/resumes/", "POST"), ("/api/v1/analysis-jobs/" + Guid.NewGuid() + "/retry", "POST") })
+            for (var i = 0; i < 4; i++) Assert.Equal(200, await Send(path, method));
+        Assert.Equal(429, await Send(job + "/rescan", "POST"));
+    }
+
+    [Fact]
+    public async Task OneSourceCannotBlockOtherPeopleFromSigningIn()
+    {
+        var admission = new AbuseAdmission(TimeProvider.System);
+        var middleware = new AbuseProtection(_ => Task.CompletedTask);
+        for (var i = 0; i < 200; i++)
+            await middleware.InvokeAsync(Context("/api/v1/auth/login", "{\"email\":\"flood" + i + "@example.test\"}"), admission);
+        var other = Context("/api/v1/auth/login", "{\"email\":\"person@example.test\"}", "192.0.2.10");
+        await middleware.InvokeAsync(other, admission);
+        Assert.Equal(200, other.Response.StatusCode);
+    }
+
+    [Fact]
     public async Task SpoofedForwardedHeaderDoesNotBypassIpBudget()
     {
         var admission = new AbuseAdmission(TimeProvider.System);

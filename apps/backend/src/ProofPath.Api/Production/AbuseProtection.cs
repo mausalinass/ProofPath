@@ -41,7 +41,7 @@ public sealed class AbuseAdmission(TimeProvider clock)
 public sealed class AbuseProtection(RequestDelegate next)
 {
     private static readonly SemaphoreSlim AuthenticationSlots = new(8, 8);
-    private static readonly string[] AuthenticationActions = ["login", "register", "forgot-password", "reset-password", "confirm-email"];
+    private static readonly string[] AuthenticationActions = ["login", "register", "forgot-password", "reset-password", "confirm-email", "resend-verification"];
 
     /// <summary>Applies the global, address, account and work limits before the request reaches its endpoint.</summary>
     public async Task InvokeAsync(HttpContext context, AbuseAdmission admission)
@@ -51,22 +51,26 @@ public sealed class AbuseProtection(RequestDelegate next)
         var auth = HttpMethods.IsPost(context.Request.Method) &&
             (path.StartsWith("/api/v1/auth/", StringComparison.Ordinal) || path.StartsWith("/api/auth/", StringComparison.Ordinal)) &&
             AuthenticationActions.Contains(operation);
-        var expensive = context.User.Identity?.IsAuthenticated == true &&
-            (HttpMethods.IsPost(context.Request.Method) || HttpMethods.IsPut(context.Request.Method)) &&
-            (path == "/api/v1/resumes" || path == "/api/v1/github/scans" || path.StartsWith("/api/v1/jobs/", StringComparison.Ordinal) ||
-             path == "/api/v1/jobs" || path.StartsWith("/api/v1/analysis-jobs/", StringComparison.Ordinal) && operation == "retry");
-        if (!auth && !expensive) { await next(context); return; }
+        var write = context.User.Identity?.IsAuthenticated == true &&
+            (HttpMethods.IsPost(context.Request.Method) || HttpMethods.IsPut(context.Request.Method));
+        var expensive = write && IsExpensive(path, operation);
+        var light = write && !expensive && path.StartsWith("/api/v1/jobs/", StringComparison.Ordinal);
+        if (!auth && !expensive && !light) { await next(context); return; }
 
-        // A shared ceiling also bounds distributed requests before password hashing.
-        if (!admission.TryEnter("global", "api", 120, TimeSpan.FromMinutes(1), out var retry))
-        { await Reject(context, retry); return; }
-        if (expensive)
+        // Personal limits run first, so one source cannot use up a shared ceiling.
+        // Sign-in and signed-in work have separate ceilings, so neither can block the other.
+        int retry;
+        if (!auth)
         {
             var user = context.User.FindFirstValue(ClaimTypes.NameIdentifier)!;
-            if (!admission.TryEnter("work", user, 24, TimeSpan.FromHours(1), out retry)) { await Reject(context, retry); return; }
+            if (!admission.TryEnter(expensive ? "work" : "write", user, expensive ? 24 : 300, TimeSpan.FromHours(1), out retry) ||
+                !admission.TryEnter("global", expensive ? "work" : "write", expensive ? 120 : 600, TimeSpan.FromMinutes(1), out retry))
+            { await Reject(context, retry); return; }
             await next(context); return;
         }
-        if (!admission.TryEnter("ip", context.Connection.RemoteIpAddress?.ToString() ?? "unknown", 20, TimeSpan.FromMinutes(1), out retry))
+        // The shared ceiling also bounds distributed requests before password hashing.
+        if (!admission.TryEnter("ip", context.Connection.RemoteIpAddress?.ToString() ?? "unknown", 20, TimeSpan.FromMinutes(1), out retry) ||
+            !admission.TryEnter("global", "auth", 120, TimeSpan.FromMinutes(1), out retry))
         { await Reject(context, retry); return; }
         if (context.Request.ContentLength > 64 * 1024)
         { await Results.Problem("Invalid request.", statusCode: 400).ExecuteAsync(context); return; }
@@ -81,7 +85,7 @@ public sealed class AbuseProtection(RequestDelegate next)
             if (
                 email.ValueKind == JsonValueKind.String && email.GetString() is { Length: > 0 and <= 256 } identity)
             {
-                var limit = operation == "forgot-password" ? 3 : 8;
+                var limit = operation is "forgot-password" or "resend-verification" ? 3 : 8;
                 if (!admission.TryEnter(operation, identity, limit, TimeSpan.FromMinutes(15), out retry)) { await Reject(context, retry); return; }
             }
         }
@@ -93,6 +97,15 @@ public sealed class AbuseProtection(RequestDelegate next)
         if (!await AuthenticationSlots.WaitAsync(0, context.RequestAborted)) { await Reject(context, 1); return; }
         try { await next(context); }
         finally { AuthenticationSlots.Release(); }
+    }
+
+    /// <summary>Tells whether a signed-in write starts an analysis or a match calculation.</summary>
+    private static bool IsExpensive(string path, string operation)
+    {
+        if (path is "/api/v1/resumes" or "/api/v1/github/scans" or "/api/v1/jobs") return true;
+        if (path.StartsWith("/api/v1/analysis-jobs/", StringComparison.Ordinal)) return operation == "retry";
+        return path.StartsWith("/api/v1/jobs/", StringComparison.Ordinal) &&
+            (operation is "matches" or "rescan" || Guid.TryParse(operation, out _) && path.Count(character => character == '/') == 4);
     }
 
     /// <summary>Answers 429 with the seconds to wait.</summary>
