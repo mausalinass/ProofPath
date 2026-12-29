@@ -8638,5 +8638,101 @@
     "hash": "86aa3df86312dda16c0590c083f76d98a526edf95e64dcb42a866eae230b8ff6",
     "count": 2,
     "reason": "Stable solution path documented for contributors; public brand remains Progress."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/ApiContractTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/OpenAiErrorContractTests.cs",
+    "hash": "6b829e3985db3010fca899b0f503855876fc1f8ca16cfc037b58bc5d64ed7ca9",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/OpenAiErrorContractTests.cs",
+    "hash": "369a3d1bba8a8e7687f368ae245bc76c232c44591d249cbf3a494e39664d7e4d",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/OpenAiErrorContractTests.cs",
+    "hash": "152da004e6061bb149a31b544c06ca7ed9df9709d0f634ee65b80aee14282047",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/OpenAiErrorContractTests.cs",
+    "hash": "b52bcc436bc0a348835a50086c107064a57006f6c2529b8e488e0a0c2128cbf9",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/OpenAiErrorContractTests.cs",
+    "hash": "fec0e217a9f63f9d94877f4ef7fca453723b7deb539321acaf91139f6e14f1e7",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/OpenAiErrorContractTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/ProductionConfigurationTests.cs",
+    "hash": "8003987fd08e65da1700dec4e69c72cb9793906025fefc36b937a04b1a2908a0",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/ProductionConfigurationTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "6b829e3985db3010fca899b0f503855876fc1f8ca16cfc037b58bc5d64ed7ca9",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "03ba5432732739657993ea08ad4e4c28b6df963c2d9507f42ae05c2662dd88a8",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "8f4c1b2c759b2597248078208851022c898b272268bc62553ccccab98ccedac2",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "e16dec261afff11f32989fe48f64bb168e0039aebfe5e131960d9ffee3052950",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "46629c60f1a6f08a3424d75dfa9584e7282e6cf5a06b38d45d472c43e061c193",
+    "count": 1,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "0e627bdaec7833d546f7f7a52761918649915a105250de580b05927dc142ae98",
+    "count": 2,
+    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
   }
 ]
