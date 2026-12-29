@@ -8,6 +8,7 @@ namespace ProofPath.Infrastructure.Files;
 public sealed class DevelopmentPrivateFileStore : IPrivateFileStore
 {
     private readonly string root;
+    /// <summary>Uses the given absolute directory, creating it if needed; throws for a relative path.</summary>
     public DevelopmentPrivateFileStore(string rootDirectory)
     {
         if (!Path.IsPathFullyQualified(rootDirectory)) throw new ArgumentException("Use an absolute private storage directory.");
@@ -15,8 +16,10 @@ public sealed class DevelopmentPrivateFileStore : IPrivateFileStore
         Directory.CreateDirectory(root);
     }
 
+    /// <inheritdoc />
     public Task<StoredPrivateFile> PutAsync(Stream content, CancellationToken ct) => PutAsync(Guid.NewGuid().ToString("N"), content, ct);
 
+    /// <summary>Writes a new file under the key through a temporary file, enforcing the size limit; never overwrites.</summary>
     public async Task<StoredPrivateFile> PutAsync(string key, Stream content, CancellationToken ct)
     {
         var destination = Resolve(key); var pending = destination + ".upload";
@@ -43,6 +46,7 @@ public sealed class DevelopmentPrivateFileStore : IPrivateFileStore
         finally { File.Delete(pending); }
     }
 
+    /// <summary>Opens the file for reading, or returns null when it does not exist.</summary>
     public Task<Stream?> OpenReadAsync(string key, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested(); var path = Resolve(key);
@@ -53,10 +57,12 @@ public sealed class DevelopmentPrivateFileStore : IPrivateFileStore
         }
         catch (FileNotFoundException) { return Task.FromResult<Stream?>(null); }
     }
+    /// <summary>Deletes the file and any pending upload for the key.</summary>
     public Task DeleteAsync(string key, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested(); var path = Resolve(key); File.Delete(path); File.Delete(path + ".upload"); return Task.CompletedTask;
     }
+    /// <summary>Maps a key to its path; throws for a malformed key.</summary>
     private string Resolve(string key)
     {
         if (key.Length != 32 || !Guid.TryParseExact(key, "N", out _)) throw new ArgumentException("Invalid private file key.");

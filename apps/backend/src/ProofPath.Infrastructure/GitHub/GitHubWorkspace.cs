@@ -19,9 +19,11 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
 {
     private readonly IDataProtector protector = protection.CreateProtector("ProofPath.GitHub.Connection.v1");
     private sealed record State(string UserId, Guid ProfileId, string Nonce, DateTime ExpiresAt, string? Verifier, long? InstallationId);
+    /// <summary>Query of the user's GitHub accounts.</summary>
     private IQueryable<ConnectedAccount> Accounts(string userId) => database.ConnectedAccounts.Where(item =>
         database.CandidateProfiles.Any(profile => profile.Id == item.CandidateProfileId && profile.UserId == userId) && item.Provider == "GitHub");
 
+    /// <inheritdoc />
     public async Task<Uri> BeginConnectionAsync(string userId, CancellationToken ct)
     {
         var profileId = await database.CandidateProfiles.Where(item => item.UserId == userId).Select(item => (Guid?)item.Id).SingleOrDefaultAsync(ct)
@@ -29,6 +31,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         return await StartAttemptAsync(userId, profileId, install: false, installationId: null, ct);
     }
 
+    /// <summary>Stores a ten-minute one-time attempt, replacing the profile's previous one, and returns the GitHub URL.</summary>
     private async Task<Uri> StartAttemptAsync(string userId, Guid profileId, bool install, long? installationId, CancellationToken ct)
     {
         var nonce = Random(32);
@@ -51,6 +54,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         return url;
     }
 
+    /// <inheritdoc />
     public async Task<Uri> AuthorizeInstallationAsync(string userId, string state, long installationId, string setupAction, CancellationToken ct)
     {
         if (installationId <= 0 || setupAction is not ("install" or "update"))
@@ -59,6 +63,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         return await StartAttemptAsync(userId, attempt.ProfileId, install: false, installationId, ct);
     }
 
+    /// <summary>Validates and deletes a one-time attempt for this user; throws when invalid, expired or replayed.</summary>
     private async Task<State> ConsumeAttemptAsync(string userId, string nonce, bool authorization, CancellationToken ct)
     {
         var now = DateTime.UtcNow;
@@ -77,6 +82,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         return state;
     }
 
+    /// <summary>Links the verified personal installation with read-only permissions, rejecting accounts already linked elsewhere.</summary>
     public async Task<Uri?> CompleteConnectionAsync(string userId, string nonce, string code, long? returnedInstallationId, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(code) || code.Length > 2048)
@@ -132,6 +138,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         return null;
     }
 
+    /// <inheritdoc />
     public async Task<GitHubConnectionView> StatusAsync(string userId, CancellationToken ct)
     {
         var result = await (from account in Accounts(userId)
@@ -143,6 +150,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
             result.account.ExternalLogin, result.installation.TargetLogin, result.account.Status.ToString(), result.account.ConnectedAt);
     }
 
+    /// <summary>Revokes the installation, deselects repositories and marks their evidence stale, under the profile lock.</summary>
     public async Task DisconnectAsync(string userId, CancellationToken ct)
     {
         await using var transaction = await database.Database.BeginTransactionAsync(ct);
@@ -163,6 +171,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         await transaction.CommitAsync(ct);
     }
 
+    /// <inheritdoc />
     public async Task<IReadOnlyList<RepositoryView>> RepositoriesAsync(string userId, bool synchronize, CancellationToken ct)
     {
         if (!synchronize)
@@ -179,6 +188,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         return repositories;
     }
 
+    /// <summary>Replaces the selection with at most five authorized repositories.</summary>
     public Task SaveSelectionAsync(string userId, IReadOnlyCollection<long> repositoryIds, CancellationToken ct)
     {
         var ids = repositoryIds.ToHashSet();
@@ -191,6 +201,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         }, ct);
     }
 
+    /// <inheritdoc />
     public Task SetRepositorySelectionAsync(string userId, long repositoryId, bool include, CancellationToken ct) =>
         UpdateSelectionAsync(userId, refresh: include, available =>
         {
@@ -202,6 +213,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
             return selected;
         }, ct);
 
+    /// <summary>Applies a selection change under the profile lock and inactivates evidence of removed repositories.</summary>
     private async Task UpdateSelectionAsync(string userId, bool refresh, Func<Repository[], HashSet<long>> select, CancellationToken ct)
     {
         await using var transaction = await database.Database.BeginTransactionAsync(ct);
@@ -225,6 +237,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         await transaction.CommitAsync(ct);
     }
 
+    /// <summary>Queues analysis for each selected repository; throws when none is selected.</summary>
     public async Task<IReadOnlyList<Guid>> ScanAsync(string userId, CancellationToken ct)
     {
         var pair = await Active(userId, ct); var repositories = await database.Repositories.Where(item => item.ConnectedAccountId == pair.Account.Id && item.IncludedForAnalysis).ToArrayAsync(ct);
@@ -246,6 +259,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         return jobs;
     }
 
+    /// <summary>Lists the user's non-quarantined repository evidence, newest first.</summary>
     public async Task<IReadOnlyList<GitHubEvidenceView>> EvidenceAsync(string userId, CancellationToken ct) =>
         await (from evidence in database.EvidenceItems.AsNoTracking()
                join analysis in database.RepositoryAnalyses on evidence.RepositoryAnalysisId equals analysis.Id
@@ -257,6 +271,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
                    evidence.EvidenceType, evidence.Context, evidence.Strength, evidence.ExtractionConfidence, evidence.Lifecycle,
                    evidence.RevisionSha!, evidence.SourcePath, evidence.Detector!, evidence.ObservedAt)).ToArrayAsync(ct);
 
+    /// <summary>Returns the user's active, ownership-verified connection; throws when not connected.</summary>
     private async Task<(ConnectedAccount Account, GitHubInstallation Installation)> Active(string userId, CancellationToken ct)
     {
         var result = await (from account in Accounts(userId)
@@ -266,6 +281,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         return result is null ? throw new GitHubProblem("GITHUB_NOT_CONNECTED", 409) : (result.account, result.installation);
     }
 
+    /// <summary>Locks the user's profile row within the current transaction; throws when there is no profile.</summary>
     private async Task LockProfileAsync(string userId, CancellationToken ct)
     {
         var profiles = await database.CandidateProfiles.FromSqlInterpolated($"""
@@ -274,6 +290,7 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
         if (profiles.Count == 0) throw new GitHubProblem("PROFILE_REQUIRED", 409);
     }
 
+    /// <summary>Updates stored repositories from the remote list and adjusts evidence of lost or regained access.</summary>
     private async Task Synchronize(ConnectedAccount account, IReadOnlyList<GitHubRepositoryDescriptor> remote, CancellationToken ct)
     {
         var current = await database.Repositories.Where(item => item.ConnectedAccountId == account.Id).ToDictionaryAsync(item => item.GitHubId, ct);
@@ -311,17 +328,22 @@ public sealed class GitHubWorkspace(ProofPathDbContext database, IGitHubProvider
                 database.RepositoryAnalyses.Any(analysis => analysis.Id == item.RepositoryAnalysisId && reauthorized.Contains(analysis.RepositoryId)))
                 .ExecuteUpdateAsync(set => set.SetProperty(item => item.Lifecycle, "Stale"), ct);
     }
+    /// <summary>Query of a profile's accessible repositories with their latest analysis job.</summary>
     private IQueryable<RepositoryView> Views(Guid profileId) => database.Repositories.AsNoTracking().Where(item => item.CandidateProfileId == profileId && item.ScanStatus != RepositoryScanStatus.AccessLost)
         .OrderBy(item => item.FullName).Select(item => new RepositoryView(item.Id, item.GitHubId, item.FullName, item.Private,
             item.DefaultBranch, item.HtmlUrl, item.IncludedForAnalysis, item.ScanStatus.ToString(), database.AnalysisJobs.Where(job => job.ResourceId == item.Id && job.Kind == AnalysisKind.Repository).OrderByDescending(job => job.CreatedAt).Select(job => (Guid?)job.Id).FirstOrDefault(), item.LastRevisionSha, item.LastScanAt, item.CoverageJson));
+    /// <summary>Random base64url string from the given number of bytes.</summary>
     private static string Random(int bytes) => Base64Url(RandomNumberGenerator.GetBytes(bytes));
+    /// <summary>Base64url encoding without padding.</summary>
     private static string Base64Url(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+    /// <summary>Lowercase SHA-256 hex of the value.</summary>
     private static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
 }
 
 public sealed class RepositoryAnalysisHandler(ProofPathDbContext database, IGitHubProvider provider, DeterministicRepositoryAnalyzer analyzer) : IAnalysisHandler
 {
     public AnalysisKind Kind => AnalysisKind.Repository;
+    /// <summary>Analyzes an included repository of a verified connection, reusing a prior result for the same revision and versions.</summary>
     public async Task<AnalysisOutput> ProcessAsync(AnalysisLease lease, CancellationToken ct)
     {
         var input = await (from repository in database.Repositories.AsNoTracking()
@@ -340,6 +362,7 @@ public sealed class RepositoryAnalysisHandler(ProofPathDbContext database, IGitH
 
 public sealed class RepositoryAnalysisCompletion(ProofPathDbContext database) : IAnalysisCompletion
 {
+    /// <summary>Saves repository evidence if the repository is still included and accessible; runs in the caller's transaction.</summary>
     public async Task SaveAsync(AnalysisLease lease, AnalysisOutput output, CancellationToken ct)
     {
         if (lease.Kind != AnalysisKind.Repository) return; var result = JsonSerializer.Deserialize<RepositoryAnalysisResult>(output.ResultJson) ?? throw new AnalysisFailure("GITHUB_INVALID_RESULT", false);
@@ -425,6 +448,7 @@ public sealed class RepositoryAnalysisCompletion(ProofPathDbContext database) : 
 
 public static class GitHubRegistration
 {
+    /// <summary>Registers the GitHub services.</summary>
     public static IServiceCollection AddGitHubModule(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDataProtection();

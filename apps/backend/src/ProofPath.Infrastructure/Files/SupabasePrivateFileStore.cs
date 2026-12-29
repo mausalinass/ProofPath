@@ -16,6 +16,7 @@ public sealed class SupabasePrivateFileStore : IPrivateFileStore
     private readonly string bucket;
     private readonly string serviceKey;
 
+    /// <summary>Validates the project origin, bucket name and server-only key; throws when any is invalid.</summary>
     public SupabasePrivateFileStore(HttpClient client, string projectUrl, string bucket, string serviceKey)
     {
         if (!Uri.TryCreate(projectUrl, UriKind.Absolute, out var uri) || uri.Scheme != "https" ||
@@ -29,12 +30,14 @@ public sealed class SupabasePrivateFileStore : IPrivateFileStore
         endpoint = new Uri(uri, "storage/v1/");
     }
 
+    /// <summary>Maps a key to its object name; throws for a malformed key.</summary>
     private static string ObjectKey(string key)
     {
         if (key.Length != 32 || !Guid.TryParseExact(key, "N", out _)) throw new ArgumentException("Invalid private file key.");
         return "resumes/" + key;
     }
 
+    /// <summary>Builds an authenticated storage request.</summary>
     private HttpRequestMessage Request(HttpMethod method, string path, HttpContent? content = null)
     {
         var request = new HttpRequestMessage(method, new Uri(endpoint, path)) { Content = content };
@@ -45,6 +48,7 @@ public sealed class SupabasePrivateFileStore : IPrivateFileStore
         return request;
     }
 
+    /// <summary>Throws unless the bucket is private and not versioned.</summary>
     private async Task VerifyPrivateBucket(CancellationToken ct)
     {
         using var request = Request(HttpMethod.Get, "bucket/" + bucket);
@@ -59,6 +63,7 @@ public sealed class SupabasePrivateFileStore : IPrivateFileStore
                 throw new InvalidOperationException("Disable bucket versioning for the reviewed private-object deletion contract.");
     }
 
+    /// <summary>Buffers a stream in memory, throwing when it exceeds the size limit.</summary>
     private static async Task<MemoryStream> ReadBounded(Stream source, CancellationToken ct)
     {
         var bytes = new MemoryStream();
@@ -75,7 +80,9 @@ public sealed class SupabasePrivateFileStore : IPrivateFileStore
         catch { bytes.Dispose(); throw; }
     }
 
+    /// <inheritdoc />
     public Task<StoredPrivateFile> PutAsync(Stream content, CancellationToken ct) => PutAsync(Guid.NewGuid().ToString("N"), content, ct);
+    /// <summary>Uploads an object of bounded size to the private bucket without overwriting.</summary>
     public async Task<StoredPrivateFile> PutAsync(string key, Stream content, CancellationToken ct)
     {
         var objectKey = ObjectKey(key);
@@ -90,6 +97,7 @@ public sealed class SupabasePrivateFileStore : IPrivateFileStore
         return new StoredPrivateFile(key, bytes.Length, hash);
     }
 
+    /// <summary>Returns the object's content, or null when it does not exist.</summary>
     public async Task<Stream?> OpenReadAsync(string key, CancellationToken ct)
     {
         var objectKey = ObjectKey(key); await VerifyPrivateBucket(ct);
@@ -101,6 +109,7 @@ public sealed class SupabasePrivateFileStore : IPrivateFileStore
         return await ReadBounded(source, ct);
     }
 
+    /// <summary>Deletes the object; throws when deletion fails so it can be retried.</summary>
     public async Task DeleteAsync(string key, CancellationToken ct)
     {
         var objectKey = ObjectKey(key); await VerifyPrivateBucket(ct);

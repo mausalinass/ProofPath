@@ -14,6 +14,7 @@ public sealed class ClamAvPrivateFileSecurityScanner(IConfiguration configuratio
     private readonly int port = configuration.GetValue("FileSecurity:ClamAvPort", 3310);
     private readonly TimeSpan timeout = TimeSpan.FromSeconds(configuration.GetValue("FileSecurity:TimeoutSeconds", 30));
 
+    /// <summary>Streams the content to ClamAV; throws when malware is found or no valid verdict arrives in time.</summary>
     public async Task ScanAsync(ReadOnlyMemory<byte> content, CancellationToken ct)
     {
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -68,5 +69,6 @@ public sealed class ClamAvPrivateFileSecurityScanner(IConfiguration configuratio
 
 public sealed class DevelopmentPrivateFileSecurityScanner : IPrivateFileSecurityScanner
 {
+    /// <summary>Accepts every file without scanning (development and testing only).</summary>
     public Task ScanAsync(ReadOnlyMemory<byte> content, CancellationToken ct) => Task.CompletedTask;
 }

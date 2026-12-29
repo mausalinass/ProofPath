@@ -20,10 +20,15 @@ public sealed class RecommendationProblem(string code, int status = 400) : Excep
 
 public interface IRecommendationWorkspace
 {
+    /// <summary>Returns the application tracking of a user's job.</summary>
     Task<JobTrackingView> TrackingAsync(string userId, Guid jobId, CancellationToken ct);
+    /// <summary>Updates the application tracking of a user's job.</summary>
     Task<JobTrackingView> UpdateTrackingAsync(string userId, Guid jobId, JobTrackingUpdate update, CancellationToken ct);
+    /// <summary>Lists the recommendations for a user's job.</summary>
     Task<RecommendationView[]> RecommendationsAsync(string userId, Guid jobId, CancellationToken ct);
+    /// <summary>Updates the status of a recommendation on a user's job.</summary>
     Task<RecommendationView> UpdateRecommendationAsync(string userId, Guid jobId, Guid recommendationId,
         RecommendationUpdate update, CancellationToken ct);
+    /// <summary>Returns the score history of a user's job.</summary>
     Task<ScoreHistoryPoint[]> ScoreHistoryAsync(string userId, Guid jobId, CancellationToken ct);
 }

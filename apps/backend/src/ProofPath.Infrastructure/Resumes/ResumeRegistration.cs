@@ -13,6 +13,7 @@ namespace ProofPath.Infrastructure.Resumes;
 
 public static class ResumeRegistration
 {
+    /// <summary>Registers the resume services; throws when file scanning or private storage is not safely configured for the environment.</summary>
     public static IServiceCollection AddResumeModule(this IServiceCollection services, IConfiguration configuration, string environmentName, string contentRoot)
     {
         services.AddSingleton<IDocumentTextExtractor, DocumentTextExtractor>();

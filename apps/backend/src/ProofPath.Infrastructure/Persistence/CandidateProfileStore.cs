@@ -6,9 +6,11 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public sealed class CandidateProfileStore(ProofPathDbContext database) : ICandidateProfileStore
 {
+    /// <inheritdoc />
     public Task<CandidateProfile?> FindByUserAsync(string userId, CancellationToken cancellationToken) =>
         database.CandidateProfiles.AsNoTracking().SingleOrDefaultAsync(p => p.UserId == userId, cancellationToken);
 
+    /// <summary>Inserts or updates the user's profile atomically and returns the stored row.</summary>
     public async Task<CandidateProfile> UpsertAsync(string userId, ProfileInput input, CancellationToken cancellationToken)
     {
         var now = DateTime.UtcNow;

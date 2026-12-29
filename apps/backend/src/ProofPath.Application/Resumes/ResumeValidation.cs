@@ -8,16 +8,19 @@ public static class ResumeValidation
     public static readonly string[] Themes = ["COLLABORATION", "CROSS_FUNCTIONAL_COLLABORATION", "COMMUNICATION",
         "STAKEHOLDER_COMMUNICATION", "OWNERSHIP", "LEADERSHIP", "INITIATIVE", "ADAPTABILITY", "PROBLEM_SOLVING", "MENTORING"];
     private static readonly string[] Contexts = ["SkillsSection", "ExperienceStatement", "ProjectStatement", "Education", "Certification", "Other"];
+    /// <summary>Throws unless the draft is within limits and every item quotes its source; machine drafts must also be verbatim.</summary>
     public static void Validate(ResumeDraft draft, DocumentText source, bool machine)
     {
         if (draft is null || draft.Facts is null || draft.Skills is null || draft.Behaviors is null ||
             draft.Facts.Length > 200 || draft.Skills.Length > 300 || draft.Behaviors.Length > 100) Fail();
         var blocks = source.Blocks.ToDictionary(block => block.Id, block => block.Text);
+        // Fails unless the quote appears in the referenced source block.
         void Ground(string id, string quote)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(quote) ||
                 !blocks.TryGetValue(id, out var text) || !text.Contains(quote, StringComparison.Ordinal)) Fail();
         }
+        // Fails when a required value is blank or a value is too long.
         void Text(string? value, bool required = false)
         {
             if (required && string.IsNullOrWhiteSpace(value) || value?.Length > 10000) Fail();
@@ -46,6 +49,7 @@ public static class ResumeValidation
             if (machine && !behavior.Quote.Contains(behavior.Statement, StringComparison.Ordinal)) Fail();
         }
     }
+    /// <summary>Throws the non-retryable invalid extraction failure.</summary>
     [System.Diagnostics.CodeAnalysis.DoesNotReturn]
     private static void Fail() => throw new AnalysisFailure("INVALID_EXTRACTION", false);
 }

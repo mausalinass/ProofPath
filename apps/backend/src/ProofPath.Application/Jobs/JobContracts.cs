@@ -43,25 +43,37 @@ public sealed class JobProblem(string code, int status = 400) : Exception(code)
 
 public interface IJobRequirementProvider
 {
+    /// <summary>Extracts requirement drafts from the description source using the skill catalog.</summary>
     Task<LlmJobResult> ExtractAsync(JobDescriptionSource source, IReadOnlyList<SkillOption> catalog, CancellationToken ct);
 }
 public interface IJobRequirementNormalizer
 {
+    /// <summary>Returns the available skills.</summary>
     Task<SkillOption[]> CatalogAsync(CancellationToken ct);
+    /// <summary>Returns the draft with its skill terms normalized.</summary>
     Task<JobRequirementDraftSet> NormalizeAsync(JobRequirementDraftSet draft, CancellationToken ct);
 }
 public interface IJobInputReader
 {
+    /// <summary>Returns the description and version of the candidate's job, or null when not found.</summary>
     Task<(string Description, int Version)?> GetInputAsync(Guid candidateProfileId, Guid jobId, CancellationToken ct);
 }
 public interface IJobWorkspace
 {
+    /// <summary>Creates a job for the user and queues its analysis.</summary>
     Task<JobCreateResult> CreateAsync(string userId, JobWrite input, CancellationToken ct);
+    /// <summary>Lists the user's jobs.</summary>
     Task<JobSummary[]> ListAsync(string userId, CancellationToken ct);
+    /// <summary>Returns one of the user's jobs, or null when not found.</summary>
     Task<JobSummary?> GetAsync(string userId, Guid id, CancellationToken ct);
+    /// <summary>Updates one of the user's jobs and returns it with its analysis job id.</summary>
     Task<JobCreateResult> UpdateAsync(string userId, Guid id, JobWrite input, CancellationToken ct);
+    /// <summary>Returns the requirement review of a user's job, or null when unavailable.</summary>
     Task<JobReview?> ReviewAsync(string userId, Guid id, CancellationToken ct);
+    /// <summary>Saves an edited requirement draft against the expected revision.</summary>
     Task<JobReview> SaveReviewAsync(string userId, Guid id, int revision, JobRequirementDraftSet draft, CancellationToken ct);
+    /// <summary>Confirms the reviewed requirements at the expected revision.</summary>
     Task ConfirmAsync(string userId, Guid id, int revision, CancellationToken ct);
+    /// <summary>Lists the selectable skills.</summary>
     Task<SkillOption[]> SkillsAsync(CancellationToken ct);
 }

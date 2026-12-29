@@ -8,6 +8,7 @@ public sealed class ResumeAnalysisHandler(IResumeInputReader inputs, IPrivateFil
     IDocumentTextExtractor extractor, ILlmProvider provider) : IAnalysisHandler
 {
     public AnalysisKind Kind => AnalysisKind.Resume;
+    /// <summary>Reads the resume file, extracts its text and returns a validated draft; unsupported behavioral statements are omitted with a warning.</summary>
     public async Task<AnalysisOutput> ProcessAsync(AnalysisLease lease, CancellationToken ct)
     {
         var input = await inputs.GetInputAsync(lease.CandidateProfileId, lease.ResourceId, ct)

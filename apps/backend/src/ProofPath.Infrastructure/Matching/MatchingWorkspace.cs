@@ -18,6 +18,7 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
         Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() }
     };
 
+    /// <summary>Scores an owned job's confirmed requirements against current candidate data and stores the result with its snapshots and recommendations.</summary>
     public async Task<MatchView> CalculateAsync(string userId, Guid jobId, CancellationToken ct)
     {
         var job = await OwnedJob(userId, jobId, ct) ?? throw new MatchingProblem("JOB_NOT_FOUND", 404);
@@ -81,6 +82,7 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
         return View(result, draft);
     }
 
+    /// <summary>Returns the owned job's newest match, or null; throws when the job is not found.</summary>
     public async Task<MatchView?> LatestAsync(string userId, Guid jobId, CancellationToken ct)
     {
         var job = await OwnedJob(userId, jobId, ct) ?? throw new MatchingProblem("JOB_NOT_FOUND", 404);
@@ -88,6 +90,7 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
             .OrderByDescending(item => item.CreatedAt).ThenByDescending(item => item.Id).FirstOrDefaultAsync(ct);
         return result is null ? null : View(result, Deserialize<MatchResultDraft>(result.ResultJson)!);
     }
+    /// <summary>Returns one match of an owned job, or null; throws when the job is not found.</summary>
     public async Task<MatchView?> GetAsync(string userId, Guid jobId, Guid matchId, CancellationToken ct)
     {
         var job = await OwnedJob(userId, jobId, ct) ?? throw new MatchingProblem("JOB_NOT_FOUND", 404);
@@ -95,6 +98,7 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
             item.JobId == jobId && item.CandidateProfileId == job.CandidateProfileId && item.Id == matchId, ct);
         return result is null ? null : View(result, Deserialize<MatchResultDraft>(result.ResultJson)!);
     }
+    /// <summary>Lists the owned job's matches, newest first; throws when the job is not found.</summary>
     public async Task<MatchSummary[]> ListAsync(string userId, Guid jobId, CancellationToken ct)
     {
         var job = await OwnedJob(userId, jobId, ct) ?? throw new MatchingProblem("JOB_NOT_FOUND", 404);
@@ -106,12 +110,14 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
             Enum.Parse<OverallMatchStatus>(item.OverallStatus), (double)item.EvaluationCoverage)).ToArray();
     }
 
+    /// <summary>Returns the job only when the user owns it.</summary>
     private async Task<Job?> OwnedJob(string userId, Guid jobId, CancellationToken ct) =>
         await (from job in database.Jobs.AsNoTracking()
                join profile in database.CandidateProfiles.AsNoTracking() on job.CandidateProfileId equals profile.Id
                where job.Id == jobId && profile.UserId == userId
                select job).SingleOrDefaultAsync(ct);
 
+    /// <summary>Builds the candidate's scoring snapshot from active resume extractions and non-quarantined evidence.</summary>
     private async Task<CandidateEvidenceSnapshot> CandidateSnapshot(Guid profileId, CancellationToken ct)
     {
         var activeExtractionIds = await (from extraction in database.ResumeExtractions.AsNoTracking()
@@ -131,7 +137,9 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
         var includedRepositories = await database.Repositories.AsNoTracking().Where(item => item.CandidateProfileId == profileId && item.IncludedForAnalysis).ToArrayAsync(ct);
         var completedRepositories = includedRepositories.Count(item => item.ScanStatus is RepositoryScanStatus.Completed or RepositoryScanStatus.CompletedLimited);
         var sourceCoverage = activeExtractionIds.Length > 0 ? 1d : includedRepositories.Length > 0 ? (double)completedRepositories / includedRepositories.Length : evidence.Length > 0 ? .6 : 0;
+        // Identifies the source an evidence item came from.
         string Source(EvidenceItem item) => item.ResumeExtractionId is not null ? $"resume:{item.ResumeExtractionId}" : item.RepositoryAnalysisId is not null ? $"repository:{item.RepositoryAnalysisId}" : item.ProjectId is not null ? $"project:{item.ProjectId}" : $"evidence:{item.Id}";
+        // Maps a candidate fact to its snapshot.
         CandidateFactSnapshot Fact(CandidateFact item, string kind) => new(item.Id, kind, item.Name, item.Organization, item.Detail, item.StartDateText, item.EndDateText, item.Status, item.Quote);
         var snapshotEvidence = evidence.Select(item => new CandidateEvidenceItemSnapshot(item.Id, item.SkillId, item.Strength,
             (double)item.ExtractionConfidence, item.Lifecycle, Source(item), item.EvidenceType, item.Quote,
@@ -143,12 +151,17 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
                 item.Id, item.ThemeKey, item.Statement, item.Basis, item.Strength, item.Quote)).ToArray(), revision);
     }
 
+    /// <summary>Maps a stored match to its view.</summary>
     private static MatchView View(MatchResult entity, MatchResultDraft result) => new(entity.Id, entity.JobId,
         entity.RequirementSetId, entity.ScoringVersionId, entity.CreatedAt, result);
+    /// <summary>Serializes with the matching JSON options.</summary>
     private static string Serialize<T>(T value) => JsonSerializer.Serialize(value, Json);
+    /// <summary>Deserializes with the matching JSON options.</summary>
     private static T? Deserialize<T>(string value) => JsonSerializer.Deserialize<T>(value, Json);
+    /// <summary>Lowercase SHA-256 hex of the values joined by newlines.</summary>
     private static string Hash(IEnumerable<string> values) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join("\n", values)))).ToLowerInvariant();
 
+    /// <summary>Builds up to five prioritized recommendations from the gaps, or one maintenance item when there are none.</summary>
     private static MatchRecommendation[] Recommendations(Guid matchResultId, MatchResultDraft result)
     {
         var now = DateTime.UtcNow;
@@ -178,6 +191,7 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
         }).ToArray();
     }
 
+    /// <summary>Suggested next action for a gap type.</summary>
     private static string Action(MatchGapDraft gap) => gap.Type switch
     {
         MatchGapType.SkillGap => $"Build or extend a focused project that uses {gap.Requirement}, then capture implementation and test evidence.",
@@ -190,11 +204,13 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
 
 internal static class MatchingSnapshotExtensions
 {
+    /// <summary>Text describing the parts of an item that affect its contribution, used in the snapshot revision.</summary>
     public static string ContributionKey(this CandidateEvidenceItemSnapshot item) => $"{item.EvidenceType}:{item.ExtractionConfidence:0.####}:{item.SourceReference}";
 }
 
 public static class MatchingRegistration
 {
+    /// <summary>Registers the matching services.</summary>
     public static IServiceCollection AddMatchingModule(this IServiceCollection services)
     {
         services.AddScoped<IMatchingWorkspace, MatchingWorkspace>();

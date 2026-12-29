@@ -21,12 +21,15 @@ public sealed partial class DocumentTextExtractor : IDocumentTextExtractor
     private static readonly XNamespace W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     private static readonly XNamespace StrictW = "http://purl.oclc.org/ooxml/wordprocessingml/main";
 
+    /// <summary>Matches PDF names that indicate active, embedded or encrypted content.</summary>
     [GeneratedRegex(@"/(?:JavaScript|JS|Launch|EmbeddedFile|EmbeddedFiles|Encrypt|RichMedia|XFA)(?=[\x00\t\n\f\r ()<>\[\]{}/%]|$)")]
     private static partial Regex RestrictedPdfNames();
 
+    /// <summary>Matches hex escapes in PDF names.</summary>
     [GeneratedRegex(@"#[0-9A-Fa-f]{2}")]
     private static partial Regex PdfNameEscapes();
 
+    /// <summary>Checks size, extension, declared type and container safety, and returns the content type; throws otherwise.</summary>
     public string Validate(byte[] content, string fileName, string contentType)
     {
         if (content.Length == 0) throw new ResumeProblem("EMPTY_FILE");
@@ -65,6 +68,7 @@ public sealed partial class DocumentTextExtractor : IDocumentTextExtractor
         { throw new ResumeProblem("INVALID_DOCX"); }
         return expected;
     }
+    /// <summary>Rejects oversized, unsafe or malformed DOCX archives.</summary>
     private static void ValidateArchive(ZipArchive zip)
     {
         if (zip.Entries.Count > 1000 || zip.Entries.Sum(entry => entry.Length) > 40 * 1024 * 1024 ||
@@ -93,6 +97,7 @@ public sealed partial class DocumentTextExtractor : IDocumentTextExtractor
                 throw new ResumeProblem("UNSAFE_DOCX_CONTAINER");
         }
     }
+    /// <summary>Loads an XML entry with DTDs and external resolution disabled.</summary>
     private static XDocument ReadXml(ZipArchiveEntry entry)
     {
         using var stream = entry.Open();
@@ -100,6 +105,7 @@ public sealed partial class DocumentTextExtractor : IDocumentTextExtractor
         { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 10 * 1024 * 1024 });
         return XDocument.Load(reader);
     }
+    /// <summary>Extracts bounded text blocks and warnings from a PDF or DOCX; failures become analysis failures.</summary>
     public DocumentText Extract(byte[] content, string contentType, CancellationToken ct)
     {
         try

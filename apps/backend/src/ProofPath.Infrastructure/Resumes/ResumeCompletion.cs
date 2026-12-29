@@ -8,6 +8,7 @@ namespace ProofPath.Infrastructure.Resumes;
 
 public sealed class ResumeCompletion(ProofPathDbContext database) : IAnalysisCompletion
 {
+    /// <summary>Stores the validated extraction of a resume analysis and marks it ready for review.</summary>
     public async Task SaveAsync(AnalysisLease lease, AnalysisOutput output, CancellationToken ct)
     {
         if (lease.Kind != AnalysisKind.Resume) return;

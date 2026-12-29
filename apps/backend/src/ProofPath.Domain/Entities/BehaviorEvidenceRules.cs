@@ -19,9 +19,11 @@ public static class BehaviorEvidenceRules
         ["PROBLEM_SOLVING"] = ("resolved|diagnosed|debugged|investigated|resolví|diagnostiqué|investigué", "problem-solving|problem solving|resolución de problemas"),
         ["MENTORING"] = ("mentored|coached|tutored|trained teammates|mentoré|capacité", "mentoring|mentorship|mentor|mentoría")
     };
+    /// <summary>Rates an explicit statement for a theme as "Moderate" (action of two or more words), "Weak" (claim only), or null when the theme is unknown or nothing matches.</summary>
     public static string? Strength(string themeKey, string statement)
     {
         if (!Rules.TryGetValue(themeKey, out var rule)) return null;
+        // Tests the statement against whole-word alternatives, ignoring case, with a regex timeout.
         bool Matches(string expression) => Regex.IsMatch(statement, @"\b(?:" + expression + @")\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(100));
         if (Matches(rule.Actions) && statement.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length >= 2) return "Moderate";
         return Matches(rule.Claims) ? "Weak" : null;

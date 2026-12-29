@@ -5,6 +5,7 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public static class GitHubModelConfiguration
 {
+    /// <summary>Maps the GitHub connection, repository and analysis entities.</summary>
     public static void ConfigureGitHub(this ModelBuilder builder)
     {
         builder.Entity<ConnectedAccount>(entity =>

@@ -8,6 +8,7 @@ namespace ProofPath.Infrastructure.Recommendations;
 
 public sealed class RecommendationWorkspace(ProofPathDbContext database) : IRecommendationWorkspace
 {
+    /// <summary>Returns tracking for an owned job, with a default "Saved" view when none is stored.</summary>
     public async Task<JobTrackingView> TrackingAsync(string userId, Guid jobId, CancellationToken ct)
     {
         await RequireJob(userId, jobId, ct);
@@ -17,6 +18,7 @@ public sealed class RecommendationWorkspace(ProofPathDbContext database) : IReco
             : View(tracking);
     }
 
+    /// <summary>Creates or updates tracking for an owned job; throws when notes are too long.</summary>
     public async Task<JobTrackingView> UpdateTrackingAsync(string userId, Guid jobId, JobTrackingUpdate update, CancellationToken ct)
     {
         await RequireJob(userId, jobId, ct);
@@ -36,6 +38,7 @@ public sealed class RecommendationWorkspace(ProofPathDbContext database) : IReco
         return View(tracking);
     }
 
+    /// <summary>Returns the recommendations of the owned job's latest match; empty when there is no match.</summary>
     public async Task<RecommendationView[]> RecommendationsAsync(string userId, Guid jobId, CancellationToken ct)
     {
         await RequireJob(userId, jobId, ct);
@@ -47,6 +50,7 @@ public sealed class RecommendationWorkspace(ProofPathDbContext database) : IReco
             .OrderBy(item => item.Rank).ThenBy(item => item.Id).ToArrayAsync(ct)).Select(View).ToArray();
     }
 
+    /// <summary>Sets the status of a recommendation belonging to an owned job; throws when not found.</summary>
     public async Task<RecommendationView> UpdateRecommendationAsync(string userId, Guid jobId,
         Guid recommendationId, RecommendationUpdate update, CancellationToken ct)
     {
@@ -62,6 +66,7 @@ public sealed class RecommendationWorkspace(ProofPathDbContext database) : IReco
         return View(recommendation);
     }
 
+    /// <summary>Returns an owned job's scores, newest first, with the change from the previous scored match.</summary>
     public async Task<ScoreHistoryPoint[]> ScoreHistoryAsync(string userId, Guid jobId, CancellationToken ct)
     {
         await RequireJob(userId, jobId, ct);
@@ -78,6 +83,7 @@ public sealed class RecommendationWorkspace(ProofPathDbContext database) : IReco
         }).Reverse().ToArray();
     }
 
+    /// <summary>Throws not found unless the user owns the job.</summary>
     private async Task RequireJob(string userId, Guid jobId, CancellationToken ct)
     {
         var owned = await (from job in database.Jobs.AsNoTracking()
@@ -87,8 +93,10 @@ public sealed class RecommendationWorkspace(ProofPathDbContext database) : IReco
         if (!owned) throw new RecommendationProblem("JOB_NOT_FOUND", 404);
     }
 
+    /// <summary>Maps tracking to its view.</summary>
     private static JobTrackingView View(JobTracking item) => new(item.JobId, item.Stage, item.Notes,
         item.NextActionAt, item.UpdatedAt);
+    /// <summary>Maps a recommendation to its view.</summary>
     private static RecommendationView View(MatchRecommendation item) => new(item.Id, item.MatchResultId,
         item.RequirementId, item.Rank, item.Kind, item.Title, item.Rationale, item.Action, item.Status,
         item.CreatedAt, item.UpdatedAt);
@@ -96,6 +104,7 @@ public sealed class RecommendationWorkspace(ProofPathDbContext database) : IReco
 
 public static class RecommendationRegistration
 {
+    /// <summary>Registers the recommendation services.</summary>
     public static IServiceCollection AddRecommendationModule(this IServiceCollection services)
     {
         services.AddScoped<IRecommendationWorkspace, RecommendationWorkspace>();

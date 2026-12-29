@@ -19,10 +19,12 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
     private readonly ILogger<GitHubAppProvider> log = logger ?? NullLogger<GitHubAppProvider>.Instance;
     private const int MaxTreeEntries = 5000, MaxFiles = 150, MaxFileBytes = 512 * 1024, MaxTotalBytes = 10 * 1024 * 1024;
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    /// <summary>Returns a required GitHub setting; throws not configured when missing or a placeholder.</summary>
     private string Setting(string key) => configuration[$"GitHub:{key}"] is { Length: > 0 } value
         && !string.IsNullOrWhiteSpace(value) && value != "REPLACE"
         ? value : throw new GitHubProblem("GITHUB_NOT_CONFIGURED", 503);
 
+    /// <summary>Returns the OAuth callback URL, requiring HTTPS except on loopback.</summary>
     private string CallbackUri()
     {
         var value = configuration["GitHub:CallbackUrl"]
@@ -32,6 +34,7 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
             throw new GitHubProblem("GITHUB_NOT_CONFIGURED", 503);
         return uri.AbsoluteUri;
     }
+    /// <summary>Returns the app private key from configuration or file; throws when unavailable.</summary>
     private string PrivateKey()
     {
         var direct = configuration["GitHub:PrivateKeyPem"];
@@ -40,8 +43,10 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) throw new GitHubProblem("GITHUB_NOT_CONFIGURED", 503);
         return File.ReadAllText(path);
     }
+    /// <inheritdoc />
     public Uri BuildInstallationUri(string state) => new($"https://github.com/apps/{Uri.EscapeDataString(Setting("AppSlug"))}/installations/new?state={Uri.EscapeDataString(state)}");
 
+    /// <inheritdoc />
     public Uri BuildAuthorizationUri(string state, string challenge)
     {
         _ = Setting("ClientSecret");
@@ -50,6 +55,7 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
             $"&state={Uri.EscapeDataString(state)}&code_challenge={Uri.EscapeDataString(challenge)}&code_challenge_method=S256");
     }
 
+    /// <summary>Exchanges the code and returns only the authenticated user's own active installation, or null when none exists and none was requested.</summary>
     public async Task<VerifiedGitHubInstallation?> VerifyInstallationAsync(string code, string verifier, long? installationId, CancellationToken ct)
     {
         using var exchange = new HttpRequestMessage(HttpMethod.Post, "https://github.com/login/oauth/access_token")
@@ -98,6 +104,7 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         throw new GitHubProblem("GITHUB_AUTHORIZATION_UNAVAILABLE", 502);
     }
 
+    /// <summary>Reads an authorization response, mapping failures to safe connection problems.</summary>
     private static async Task<T> ReadAuthorizationResponse<T>(HttpResponseMessage response, CancellationToken ct)
     {
         if (response.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden or HttpStatusCode.NotFound)
@@ -112,6 +119,7 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
             throw new GitHubProblem("GITHUB_AUTHORIZATION_UNAVAILABLE", 502);
         }
     }
+    /// <inheritdoc />
     public async Task<GitHubInstallationAccess> CreateInstallationAccessAsync(long installationId, IReadOnlyCollection<long> repositoryIds, CancellationToken ct)
     {
         string jwt;
@@ -128,6 +136,7 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         if (string.IsNullOrWhiteSpace(value.Token)) throw new AnalysisFailure("GITHUB_INVALID_RESPONSE", false);
         return new(value.Token, value.ExpiresAt);
     }
+    /// <summary>Lists up to 1000 repositories granted to the installation.</summary>
     public async Task<IReadOnlyList<GitHubRepositoryDescriptor>> ListRepositoriesAsync(long installationId, CancellationToken ct)
     {
         var access = await CreateInstallationAccessAsync(installationId, [], ct); var repositories = new List<GitHubRepositoryDescriptor>();
@@ -141,6 +150,7 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         }
         return repositories;
     }
+    /// <summary>Reads relevant files of the default branch within tree, count and size limits, reporting limits as warnings.</summary>
     public async Task<GitHubRepositorySnapshot> ReadSnapshotAsync(long installationId, long repositoryId, CancellationToken ct)
     {
         var access = await CreateInstallationAccessAsync(installationId, [repositoryId], ct);
@@ -176,17 +186,20 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         }
         return new(descriptor, revision, languages, files, entries.Length, tree.Truncated || tree.Tree.Count > MaxTreeEntries, candidates.Length, total, warnings);
     }
+    /// <summary>Deletes the installation on GitHub; an already missing one counts as success.</summary>
     public async Task RevokeInstallationAsync(long installationId, CancellationToken ct)
     {
         using var response = await http.SendAsync(Request(HttpMethod.Delete, $"https://api.github.com/app/installations/{installationId}", AppJwt()), ct);
         if (response.StatusCode != HttpStatusCode.NotFound && !response.IsSuccessStatusCode) throw new GitHubProblem("GITHUB_DISCONNECT_FAILED", 502);
     }
+    /// <summary>Sends an authenticated GET through the logged request path.</summary>
     private async Task<HttpResponseMessage> Get(string uri, string token, string operation, CancellationToken ct)
     {
         using var request = Request(HttpMethod.Get, uri, token);
         return await Send(request, operation, ct);
     }
 
+    /// <summary>Sends a request; on failure logs safe metadata only and throws a classified analysis failure.</summary>
     private async Task<HttpResponseMessage> Send(HttpRequestMessage request, string operation, CancellationToken ct)
     {
         var started = Stopwatch.GetTimestamp();
@@ -215,9 +228,11 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         }
     }
 
+    /// <summary>Returns the first value of a response header, or null.</summary>
     private static string? Header(HttpResponseMessage response, string name) =>
         response.Headers.TryGetValues(name, out var values) ? values.FirstOrDefault() : null;
 
+    /// <summary>Classifies a failed response into a code, retryability and earliest retry time.</summary>
     private static async Task<AnalysisFailure> ProviderFailure(HttpResponseMessage response, string operation,
         bool hasRequestBody, CancellationToken ct)
     {
@@ -257,6 +272,7 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         return new("GITHUB_REQUEST_REJECTED", false);
     }
 
+    /// <summary>Checks whether the start of the error body contains the marker.</summary>
     private static async Task<bool> HasProviderMessage(HttpResponseMessage response, string marker, CancellationToken ct)
     {
         try
@@ -269,11 +285,13 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         }
         catch (Exception error) when (error is IOException or HttpRequestException) { return false; }
     }
+    /// <summary>Builds a request with bearer token and GitHub headers.</summary>
     private static HttpRequestMessage Request(HttpMethod method, string uri, string token)
     {
         var request = new HttpRequestMessage(method, uri); request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         request.Headers.Accept.Add(new("application/vnd.github+json")); request.Headers.UserAgent.ParseAdd("ProofPath/1.0"); request.Headers.Add("X-GitHub-Api-Version", "2022-11-28"); return request;
     }
+    /// <summary>Creates a signed, short-lived GitHub App JWT.</summary>
     private string AppJwt()
     {
         var now = DateTimeOffset.UtcNow; var header = Base64Url(JsonSerializer.SerializeToUtf8Bytes(new { alg = "RS256", typ = "JWT" }));
@@ -281,12 +299,15 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
         var unsigned = $"{header}.{payload}"; using var rsa = RSA.Create(); rsa.ImportFromPem(PrivateKey());
         return $"{unsigned}.{Base64Url(rsa.SignData(Encoding.ASCII.GetBytes(unsigned), HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1))}";
     }
+    /// <summary>Base64url encoding without padding.</summary>
     private static string Base64Url(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+    /// <summary>Deserializes a response body; throws an invalid response failure otherwise.</summary>
     private static async Task<T> Read<T>(HttpResponseMessage response, CancellationToken ct)
     {
         try { return await response.Content.ReadFromJsonAsync<T>(Json, ct) ?? throw new AnalysisFailure("GITHUB_INVALID_RESPONSE", false); }
         catch (JsonException) { throw new AnalysisFailure("GITHUB_INVALID_RESPONSE", false); }
     }
+    /// <summary>Maps a repository payload; throws when identifying fields are missing.</summary>
     private static GitHubRepositoryDescriptor Map(RepositoryDto item)
     {
         if (item.Id <= 0 || string.IsNullOrWhiteSpace(item.Owner?.Login) ||
@@ -294,13 +315,16 @@ public sealed class GitHubAppProvider(HttpClient http, IConfiguration configurat
             throw new AnalysisFailure("GITHUB_INVALID_RESPONSE", false);
         return new(item.Id, item.Owner.Login, item.Name, item.FullName, item.Private, item.DefaultBranch ?? "", item.HtmlUrl);
     }
+    /// <summary>Tells whether the path is in a dependency, build or generated folder.</summary>
     private static bool Ignored(string path) => path.Replace('\\', '/').Split('/').Any(part => part is "node_modules" or "vendor" or "dist" or "build" or "bin" or "obj" or "coverage" or ".git" or "generated");
+    /// <summary>Tells whether a file is relevant for analysis.</summary>
     private static bool Valuable(string path)
     {
         var lower = path.ToLowerInvariant(); var name = Path.GetFileName(lower);
         return lower.StartsWith(".github/workflows/") || name is "dockerfile" or "compose.yml" or "compose.yaml" or "package.json" or "pyproject.toml" or "requirements.txt" or "pom.xml" or "build.gradle" || name.StartsWith("readme") ||
             lower.EndsWith(".csproj") || lower.EndsWith(".sln") || lower.EndsWith(".cs") || lower.EndsWith(".ts") || lower.EndsWith(".tsx") || lower.EndsWith(".js") || lower.EndsWith(".jsx") || lower.EndsWith(".py") || lower.EndsWith(".java") || lower.EndsWith(".sql") || lower.EndsWith(".json") || lower.EndsWith(".xml") || lower.EndsWith(".yml") || lower.EndsWith(".yaml");
     }
+    /// <summary>Fetch order of a file: manifests first, then workflows, readmes and the rest.</summary>
     private static int Priority(string path) { var lower = path.ToLowerInvariant(); var name = Path.GetFileName(lower); return name is "package.json" or "dockerfile" or "compose.yml" or "compose.yaml" || lower.EndsWith(".csproj") ? 0 : lower.StartsWith(".github/workflows/") ? 1 : name.StartsWith("readme") ? 2 : 3; }
     private sealed record AccountDto(long Id, string Login);
     private sealed record UserTokenDto([property: JsonPropertyName("access_token")] string? AccessToken, [property: JsonPropertyName("token_type")] string? TokenType);

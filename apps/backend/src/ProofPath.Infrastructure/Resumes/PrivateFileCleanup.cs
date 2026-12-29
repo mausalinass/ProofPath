@@ -8,6 +8,7 @@ namespace ProofPath.Infrastructure.Resumes;
 
 public sealed class PrivateFileCleanup(ProofPathDbContext database, IPrivateFileStore files) : IPrivateFileCleanup
 {
+    /// <summary>Deletes files of abandoned uploads and due pending deletions, backing off on failures.</summary>
     public async Task RunAsync(CancellationToken ct)
     {
         var cutoff = DateTime.UtcNow.AddMinutes(-10);

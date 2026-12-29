@@ -10,6 +10,7 @@ public sealed record MatchHistoryItem(Guid Id, Guid JobId, string? JobTitle, str
 
 public sealed class CandidateHistory(ProofPathDbContext database)
 {
+    /// <summary>Returns a page of the user's analyses, newest first, before the given position.</summary>
     public Task<AnalysisStatus[]> EvaluationsAsync(string userId, HistoryPosition? before, int count, CancellationToken ct)
     {
         var query = from evaluation in database.AnalysisJobs.AsNoTracking()
@@ -25,6 +26,7 @@ public sealed class CandidateHistory(ProofPathDbContext database)
             .ToArrayAsync(ct);
     }
 
+    /// <summary>Returns a page of the user's matches, newest first, before the given position.</summary>
     public Task<MatchHistoryItem[]> MatchesAsync(string userId, HistoryPosition? before, int count, CancellationToken ct)
     {
         var query = from match in database.MatchResults.AsNoTracking()

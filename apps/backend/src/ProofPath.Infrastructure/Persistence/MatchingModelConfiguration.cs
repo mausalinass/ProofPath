@@ -7,6 +7,7 @@ namespace ProofPath.Infrastructure.Persistence;
 
 public static class MatchingModelConfiguration
 {
+    /// <summary>Maps scoring versions and match records, and seeds the frozen V1 scoring version.</summary>
     public static void ConfigureMatching(this ModelBuilder builder)
     {
         builder.Entity<MatchingScoringVersion>(entity =>
