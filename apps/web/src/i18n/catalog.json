@@ -5858,5 +5858,21 @@
   "GitHub could not verify your authorization. Start again in a moment.": [
     "GitHub no pudo verificar tu autorización. Vuelve a intentarlo en un momento.",
     "GitHub could not verify your authorization. Start again in a moment."
+  ],
+  "If that account still needs verification, a new link has been sent.": [
+    "Si esa cuenta aún necesita verificación, enviamos un enlace nuevo.",
+    "If that account still needs verification, a new link has been sent."
+  ],
+  "Send the verification email again": [
+    "Reenviar el correo de verificación",
+    "Send the verification email again"
+  ],
+  "The requirements could not be extracted. Try again or edit the job description.": [
+    "No pudimos extraer los requisitos. Reintenta o edita la descripción de la oferta.",
+    "The requirements could not be extracted. Try again or edit the job description."
+  ],
+  "También retiramos el acceso a GitHub. Si GitHub no responde, quita la instalación desde la configuración de tu cuenta de GitHub.": [
+    "También retiramos el acceso a GitHub. Si GitHub no responde, quita la instalación desde la configuración de tu cuenta de GitHub.",
+    "We also remove the GitHub access. If GitHub does not respond, remove the installation from your GitHub account settings."
   ]
 }

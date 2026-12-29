@@ -3,8 +3,9 @@ import { BRAND_NAME } from '../brand'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { api } from '../api/client'
+import { api, ApiError } from '../api/client'
 import { ErrorNotice } from '../components/Feedback'
+import { ResendVerification } from '../components/ResendVerification'
 import { AuthScene } from '../components/AuthScene'
 import { navigate } from '../navigation'
 
@@ -75,6 +76,7 @@ export function AuthPage({ signup }: { signup: boolean }) {
           {signup && registeredEmail && !mutation.isPending && !mutation.isError ? (
             <div role="status">
               <p>{t('Check your email to verify the account before signing in.')}</p>
+              <ResendVerification email={registeredEmail} />
               <a href="/login">{t('Return to sign in')}</a>
             </div>
           ) : (
@@ -175,6 +177,9 @@ export function AuthPage({ signup }: { signup: boolean }) {
                 </label>
               )}
               {mutation.isError && <ErrorNotice message={mutation.error.message} />}
+              {!signup && mutation.error instanceof ApiError && mutation.error.status === 403 && (
+                <ResendVerification key={values.email} email={values.email} />
+              )}
               <button disabled={mutation.isPending}>
                 {mutation.isPending ? t('Please wait…') : signup ? t('Create account') : t('Sign in')}
               </button>

@@ -11,7 +11,7 @@ namespace ProofPath.Api.Tests;
 [Collection("PostgreSQL API")]
 public sealed class ApiContractTests(ApiFixture fixture)
 {
-    private static readonly string[] Auth = ["confirm-email", "forgot-password", "login", "register", "reset-password"];
+    private static readonly string[] Auth = ["confirm-email", "forgot-password", "resend-verification", "login", "register", "reset-password"];
 
     [Fact]
     public void RoutesAndAuthorizationAreUnchanged()

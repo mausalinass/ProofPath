@@ -82,6 +82,8 @@ export const api = {
   login: (email: string, password: string) => request<Session>('/api/v1/auth/login', 'POST', { email, password }),
   confirmEmail: (email: string, token: string) => request<void>('/api/v1/auth/confirm-email', 'POST', { email, token }),
   forgotPassword: (email: string) => request<{ message: string }>('/api/v1/auth/forgot-password', 'POST', { email }),
+  resendVerification: (email: string) =>
+    request<{ message: string }>('/api/v1/auth/resend-verification', 'POST', { email }),
   resetPassword: (email: string, token: string, password: string) =>
     request<void>('/api/v1/auth/reset-password', 'POST', { email, token, password }),
   logout: () => request<void>('/api/v1/auth/logout', 'POST', {}),

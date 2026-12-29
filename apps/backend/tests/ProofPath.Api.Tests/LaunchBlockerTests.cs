@@ -42,6 +42,47 @@ public sealed class LaunchBlockerTests(ApiFixture fixture)
                 ? Task.FromException(new GitHubProblem("GITHUB_DISCONNECT_FAILED", 502)) : throw new NotSupportedException(method.Name);
     }
 
+    [Fact]
+    public async Task AFailedVerificationEmailLeavesARecoverableAccount()
+    {
+        var sender = new Sender { Fail = true };
+        await using var app = fixture.Factory.WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
+                { ["Frontend:PublicUrl"] = "https://synthetic.example" }));
+            builder.ConfigureTestServices(services =>
+            {
+                services.RemoveAll<IAccountEmailSender>(); services.AddSingleton<IAccountEmailSender>(sender);
+                services.PostConfigure<Microsoft.AspNetCore.Identity.IdentityOptions>(options => options.SignIn.RequireConfirmedEmail = true);
+            });
+        });
+        using var client = app.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        var email = $"{Guid.NewGuid():N}@example.test";
+        using var registered = await Send(client, HttpMethod.Post, "/api/v1/auth/register", new { email, password = Password, firstName = "Ada" });
+        Assert.Equal(HttpStatusCode.Created, registered.StatusCode);
+        Assert.True((await registered.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("requiresEmailConfirmation").GetBoolean());
+        Assert.Equal(HttpStatusCode.Forbidden, (await Send(client, HttpMethod.Post, "/api/v1/auth/login", new { email, password = Password })).StatusCode);
+
+        sender.Fail = false;
+        var replies = new List<string>();
+        foreach (var (address, prefix) in new[] { (email, "/api/v1/auth"), ($"{Guid.NewGuid():N}@example.test", "/api/auth") })
+        {
+            using var response = await Send(client, HttpMethod.Post, prefix + "/resend-verification", new { email = address });
+            Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+            replies.Add(await response.Content.ReadAsStringAsync());
+        }
+        Assert.Equal(replies[0], replies[1]);
+
+        var sent = Assert.Single(sender.Sent); Assert.Equal(email, sent.Email);
+        var link = new Uri(sent.Link); Assert.Equal("https://synthetic.example/verify-email", link.GetLeftPart(UriPartial.Path));
+        var token = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(link.Query)["token"].ToString();
+        Assert.Equal(HttpStatusCode.NoContent, (await Send(client, HttpMethod.Post, "/api/v1/auth/confirm-email", new { email, token })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await Send(client, HttpMethod.Post, "/api/v1/auth/login", new { email, password = Password })).StatusCode);
+        // A verified account receives no further links.
+        await Send(client, HttpMethod.Post, "/api/v1/auth/resend-verification", new { email });
+        Assert.Single(sender.Sent);
+    }
+
     [Theory]
     [InlineData("[]")]
     [InlineData("\"text\"")]
