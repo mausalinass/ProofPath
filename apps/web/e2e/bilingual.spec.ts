@@ -11,7 +11,7 @@ test('Spanish default, persistent English settings and unchanged user content wi
  await page.waitForURL('**/sources')
  await page.goto('/profile');await page.getByLabel('Titular profesional').fill('Backend Engineer — Python')
  await page.getByRole('button',{name:'Guardar perfil',exact:true}).click()
- await expect(page.getByRole('status')).toContainText('Perfil guardado')
+ await expect(page.getByRole('status').filter({hasText:'Perfil guardado'})).toBeVisible()
  await page.goto('/settings');await page.getByLabel('Idioma',{exact:true}).selectOption('en')
  await expect(page.locator('html')).toHaveAttribute('lang','en')
  await expect(page.getByRole('heading',{name:'Preferences',exact:true})).toBeVisible()
