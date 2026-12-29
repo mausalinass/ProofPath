@@ -396,12 +396,6 @@
     "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
   },
   {
-    "path": "apps/backend/src/ProofPath.Api/Endpoints/CandidateEndpoints.cs",
-    "hash": "5f0f0643dffe3b5bf21e930ca0cab7eb219469add6ffdb1e74668c352cb4891e",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
     "path": "apps/backend/src/ProofPath.Api/Endpoints/GitHubEndpoints.cs",
     "hash": "6b829e3985db3010fca899b0f503855876fc1f8ca16cfc037b58bc5d64ed7ca9",
     "count": 1,
@@ -8076,12 +8070,6 @@
     "reason": "Synthetic GitHub fixture identifier preserved while adapting the real-backend browser selectors"
   },
   {
-    "path": "apps/backend/src/ProofPath.Api/Production/ProductionConfiguration.cs",
-    "hash": "e19443b2411b44c50dd902a051400106deff6b7abd6d8f0319447e6fbcd1a2a3",
-    "count": 1,
-    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
-  },
-  {
     "path": "apps/backend/src/ProofPath.Api/Production/SyntheticStagingAccounts.cs",
     "hash": "785ac6eccf48320c82da54ced289fcfc2245a4b0ee73c213f522d95d935e9f9d",
     "count": 1,
@@ -8112,12 +8100,6 @@
     "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
   },
   {
-    "path": "apps/backend/src/ProofPath.Worker/Program.cs",
-    "hash": "01bbd32118799481d6d3a35c80aff84caa7044d351c4354ab819857e779d823e",
-    "count": 1,
-    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
-  },
-  {
     "path": "apps/backend/src/ProofPath.Infrastructure/Files/SupabasePrivateFileStore.cs",
     "hash": "62f98e8563e1c3d1fe4c54dc951527bdbb6e92d81b5b1544536a2fce5bfe9962",
     "count": 1,
@@ -8132,12 +8114,6 @@
   {
     "path": "apps/backend/src/ProofPath.Infrastructure/Identity/ResendAccountEmailSender.cs",
     "hash": "9308b41bea6064f5af9b172fa2f92ea0d8ba2b2906114d72f292bc9f75c07226",
-    "count": 1,
-    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Infrastructure/PortableStagingProfile.cs",
-    "hash": "301e9825ce8c24d53ae3d79723c9d6ac2f114f0c166b408008292eb43e779c65",
     "count": 1,
     "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
   },
@@ -8264,12 +8240,6 @@
   {
     "path": "apps/backend/src/ProofPath.Api/Production/SyntheticStagingAccounts.cs",
     "hash": "c6a8106b976df6c65b4ac7d18258b8571d905bed5c146b3717831b08ceb82d10",
-    "count": 1,
-    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "8256f828c5bd07c7b487840a0cb6ffd5ea5dd797e12eebb57053f83a883a632c",
     "count": 1,
     "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
   },
@@ -8670,12 +8640,6 @@
     "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
   },
   {
-    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
-    "hash": "0e627bdaec7833d546f7f7a52761918649915a105250de580b05927dc142ae98",
-    "count": 2,
-    "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
-  },
-  {
     "path": "apps/backend/src/ProofPath.Api/Endpoints/EndpointSupport.cs",
     "hash": "6b713f6b9f488cb6b9876532ee58cd0f2b40fa53dbe43689d98c2a47865417d7",
     "count": 1,
@@ -8836,5 +8800,113 @@
     "hash": "934e8460b6b867dfcff68a1e2eafe5160956061bc2a9d5682ede5fcfb52d3c8e",
     "count": 1,
     "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/PortableHostingProfile.cs",
+    "hash": "301e9825ce8c24d53ae3d79723c9d6ac2f114f0c166b408008292eb43e779c65",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "6b829e3985db3010fca899b0f503855876fc1f8ca16cfc037b58bc5d64ed7ca9",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "74a18c68b31a355e16fc37bc3388e928d1851487f38b36d667305c1f35f7b928",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "03ba5432732739657993ea08ad4e4c28b6df963c2d9507f42ae05c2662dd88a8",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "92af108464a75280213147e33634f17a49053a741b092cf729be4fb12634e67a",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "8f4c1b2c759b2597248078208851022c898b272268bc62553ccccab98ccedac2",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "e16dec261afff11f32989fe48f64bb168e0039aebfe5e131960d9ffee3052950",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "565c37ca92686e8d5d00a51370466d55821fe0c5e5d762c5e037aa298cbdf313",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "dccb50f356b13e7fbf9b7c423066d76941577966697fed988030a049a038932a",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "c6a8106b976df6c65b4ac7d18258b8571d905bed5c146b3717831b08ceb82d10",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/LaunchBlockerTests.cs",
+    "hash": "93d28a4fd644b48d9db16e110e9192e8193f414dc8c0cb08598eae04fb75cf8f",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Endpoints/CandidateEndpoints.cs",
+    "hash": "bc4b2bc8e1625cf4dcf1978066f66249341561c8aeb56353dac17f3f442c560b",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Production/ProductionConfiguration.cs",
+    "hash": "595dfc0d5206d8a76e86da1299e99f300b5e5a5e0ad2dd61fa6549406bf29102",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Program.cs",
+    "hash": "acde45dbd0d39f031175c58e397d91d77e2824226b2431919182e5adf0ec033f",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Worker/Program.cs",
+    "hash": "fa3329ec5eefbe53e494fdf75023d98dbeabb45660312e7f694933919142f6b9",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "26a39e499057760f4139b7b3a1216dc74d9c17b23f28258bfe8e0f864bb024f9",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/WorkerFailureTests.cs",
+    "hash": "b3dca4b5c61fdb8d42c8b0fa877f7c439b09769201adfa1bfad7f109a5f3ba95",
+    "count": 1,
+    "reason": "Existing assembly namespace or type path in reviewed code moved or added by the launch fixes; not user-visible branding."
   }
 ]

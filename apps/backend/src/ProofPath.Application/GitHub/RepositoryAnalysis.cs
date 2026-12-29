@@ -125,13 +125,14 @@ public sealed class DeterministicRepositoryAnalyzer
     }
     /// <summary>Ranks evidence types so the strongest one represents a technology.</summary>
     private static int Rank(string type) => type switch { "Implementation" => 5, "Testing" => 5, "Workflow" => 5, "Deployment" => 5, "Configuration" => 4, "Presence" => 2, _ => 1 };
-    /// <summary>Collects dependency names from a package manifest; returns false for invalid JSON.</summary>
+    /// <summary>Collects dependency names from a package manifest; returns false when it is not a JSON object.</summary>
     private static bool TryDependencies(string content, out HashSet<string> dependencies)
     {
         dependencies = new(StringComparer.OrdinalIgnoreCase);
         try
         {
             using var json = JsonDocument.Parse(content);
+            if (json.RootElement.ValueKind != JsonValueKind.Object) return false;
             foreach (var name in new[] { "dependencies", "devDependencies", "peerDependencies" })
                 if (json.RootElement.TryGetProperty(name, out var group) && group.ValueKind == JsonValueKind.Object)
                     foreach (var item in group.EnumerateObject()) dependencies.Add(item.Name);
