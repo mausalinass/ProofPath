@@ -30,16 +30,20 @@ export function JobDetail({ job, refresh }: { job: JobSummary; refresh: () => vo
     sourceUrl: job.sourceUrl,
     descriptionVersion: job.descriptionVersion,
   })
+  const analyzing = job.status === 'Processing' || job.status === 'Failed'
   const status = useQuery({
     queryKey: ['job-analysis', job.analysisJobId],
     queryFn: () => jobs.status(job.analysisJobId!),
-    enabled: Boolean(job.analysisJobId) && job.status === 'Processing',
+    enabled: Boolean(job.analysisJobId) && analyzing,
     refetchInterval: (query) => (terminal.includes(query.state.data?.state ?? '') ? false : 1500),
   })
   const update = useMutation({ mutationFn: () => jobs.update(job.id, cleaned(input)), onSuccess: refresh })
   const retry = useMutation({
     mutationFn: () => jobs.retry(job.analysisJobId!),
-    onSuccess: () => void status.refetch(),
+    onSuccess: async () => {
+      await status.refetch()
+      refresh()
+    },
   })
   useEffect(() => {
     if (status.data && terminal.includes(status.data.state)) refresh()
@@ -72,9 +76,13 @@ export function JobDetail({ job, refresh }: { job: JobSummary; refresh: () => vo
           </details>
         </>
       )}
-      {job.status === 'Processing' && (
+      {analyzing && (
         <section className="notice" role="status">
-          <strong>{t('Requirement extraction is running.')}</strong>
+          <strong>
+            {job.status === 'Failed'
+              ? t('The requirements could not be extracted. Try again or edit the job description.')
+              : t('Requirement extraction is running.')}
+          </strong>
           <p>
             {status.data
               ? t('Worker state: {state}', { state: t(status.data.state) }) +
@@ -82,6 +90,7 @@ export function JobDetail({ job, refresh }: { job: JobSummary; refresh: () => vo
               : t('Waiting for the worker…')}
           </p>
           {status.isError && <ErrorNotice message={status.error.message} retry={() => void status.refetch()} />}
+          {retry.isError && <ErrorNotice message={retry.error.message} />}
           {status.data?.state === 'Failed' && status.data.retryable && (
             <button onClick={() => retry.mutate()} disabled={retry.isPending}>
               {t('Retry extraction')}

@@ -87,9 +87,12 @@ public sealed class JobWorkspace(ProofPathDbContext database, IAnalysisQueue que
             CreatedAt = now,
             UpdatedAt = now
         };
+        // One transaction: a job must never be saved without its analysis.
+        await using var transaction = await database.Database.BeginTransactionAsync(ct);
         database.Jobs.Add(job); await database.SaveChangesAsync(ct);
         job.AnalysisJobId = await queue.EnqueueAsync(userId, AnalysisKind.JobDescription, job.Id, "job-description-v1", ct);
-        await database.SaveChangesAsync(ct); return new(View(job, null), job.AnalysisJobId.Value);
+        await database.SaveChangesAsync(ct); await transaction.CommitAsync(ct);
+        return new(View(job, null, false), job.AnalysisJobId.Value);
     }
     /// <summary>Updates an owned job; a changed description invalidates its requirements and queues a new analysis.</summary>
     public async Task<JobCreateResult> UpdateAsync(string userId, Guid id, JobWrite input, CancellationToken ct)
@@ -98,6 +101,7 @@ public sealed class JobWorkspace(ProofPathDbContext database, IAnalysisQueue que
         if (input.ExpectedDescriptionVersion != job.DescriptionVersion) throw new JobProblem("JOB_VERSION_CONFLICT", 409);
         var clean = Validate(input); var descriptionChanged = !string.Equals(job.Description, clean.Description, StringComparison.Ordinal);
         job.Company = clean.Company; job.Title = clean.Title; job.SourceUrl = clean.SourceUrl; job.UpdatedAt = DateTime.UtcNow;
+        await using var transaction = await database.Database.BeginTransactionAsync(ct);
         if (descriptionChanged)
         {
             job.Description = clean.Description; job.DescriptionVersion++; job.Status = JobStatus.Processing;
@@ -112,18 +116,21 @@ public sealed class JobWorkspace(ProofPathDbContext database, IAnalysisQueue que
             job.AnalysisJobId = await queue.EnqueueAsync(userId, AnalysisKind.JobDescription, job.Id, $"job-description-v{job.DescriptionVersion}", ct);
             await database.SaveChangesAsync(ct);
         }
-        return new(View(job, await ActiveVersion(job.Id, ct)), job.AnalysisJobId ?? Guid.Empty);
+        await transaction.CommitAsync(ct);
+        return new(View(job, await ActiveVersion(job.Id, ct), await AnalysisStopped(job, ct)), job.AnalysisJobId ?? Guid.Empty);
     }
     /// <inheritdoc />
     public Task<JobSummary[]> ListAsync(string userId, CancellationToken ct) => Owned(userId).AsNoTracking().OrderByDescending(item => item.UpdatedAt)
         .Select(item => new JobSummary(item.Id, item.Company, item.Title, item.Description, item.SourceUrl, item.DescriptionVersion,
-            item.Status.ToString(), item.AnalysisJobId, item.CreatedAt, item.UpdatedAt,
+            item.Status == JobStatus.Processing && database.AnalysisJobs.Any(analysis => analysis.Id == item.AnalysisJobId &&
+                (analysis.State == AnalysisState.Failed || analysis.State == AnalysisState.Cancelled))
+                ? nameof(JobStatus.Failed) : item.Status.ToString(), item.AnalysisJobId, item.CreatedAt, item.UpdatedAt,
             database.RequirementSets.Where(set => set.JobId == item.Id && set.Active).Select(set => (int?)set.Version).SingleOrDefault())).ToArrayAsync(ct);
     /// <inheritdoc />
     public async Task<JobSummary?> GetAsync(string userId, Guid id, CancellationToken ct)
     {
         var job = await Owned(userId).AsNoTracking().SingleOrDefaultAsync(item => item.Id == id, ct);
-        return job is null ? null : View(job, await ActiveVersion(id, ct));
+        return job is null ? null : View(job, await ActiveVersion(id, ct), await AnalysisStopped(job, ct));
     }
     /// <inheritdoc />
     public async Task<(string Description, int Version)?> GetInputAsync(Guid candidateProfileId, Guid jobId, CancellationToken ct) =>
@@ -216,9 +223,13 @@ public sealed class JobWorkspace(ProofPathDbContext database, IAnalysisQueue que
     /// <summary>Maps an extraction to its review view.</summary>
     private static JobReview Review(JobRequirementExtraction extraction) => new(extraction.JobId, extraction.DescriptionVersion, extraction.Revision,
         ResumeJson.Read<JobAnalysisResult>(extraction.MachineJson), ResumeJson.Read<JobRequirementDraftSet>(extraction.DraftJson), extraction.Outdated, extraction.ConfirmedAt);
-    /// <summary>Maps a job to its summary.</summary>
-    private static JobSummary View(Job job, int? version) => new(job.Id, job.Company, job.Title, job.Description, job.SourceUrl,
-        job.DescriptionVersion, job.Status.ToString(), job.AnalysisJobId, job.CreatedAt, job.UpdatedAt, version);
+    /// <summary>Tells whether a job still waiting for requirements has an analysis that failed or was cancelled.</summary>
+    private async Task<bool> AnalysisStopped(Job job, CancellationToken ct) => job.Status == JobStatus.Processing &&
+        await database.AnalysisJobs.AnyAsync(analysis => analysis.Id == job.AnalysisJobId &&
+            (analysis.State == AnalysisState.Failed || analysis.State == AnalysisState.Cancelled), ct);
+    /// <summary>Maps a job to its summary, reporting it as failed when its analysis stopped.</summary>
+    private static JobSummary View(Job job, int? version, bool analysisStopped) => new(job.Id, job.Company, job.Title, job.Description, job.SourceUrl,
+        job.DescriptionVersion, analysisStopped ? nameof(JobStatus.Failed) : job.Status.ToString(), job.AnalysisJobId, job.CreatedAt, job.UpdatedAt, version);
     /// <summary>Trims and validates job input; throws when the description length, a field or the URL is invalid.</summary>
     private static JobWrite Validate(JobWrite input)
     {

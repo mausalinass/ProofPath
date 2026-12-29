@@ -97,6 +97,41 @@ describe('job intelligence', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Provider unavailable')
     expect(screen.getByLabelText(/Job description/)).toHaveValue(description)
   })
+  it('stops polling a failed job and lets the user retry it', async () => {
+    const job = {
+      id: 'job-1',
+      company: 'Acme',
+      title: 'Engineer',
+      description: 'A'.repeat(120),
+      sourceUrl: null,
+      descriptionVersion: 1,
+      analysisJobId: 'analysis-1',
+      createdAt: '2026-09-30T00:00:00Z',
+      updatedAt: '2026-09-30T00:00:00Z',
+      activeRequirementVersion: null,
+    }
+    vi.mocked(jobs.list).mockResolvedValue([{ ...job, status: 'Failed' }] as never)
+    vi.mocked(jobs.status).mockResolvedValue({
+      state: 'Failed',
+      errorCode: 'PROVIDER_UNAVAILABLE',
+      retryable: true,
+    } as never)
+    vi.mocked(jobs.retry).mockResolvedValue(undefined as never)
+    window.history.replaceState({}, '', '/jobs?job=job-1')
+    mount(<JobsPage />)
+    expect(await screen.findByText(/The requirements could not be extracted/)).toBeVisible()
+    expect(screen.queryByText('Requirement extraction is running.')).not.toBeInTheDocument()
+    const retry = await screen.findByRole('button', { name: 'Retry extraction' })
+    const calls = vi.mocked(jobs.list).mock.calls.length
+    await new Promise((resolve) => setTimeout(resolve, 2100))
+    expect(jobs.list).toHaveBeenCalledTimes(calls)
+    vi.mocked(jobs.list).mockResolvedValue([{ ...job, status: 'Processing' }] as never)
+    vi.mocked(jobs.status).mockResolvedValue({ state: 'Pending', errorCode: null, retryable: false } as never)
+    await userEvent.setup().click(retry)
+    expect(await screen.findByText('Requirement extraction is running.')).toBeVisible()
+    expect(jobs.retry).toHaveBeenCalledWith('analysis-1')
+    window.history.replaceState({}, '', '/')
+  })
   it('shows unresolved alternatives and requires review before confirmation', async () => {
     mount(<ReviewEditor review={review} />)
     expect(await screen.findByText('Unresolved · not evaluated')).toBeInTheDocument()

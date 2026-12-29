@@ -83,6 +83,30 @@ public sealed class LaunchBlockerTests(ApiFixture fixture)
         Assert.Single(sender.Sent);
     }
 
+    [Fact]
+    public async Task AFailedAnalysisIsReportedAndCanBeRetried()
+    {
+        var (client, _) = await SignedIn(fixture.Factory);
+        using var owner = client;
+        await using var scope = fixture.Factory.Services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<ProofPathDbContext>().AnalysisJobs.ExecuteDeleteAsync();
+        var queue = scope.ServiceProvider.GetRequiredService<IAnalysisQueue>();
+        using var created = await Send(owner, HttpMethod.Post, "/api/v1/jobs", new { title = "Engineer", description = new string('x', 200) });
+        var body = await created.Content.ReadFromJsonAsync<JsonElement>();
+        var id = body.GetProperty("job").GetProperty("id").GetGuid(); var analysis = body.GetProperty("analysisJobId").GetGuid();
+        Assert.Equal("Processing", body.GetProperty("job").GetProperty("status").GetString());
+
+        await scope.ServiceProvider.GetRequiredService<ProofPathDbContext>().AnalysisJobs.Where(item => item.Id == analysis)
+            .ExecuteUpdateAsync(set => set.SetProperty(item => item.Attempts, 2));
+        Assert.True(await queue.FailAsync((await queue.ClaimAsync(default))!, "PROVIDER_CONFIGURATION_ERROR", true, default));
+        Assert.Equal(("Failed", "Failed"), await Status(owner, id));
+
+        Assert.Equal(HttpStatusCode.Accepted, (await Send(owner, HttpMethod.Post, $"/api/v1/analysis-jobs/{analysis}/retry", new { })).StatusCode);
+        Assert.Equal(("Processing", "Processing"), await Status(owner, id));
+        Assert.Equal(HttpStatusCode.NoContent, (await Send(owner, HttpMethod.Post, $"/api/v1/analysis-jobs/{analysis}/cancel", new { })).StatusCode);
+        Assert.Equal(("Failed", "Failed"), await Status(owner, id));
+    }
+
     [Theory]
     [InlineData("[]")]
     [InlineData("\"text\"")]

@@ -23,6 +23,8 @@ public sealed class OpenAiErrorContractTests
     [InlineData(429, "", "PROVIDER_UNAVAILABLE", true)]
     [InlineData(503, "", "PROVIDER_UNAVAILABLE", true)]
     [InlineData(400, "", "PROVIDER_REQUEST_REJECTED", false)]
+    [InlineData(401, "", "PROVIDER_CONFIGURATION_ERROR", true)]
+    [InlineData(403, "", "PROVIDER_CONFIGURATION_ERROR", true)]
     [InlineData(200, "not json", "INVALID_{0}EXTRACTION", false)]
     [InlineData(200, "{}", "INVALID_{0}EXTRACTION", false)]
     [InlineData(200, """{"status":"incomplete"}""", "EXTRACTION_INCOMPLETE", false)]

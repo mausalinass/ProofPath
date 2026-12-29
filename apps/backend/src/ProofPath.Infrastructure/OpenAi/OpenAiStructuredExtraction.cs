@@ -66,13 +66,14 @@ internal static class OpenAiStructuredExtraction
         { throw new AnalysisFailure(extraction.InvalidOutputCode, false); }
     }
 
-    /// <summary>Classifies an error status; only rate limits and server errors are retryable and count against the circuit.</summary>
+    /// <summary>Classifies an error status; only rate limits and server errors count against the circuit.</summary>
     private static AnalysisFailure Rejected(HttpStatusCode status, ProviderCircuit circuit)
     {
-        var retryable = status == HttpStatusCode.TooManyRequests || (int)status >= 500;
-        if (retryable) circuit.Failure();
-        return new AnalysisFailure(status is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden
-            ? "PROVIDER_CONFIGURATION_ERROR" : retryable ? "PROVIDER_UNAVAILABLE" : "PROVIDER_REQUEST_REJECTED", retryable);
+        // Retryable so that users can continue once the credential is fixed; the queue still stops after three attempts.
+        if (status is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden) return new AnalysisFailure("PROVIDER_CONFIGURATION_ERROR", true);
+        if (status != HttpStatusCode.TooManyRequests && (int)status < 500) return new AnalysisFailure("PROVIDER_REQUEST_REJECTED", false);
+        circuit.Failure();
+        return new AnalysisFailure("PROVIDER_UNAVAILABLE", true);
     }
 
     /// <summary>Reads the response body, refusing anything over the size limit.</summary>
