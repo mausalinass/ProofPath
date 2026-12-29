@@ -56,10 +56,12 @@ def safe_failure(error):
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        """Refuse to follow any HTTP redirect."""
         return None
 
 
 def private_write(path, data):
+    """Create a new owner-only file, never overwriting an existing one."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with path.open('xb') as stream:
@@ -68,11 +70,13 @@ def private_write(path, data):
 
 
 def run(args, **kwargs):
+    """Run a command, raising on failure, and return its standard output."""
     return subprocess.run(args, check=True, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, **kwargs).stdout
 
 
 def read_only_source(client, sql):
+    """Run SQL against the source inside a read-only transaction."""
     # Poolers can ignore startup PGOPTIONS. Enforce protection in the SQL
     # transaction itself; psql stops before COMMIT if any statement fails.
     statement = 'BEGIN READ ONLY; SET LOCAL statement_timeout=120000;\n' + sql + '\nCOMMIT;'
@@ -81,11 +85,13 @@ def read_only_source(client, sql):
 
 
 def digest(path):
+    """Return the SHA-256 hex digest of a file."""
     with Path(path).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def crypt(mode, source, target, key):
+    """Seal or open an archive with AES-256-GCM into a new file."""
     source, target, key = map(lambda p: Path(p).resolve(), (source, target, key))
     if target.exists() or source.stat().st_size > MAX_BYTES or key.stat().st_size != 32:
         raise ValueError('Invalid archive destination or size')
@@ -117,6 +123,7 @@ fs.writeFileSync(dst,output,{flag:'wx',mode:0o600});key.fill(0);
 
 
 def extract_verified(archive, target, key):
+    """Decrypt and extract an archive into a new folder, verifying every file, and return its inventory."""
     target = Path(target)
     if target.exists():
         raise ValueError('Never overwrite a restoration')
@@ -155,6 +162,7 @@ def transition(state, healthy, now):
 
 class Operations:
     def __init__(self):
+        """Load staging settings, refusing anything but the reviewed synthetic environment."""
         self.repo = Path(__file__).resolve().parent.parent
         self.root = Path.home() / '.local/share/progress-staging'
         self.runtime = self.root / 'runtime'
@@ -171,6 +179,7 @@ class Operations:
         self.host = os.environ['CODESPACE_NAME'] + '-8080.app.github.dev'
 
     def compose(self, *args):
+        """Run a Docker Compose command for the staging stack."""
         env = dict(os.environ, PROGRESS_RUNTIME_DIR=str(self.runtime), PROGRESS_PROCESSING_ENABLED='true')
         command = ['docker', 'compose', '-f', str(self.repo / 'infra/codespaces/compose.yml')]
         protected_keys = self.root / 'key-protection/compose-key-protection.json'
@@ -179,6 +188,7 @@ class Operations:
         return run(command + list(args), env=env)
 
     def ready(self):
+        """Report whether the gateway and all staging containers are healthy."""
         try:
             c = http.client.HTTPConnection('127.0.0.1', 8080, timeout=10)
             c.request('GET', '/health/ready', headers={'Host': self.host})
@@ -196,6 +206,7 @@ class Operations:
             return False
 
     def monitor(self):
+        """Check readiness once, journal incident changes and return the health result."""
         path = self.ops / 'monitor-state.json'
         state = json.loads(path.read_text()) if path.exists() else {}
         healthy = self.ready()
@@ -213,6 +224,7 @@ class Operations:
         return healthy
 
     def alert_check(self):
+        """Rehearse a web outage and verify detection, recovery and deduplication."""
         if not self.ready():
             raise ValueError('Start from healthy staging')
         web = self.compose('ps', '-q', 'web').decode().strip()
@@ -246,6 +258,7 @@ class Operations:
             self.ops = original_ops
 
     def storage(self, folder):
+        """Download the private resume objects into a folder and return their digests."""
         objects = folder / 'objects'
         objects.mkdir(mode=0o700)
         files, offset, total = {}, 0, 0
@@ -283,6 +296,7 @@ class Operations:
         return files
 
     def seal(self, folder, inventory):
+        """Encrypt a backup folder and verify it restores to the same inventory."""
         private_write(folder / 'inventory.json', json.dumps(inventory, sort_keys=True).encode())
         plaintext = folder.parent / (folder.name + '.tar')
         with tarfile.open(plaintext, 'x') as bundle:
@@ -301,6 +315,7 @@ class Operations:
         return archive, key, restored
 
     def storage_backup(self):
+        """Create a verified encrypted backup of stored files only."""
         folder = self.ops / ('storage-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + secrets.token_hex(3))
         folder.mkdir(mode=0o700)
         files = self.storage(folder)
@@ -335,6 +350,7 @@ class Operations:
                   '-v', str(folder) + ':/private', 'postgres:18-alpine']
 
         def source(sql):
+            """Run read-only SQL against the source database."""
             return read_only_source(client, sql)
 
         stopped = False
@@ -389,6 +405,7 @@ class Operations:
                 except subprocess.CalledProcessError:
                     time.sleep(1)
             def restored_sql(sql):
+                """Run SQL against the disposable restored database."""
                 return run(['docker', 'exec', '-i', target, 'psql', '-XAtq', '-v', 'ON_ERROR_STOP=1',
                             '-U', 'progress_restore', '-d', 'progress_restore'], input=sql.encode()).decode().strip()
             for role in roles:
@@ -423,6 +440,7 @@ class Operations:
                     self.compose('up', '-d', '--no-build', 'api', 'worker', 'web')
 
     def rollback_check(self):
+        """Rehearse a frontend-only rollback and restore the current image."""
         if not self.ready():
             raise ValueError('Staging must be healthy before rollback rehearsal')
         module = runpy.run_path(str(self.repo / 'scripts/validate-codespaces-staging.py'), run_name='ops95_rollback')
@@ -431,6 +449,7 @@ class Operations:
             session.login()
 
         def fingerprints():
+            """Return digests of both synthetic users' API resources."""
             result = {}
             for label, session in sessions.items():
                 for path in ['/api/v1/profile', '/api/v1/github/repositories', '/api/v1/github/evidence',
@@ -470,6 +489,7 @@ class Operations:
         override = self.ops / ('rollback-' + secrets.token_hex(6) + '.json')
 
         def activate(image):
+            """Switch the web service to an image and wait until staging is ready."""
             override.write_text(json.dumps({'services': {'web': {'image': image, 'pull_policy': 'never'}}}))
             override.chmod(0o600)
             self.compose('-f', str(override), 'up', '-d', '--no-build', '--no-deps', 'web')
@@ -504,6 +524,7 @@ class Operations:
 
 
 def main():
+    """Run the selected operator command."""
     parser = argparse.ArgumentParser()
     parser.add_argument('command', choices=['storage-backup', 'database-backup', 'rollback-check', 'alert-check', 'monitor', 'watch'])
     args = parser.parse_args()

@@ -13,6 +13,7 @@ CA_HASH = "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7"
 
 
 def public_origin():
+    """Return the Codespace public HTTPS origin, refusing any environment outside a GitHub Codespace."""
     name = os.environ.get("CODESPACE_NAME", "")
     domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
     if os.environ.get("CODESPACES") != "true" or not re.fullmatch(r"[a-z0-9-]+", name) or domain != "app.github.dev":
@@ -21,6 +22,7 @@ def public_origin():
 
 
 def secret(name):
+    """Return a required private value from the environment or hidden input, rejecting missing or placeholder values."""
     value = os.environ.get(name, "")
     if not value and sys.stdin.isatty():
         value = getpass.getpass(f"{name} (entrada oculta): ")
@@ -30,6 +32,7 @@ def secret(name):
 
 
 def connection(role, password):
+    """Build the TLS-verified pooler connection string for a database role."""
     # Npgsql quoted value: quotes escaped by doubling, never concatenate raw passwords.
     escaped = password.replace('"', '""')
     return (f'Host=aws-0-us-west-2.pooler.supabase.com;Port=5432;Database=postgres;'
@@ -38,6 +41,7 @@ def connection(role, password):
 
 
 def write_env(path, settings):
+    """Write settings as an owner-only Compose env file with newlines escaped."""
     # Compose format:raw keeps passwords containing $, #, quotes and backslashes unchanged.
     # GitHubAppProvider explicitly converts literal \n in a PEM back into newlines.
     text = "".join(key + "=" + str(value).replace("\r\n", "\n").replace("\n", "\\n") + "\n"
@@ -47,6 +51,7 @@ def write_env(path, settings):
 
 
 def configure():
+    """Provision the private staging runtime files without overwriting a protected key-ring setup."""
     origin = public_origin()
     folder = Path.home() / ".local/share/progress-staging/runtime"
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)

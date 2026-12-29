@@ -16,6 +16,7 @@ $keyFile=Join-Path $privateRoot 'recovery-key.current-user.dpapi'
 $dumpInSource="/tmp/progress-export-$id.dump"
 $storage=[IO.Path]::GetFullPath([string]$ctx.storage)
 if(-not (Test-Path -LiteralPath $storage) -or $privateRoot.StartsWith($repo,[StringComparison]::OrdinalIgnoreCase)) {throw 'Invalid private storage location.'}
+# Throws the given message if the last native command failed.
 function Check-Exit([string]$message) {if($LASTEXITCODE -ne 0){throw $message}}
 $settings=@{}
 foreach($piece in ([string]$ctx.connection).Split(';')) {if($piece.Contains('=')){$k,$v=$piece.Split('=',2);$settings[$k.Trim()]=$v}}

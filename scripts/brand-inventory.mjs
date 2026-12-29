@@ -31,6 +31,7 @@ if (process.argv.includes('--check')) {
 } else {
   fs.mkdirSync('output/phase7',{recursive:true});
   fs.writeFileSync('output/phase7/brand-inventory.json',JSON.stringify(rows,null,2)+'\n');
+  /** Format a value as a quoted CSV field. */
   const quote = v => '"'+String(v).replaceAll('"','""')+'"';
   fs.writeFileSync('output/phase7/brand-inventory.csv', ['path,line,category,confidence,occurrences,hash,reason',...rows.map(r=>Object.values(r).map(quote).join(','))].join('\n')+'\n');
   console.log(`${rows.length} lines inventoried. Review classifications before renaming. Source text omitted.`);

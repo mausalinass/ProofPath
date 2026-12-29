@@ -10,20 +10,28 @@ const magic=Buffer.from('PROGRESS-DATA-1\n');
 const allowed=/^(database\.dump|data-counts\.json|objects\/resumes\/[a-f0-9]{32})$/;
 const maxBytes=2*1024**3;
 const repository=fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'));
+/** Reject any migration path that resolves inside the repository. */
 function privatePath(file) {
   const absolute=path.resolve(file),resolved=fs.existsSync(absolute)?fs.realpathSync(absolute):path.join(fs.realpathSync(path.dirname(absolute)),path.basename(absolute));
   const relative=path.relative(repository,resolved);
   if(relative===''||(!relative.startsWith('..'+path.sep)&&relative!=='..'&&!path.isAbsolute(relative)))throw Error('Keep migration data outside the repository.');
 }
+/** Require a migration passphrase of at least 20 characters. */
 function requirePass(pass) { if(typeof pass!=='string'||pass.length<20) throw Error('Provide a strong migration passphrase privately (at least 20 characters).'); }
+/** Derive the 256-bit bundle key from the passphrase and salt. */
 function derived(pass,salt) {return crypto.scryptSync(pass,salt,32,{N:32768,r:8,p:1,maxmem:128*1024**2});}
+/** Return the SHA-256 hex digest of a file. */
 async function hashFile(file) { const h=crypto.createHash('sha256');for await(const chunk of fs.createReadStream(file))h.update(chunk);return h.digest('hex'); }
+/** Require an ordinary file, never a link. */
 function regular(file) {if(!fs.lstatSync(file).isFile()||fs.lstatSync(file).isSymbolicLink())throw Error('Migration inputs must be ordinary files, never links.');}
+/** Require a destination that does not exist yet, outside the repository, creating its parent. */
 function destination(file) {if(fs.existsSync(file))throw Error('Destination exists; nothing will be overwritten.');fs.mkdirSync(path.dirname(file),{recursive:true,mode:0o700});privatePath(file);}
 
+/** Validate a migration data folder against its database audit and return the bundle manifest. */
 export async function inventory(source,origin) {
   if(!['local-synthetic','user-supplied-unverified'].includes(origin))throw Error('Explicit source provenance is required.');
   const root=fs.realpathSync(source);privatePath(root);const files=[];
+  /** Collect the allowed files under a directory, rejecting links and unexpected entries. */
   async function walk(dir,prefix='') {
     for(const item of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name))) {
       const relative=prefix+item.name,absolute=path.join(dir,item.name);
@@ -52,6 +60,7 @@ export async function inventory(source,origin) {
   return {format:'progress-data-bundle-v1',createdAt:new Date().toISOString(),origin,awsRecovered:false,files};
 }
 
+/** Encrypt a validated data folder into a new bundle without overwriting anything. */
 export async function pack(source,output,pass,origin) {
   requirePass(pass);destination(output);
   const manifest=await inventory(source,origin),salt=crypto.randomBytes(16),nonce=crypto.randomBytes(12);
@@ -61,6 +70,7 @@ export async function pack(source,output,pass,origin) {
   let opened=false;
   try {
     const fd=fs.openSync(partial,'wx',0o600);opened=true;fs.writeSync(fd,Buffer.concat([magic,salt,nonce]));fs.closeSync(fd);
+    /** Yield the manifest and file contents, failing if a source file changed. */
     async function* payload() {
       yield Buffer.from(JSON.stringify(manifest)+'\n');
       for(const file of manifest.files) {
@@ -77,6 +87,7 @@ export async function pack(source,output,pass,origin) {
   } finally {key.fill(0);if(opened&&fs.existsSync(partial))fs.unlinkSync(partial);}
 }
 
+/** Authenticate, extract and verify a bundle into a new private directory. */
 export async function unpack(archive,output,pass) {
   output=path.resolve(output);
   const ownedOutput=output;

@@ -8,6 +8,7 @@ from configure import public_origin, secret, write_env
 
 
 def main():
+    """Seed the synthetic A/B accounts, or sync one test password when explicitly requested."""
     public_origin()  # refuse all non-Codespaces environments
     label = {"sync-test-a-password": "A", "sync-test-b-password": "B"}.get(sys.argv[1] if len(sys.argv) == 2 else "")
     synchronize = label is not None

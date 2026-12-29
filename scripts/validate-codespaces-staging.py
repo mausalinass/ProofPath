@@ -31,18 +31,21 @@ checks = []
 
 
 def check(name, passed):
+    """Record and print one pass or fail result."""
     checks.append({"name": name, "passed": bool(passed)})
     print("CHECK", "PASS" if passed else "FAIL", name, flush=True)
 
 
 class Session:
     def __init__(self, label):
+        """Start an empty session for synthetic user A or B."""
         self.label = label
         self.cookies = {}
         self.csrf = None
         self.cookie_flags = []
 
     def request(self, method, path, data=None, content_type=None, csrf=True):
+        """Send a gateway request with session cookies and return status, parsed body and raw bytes."""
         headers = {"Host": host, "Origin": origin}
         if self.cookies:
             headers["Cookie"] = "; ".join(k + "=" + v for k, v in self.cookies.items())
@@ -73,12 +76,14 @@ class Session:
         return status, body, raw
 
     def token(self):
+        """Fetch and store the CSRF token."""
         status, body, _ = self.request("GET", "/api/v1/auth/csrf")
         if status != 200 or not body.get("token"):
             raise RuntimeError("CSRF bootstrap failed")
         self.csrf = body["token"]
 
     def login(self):
+        """Log in as the synthetic user and check cookie protection."""
         self.token()
         status, _, _ = self.request("POST", "/api/v1/auth/login", {
             "email": "progress-test-" + self.label.lower() + "@example.test",
@@ -91,6 +96,7 @@ class Session:
 
 
 def pdf(text):
+    """Build a minimal one-page PDF containing the text."""
     stream = ("BT /F1 12 Tf 40 750 Td (" + text + ") Tj ET").encode()
     objects = [b"<< /Type /Catalog /Pages 2 0 R >>",
                b"<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
@@ -111,9 +117,11 @@ def pdf(text):
 
 
 def docx(text, unsafe=False):
+    """Build a minimal DOCX, optionally with an embedded object that must be rejected."""
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         def add(name, text):
+            """Add one entry to the DOCX archive."""
             archive.writestr(zipfile.ZipInfo(name), text)
         add("[Content_Types].xml", '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
         add("word/document.xml", '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>' + escape(text) + '</w:t></w:r></w:p></w:body></w:document>')
@@ -123,6 +131,7 @@ def docx(text, unsafe=False):
 
 
 def upload(session, filename, content, mime):
+    """Upload a file as a resume in the given session."""
     boundary = "progress" + uuid.uuid4().hex
     data = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{filename}"\r\nContent-Type: {mime}\r\n\r\n'.encode()
             + content + f"\r\n--{boundary}--\r\n".encode())
@@ -130,6 +139,7 @@ def upload(session, filename, content, mime):
 
 
 def prepare(sessions, resources):
+    """Create synthetic jobs and resumes and check isolation and input rejection."""
     for label, session in sessions.items():
         other = sessions["B" if label == "A" else "A"]
         status, profile, _ = session.request("GET", "/api/v1/profile")
@@ -182,6 +192,7 @@ def prepare(sessions, resources):
 
 
 def review(sessions, resources):
+    """Check completed analyses, confirm results and verify match and history isolation."""
     for label, session in sessions.items():
         other = sessions["B" if label == "A" else "A"]
         item = resources[label]
@@ -224,6 +235,7 @@ def review(sessions, resources):
 
 
 def main():
+    """Run the selected phase, save the report and return the exit code."""
     parser = argparse.ArgumentParser()
     parser.add_argument("phase", choices=["prepare", "review"])
     phase = parser.parse_args().phase

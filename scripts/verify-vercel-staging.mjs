@@ -11,9 +11,12 @@ if(!folder || !process.env.PROGRESS_VERCEL_BYPASS || !process.env.PROGRESS_TEST_
 const reportFile=path.join(folder,'vercel-acceptance.json');
 const report=fs.existsSync(reportFile)?JSON.parse(fs.readFileSync(reportFile)):{resources:{},checks:[]};
 report.checks=[];
+/** Record, print and save one pass or fail result. */
 function check(name,ok){report.checks.push({name,passed:!!ok});console.log(ok?'PASS':'FAIL',name);fs.writeFileSync(reportFile,JSON.stringify(report,null,2));}
 class Session {
+  /** Start an empty session for the given label. */
   constructor(label){this.label=label;this.cookies=new Map();this.csrf=null;}
+  /** Send a staging request with this session's cookies and return the response. */
   async request(method,p,data,{csrf=true,originHeader=origin}={}){
     const headers={'x-vercel-protection-bypass':process.env.PROGRESS_VERCEL_BYPASS,Origin:originHeader,'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',Accept:'application/json'};
     if(csrf&&this.csrf)headers['X-CSRF-TOKEN']=this.csrf;
@@ -41,8 +44,11 @@ class Session {
     if(![200,201,202,204,400,401,403,404,409].includes(r.status))console.log('HTTP_DIAGNOSTIC',this.label,method,p,r.status,body?.code??'none');
     return {status:r.status,headers:r.headers,body,raw,cookies};
   }
+  /** Fetch and store the CSRF token. */
   async token(){const r=await this.request('GET','/api/v1/auth/csrf');if(r.status!==200||!r.body?.token)throw new Error('CSRF bootstrap failed');this.csrf=r.body.token;return r;}
+  /** Log in as the synthetic user and check cookie protection. */
   async login(){const c=await this.token();check(this.label+' CSRF cookie secure',c.cookies.some(x=>/__Host-/.test(x)&&/secure/i.test(x)&&/httponly/i.test(x)&&/samesite=lax/i.test(x)));const r=await this.request('POST','/api/v1/auth/login',{email:`progress-test-${this.label.toLowerCase()}@example.test`,password:process.env[`PROGRESS_TEST_${this.label}_PASSWORD`]});check(this.label+' login',r.status===200);if(r.status!==200){console.log('LOGIN_STATUS',this.label,r.status,r.body?.code??'none');throw new Error('Synthetic staging login failed');}await this.token();}
+  /** Upload a file as a resume. */
   async upload(name,bytes,type){const form=new FormData();form.append('file',new Blob([bytes],{type}),name);return this.request('POST','/api/v1/resumes/',form);}
 }
 const phase=process.argv[2]||'prepare';

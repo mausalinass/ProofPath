@@ -4,6 +4,7 @@ $ErrorActionPreference='Stop'
 $origin='https://progress-staging.vercel.app'
 $bridgeDir=Join-Path $env:LOCALAPPDATA 'Progress/StagingBridge'
 $qaDir=Join-Path $bridgeDir 'qa'
+# Reads and decrypts a current-user protected file from the bridge folder.
 function Read-Private([string]$name) {
   [Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes((Join-Path $bridgeDir $name)),$null,[Security.Cryptography.DataProtectionScope]::CurrentUser))
 }
@@ -12,7 +13,9 @@ $bypass=Read-Private 'vercel-bypass.dpapi'
 $resourceReport=Get-Content (Join-Path $qaDir 'vercel-acceptance.json') -Raw|ConvertFrom-Json -AsHashtable
 $checks=[Collections.Generic.List[object]]::new()
 $sessions=@{};$csrf=@{}
+# Records and prints one pass or fail result.
 function Check([string]$name,[bool]$passed) {$checks.Add(@{name=$name;passed=$passed});Write-Output "$(if($passed){'PASS'}else{'FAIL'}) $name"}
+# Sends a staging request in a labeled session and returns status, body, bytes and headers.
 function Request([string]$label,[string]$method,[string]$path,$body=$null,[bool]$withCsrf=$true,[string]$file='') {
   $headers=@{'x-vercel-protection-bypass'=$bypass;Origin=$origin}
   if($withCsrf -and $csrf[$label]){$headers['X-CSRF-TOKEN']=$csrf[$label]}

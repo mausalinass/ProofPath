@@ -14,12 +14,14 @@ OPS = runpy.run_path(str(Path(__file__).with_name('staging-operations.py')), run
 
 
 def ping_url(value):
+    """Return the value only if it is a valid Healthchecks.io ping URL."""
     if not re.fullmatch(r'https://hc-ping\.com/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', value):
         raise ValueError('Use the HTTPS UUID ping URL from Healthchecks.io')
     return value
 
 
 def send_ping(url, failed=False):
+    """Send a success or failure heartbeat and require acknowledgement."""
     # No logs, account data, credentials or request bodies leave Progress.
     url = ping_url(url) + ('/fail' if failed else '')
     request = urllib.request.Request(url, data=b'', method='POST',
@@ -30,6 +32,7 @@ def send_ping(url, failed=False):
 
 
 def private_setting(label):
+    """Prompt for a hidden, non-empty, single-line value."""
     value = getpass.getpass(label + ' (oculto): ').strip()
     if not value or any(c in value for c in '\r\n\x00'):
         raise ValueError('Empty or multiline private input')
@@ -37,6 +40,7 @@ def private_setting(label):
 
 
 def replace_settings(path, values):
+    """Atomically replace the given keys in a private env file."""
     # Atomic replacement in the existing private directory; no previous key printed.
     text = path.read_text()
     lines = [line for line in text.splitlines() if line.split('=', 1)[0] not in values]
@@ -47,6 +51,7 @@ def replace_settings(path, values):
 
 
 def configure_email(ops):
+    """Enable staging mail only after a real test send is accepted."""
     key = private_setting('API key de Resend con permiso solo Sending access')
     recipient = private_setting('Correo de TU cuenta verificada de Resend')
     if not key.startswith('re_') or len(key) < 16 or not re.fullmatch(r'[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+', recipient):
@@ -69,6 +74,7 @@ def configure_email(ops):
 
 
 def validate_mail_delivery(key, recipient):
+    """Require the mail provider to accept a test message, raising only fixed error codes."""
     connection = http.client.HTTPSConnection('api.resend.com', timeout=20)
     try:
         connection.request('POST', '/emails', json.dumps({
@@ -97,6 +103,7 @@ def validate_mail_delivery(key, recipient):
 
 
 def configure_alerts(ops):
+    """Save the private heartbeat ping URL."""
     url = ping_url(private_setting('Ping URL del check gratuito Progress staging'))
     target = ops.runtime / 'healthchecks.json'
     temp = target.with_name(target.name + '.' + OPS['secrets'].token_hex(4))
@@ -106,6 +113,7 @@ def configure_alerts(ops):
 
 
 def heartbeat(ops, failures):
+    """Report readiness externally and return the consecutive failure count."""
     healthy = ops.ready()
     failures = 0 if healthy else failures + 1
     url = json.loads((ops.runtime / 'healthchecks.json').read_text())['pingUrl']
@@ -123,6 +131,7 @@ def heartbeat(ops, failures):
 
 
 def request_recovery(ops):
+    """Request password recovery for a known and an unknown account and compare the responses."""
     if ops.settings.get('Email__Enabled') != 'true' or ops.settings.get('Email__Provider') != 'Resend':
         raise ValueError('Configure staging mail first')
     module = runpy.run_path(str(ops.repo / 'scripts/validate-codespaces-staging.py'), run_name='recovery_request')
@@ -141,6 +150,7 @@ def request_recovery(ops):
 
 
 def main():
+    """Run the selected notification command."""
     parser = argparse.ArgumentParser()
     parser.add_argument('command', choices=['configure-email', 'configure-alerts', 'heartbeat', 'watch', 'request-recovery'])
     command = parser.parse_args().command

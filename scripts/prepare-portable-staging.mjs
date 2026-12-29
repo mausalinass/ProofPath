@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+/** Return the Vercel configuration for a validated Railway staging origin. */
 export function createVercelConfig(origin) {
   const url=new URL(origin);
   if(url.protocol!=='https:'||!url.hostname.endsWith('.up.railway.app')||url.pathname!=='/'||url.search||url.hash||url.username||url.password||url.port)

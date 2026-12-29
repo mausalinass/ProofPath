@@ -10,8 +10,10 @@ const parent = resolve(tmpdir());
 const folder = mkdtempSync(join(parent, 'progress-gateway-smoke-'));
 const project = `progress-gateway-smoke-${process.pid}`;
 const host = 'synthetic-8080.app.github.dev';
+/** Run Docker Compose against the disposable smoke-test project. */
 const compose = (...args) => execFileSync('docker', ['compose', '-p', project, '-f', join(folder, 'compose.json'), ...args],
   { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+/** GET a URL with the given headers and resolve its status, headers and body. */
 const get = (address, path, headers) => new Promise((accept, reject) => {
   const request = http.get(`http://${address}${path}`, { headers }, response => {
     let body = '';

@@ -9,6 +9,7 @@ $temporaryRoot = Join-Path ([System.IO.Path]::GetTempPath()) "proofpath-restore-
 $dumpPath = Join-Path $temporaryRoot 'proofpath.dump'
 $password = 'synthetic-restore-only'
 
+# Waits until the container database accepts connections, throwing on timeout.
 function Wait-Postgres([string]$container) {
     for ($attempt = 0; $attempt -lt 30; $attempt++) {
         & docker exec $container pg_isready -U proofpath -d proofpath *> $null
