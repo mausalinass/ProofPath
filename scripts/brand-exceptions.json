@@ -8620,5 +8620,23 @@
     "hash": "5b1d8dbb4f25a654c23edbade8d3cfc4151aa9b8f543051bb8a997c1eff70af8",
     "count": 1,
     "reason": "Existing session-cookie names, repository identifier or staging tooling reference; not user-visible branding."
+  },
+  {
+    "path": ".claude/hooks/block-secret-paths.mjs",
+    "hash": "54e765b99285c314e1cf59bde4f7f0cbd1f9b0d62bead55e84caddf29664f9c7",
+    "count": 1,
+    "reason": "Stable solution path documented for contributors; public brand remains Progress."
+  },
+  {
+    "path": ".claude/settings.json",
+    "hash": "56186b08bc0d5f94561eae4a9ca6ec4483f4a907ad7bfa432270bb9cedebeab7",
+    "count": 1,
+    "reason": "Stable solution path documented for contributors; public brand remains Progress."
+  },
+  {
+    "path": "CLAUDE.md",
+    "hash": "86aa3df86312dda16c0590c083f76d98a526edf95e64dcb42a866eae230b8ff6",
+    "count": 2,
+    "reason": "Stable solution path documented for contributors; public brand remains Progress."
   }
 ]

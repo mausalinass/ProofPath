@@ -46,6 +46,7 @@ jobs:
           node --test scripts/migration-data.test.mjs
           node --test scripts/codespaces-compose.test.mjs
           node --test scripts/staging-cookie-bridge.test.mjs
+          node --test scripts/block-secret-paths.test.mjs
 
   e2e:
     runs-on: ubuntu-latest
