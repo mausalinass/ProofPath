@@ -43,17 +43,19 @@ public sealed class Worker(IServiceScopeFactory scopes, ILogger<Worker> logger) 
                 {
                     await queue.FailAsync(lease, "ANALYSIS_TIMEOUT", true, stoppingToken);
                 }
-                catch (Exception) when (!stoppingToken.IsCancellationRequested)
+                catch (Exception error) when (!stoppingToken.IsCancellationRequested)
                 {
+                    // Only the type: messages may contain private contents.
+                    logger.LogError("Analysis failed unexpectedly: kind={Kind} error={ErrorType}", lease.Kind, error.GetType().Name);
                     await queue.FailAsync(lease, "ANALYSIS_FAILED", false, stoppingToken);
                 }
                 finally { await timeout.CancelAsync(); await monitor; }
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
-            catch (Exception)
+            catch (Exception error)
             {
                 // Do not log provider/database payloads that may contain private contents or credentials.
-                logger.LogWarning("Analysis queue unavailable; retrying.");
+                logger.LogWarning("Analysis queue unavailable; retrying. error={ErrorType}", error.GetType().Name);
                 await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
             }
         }
