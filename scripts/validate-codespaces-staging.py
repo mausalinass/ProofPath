@@ -231,7 +231,11 @@ def review(sessions, resources):
         foreign_ids = {foreign["jobAnalysis"]} | {r["analysisJobId"] for r in foreign["resumes"]}
         check(label + " positive evaluation history isolated", status == 200 and set(analyses).issubset(own) and not own.intersection(foreign_ids))
         status, history, _ = session.request("GET", "/api/v1/profile/history/matches")
-        check(label + " positive match history isolated", status == 200 and any(r["id"] == item.get("match") for r in history["items"]) and all(r["jobId"] == item["job"] for r in history["items"]))
+        check(label + " positive match history isolated", status == 200 and any(r["id"] == item.get("match") for r in history["items"]))
+        # Earlier rounds may have left matches for other own jobs: each must be readable here and denied to the other user.
+        history_jobs = {r["jobId"] for r in history["items"]} if status == 200 else set()
+        check(label + " match history holds only own jobs", bool(history_jobs) and all(
+            session.request("GET", "/api/v1/jobs/" + job)[0] == 200 and other.request("GET", "/api/v1/jobs/" + job)[0] == 404 for job in history_jobs))
 
 
 def main():
