@@ -133,6 +133,14 @@ public sealed class MatchingApiTests(ApiFixture fixture)
         var verify = verifyScope.ServiceProvider.GetRequiredService<ProofPathDbContext>();
         Assert.Equal(2, await verify.MatchResults.CountAsync(item => item.JobId == jobId));
         Assert.Equal(2, await verify.RequirementMatchRecords.CountAsync(item => item.RequirementId == first.Result.Requirements.Single().RequirementId));
+
+        // A requirement as long as the review allows must not break the calculation: its recommendation is shortened.
+        await verify.EvidenceItems.Where(item => item.CandidateProfileId == verify.Jobs.Single(job => job.Id == jobId).CandidateProfileId).ExecuteDeleteAsync();
+        await verify.JobRequirements.Where(item => verify.RequirementSets.Any(set => set.Id == item.RequirementSetId && set.JobId == jobId)).ExecuteUpdateAsync(set => set.SetProperty(item => item.OriginalWording, new string('w', 4_000)));
+        Assert.Equal(HttpStatusCode.Created, (await Post(owner, $"/api/v1/jobs/{jobId}/matches/", new { })).StatusCode);
+        var recommendations = await owner.GetFromJsonAsync<JsonElement>($"/api/v1/jobs/{jobId}/recommendations");
+        Assert.All(recommendations.EnumerateArray(), item => Assert.InRange(item.GetProperty("title").GetString()!.Length, 1, 255));
+        Assert.Contains(recommendations.EnumerateArray(), item => item.GetProperty("title").GetString()!.EndsWith('…'));
     }
 
     private static async Task<HttpResponseMessage> Post(HttpClient client, string path, object body)

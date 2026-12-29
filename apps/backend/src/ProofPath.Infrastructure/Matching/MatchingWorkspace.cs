@@ -183,13 +183,19 @@ public sealed class MatchingWorkspace(ProofPathDbContext database) : IMatchingWo
             RequirementId = gap.RequirementId,
             Rank = index + 1,
             Kind = gap.Type.ToString(),
-            Title = $"Improve evidence for {gap.Requirement}",
-            Rationale = gap.Reason,
-            Action = Action(gap),
+            Title = $"Improve evidence for {Shorten(gap.Requirement, MaxRequirementText)}",
+            Rationale = Shorten(gap.Reason, 1_000),
+            Action = Action(gap with { Requirement = Shorten(gap.Requirement, MaxRequirementText) }),
             CreatedAt = now,
             UpdatedAt = now
         }).ToArray();
     }
+
+    // Longest requirement text that fits the 255-character title column.
+    private const int MaxRequirementText = 234;
+
+    /// <summary>Cuts a text that exceeds the limit, ending it with an ellipsis.</summary>
+    private static string Shorten(string value, int limit) => value.Length <= limit ? value : value[..(limit - 1)].TrimEnd() + "…";
 
     /// <summary>Suggested next action for a gap type.</summary>
     private static string Action(MatchGapDraft gap) => gap.Type switch
