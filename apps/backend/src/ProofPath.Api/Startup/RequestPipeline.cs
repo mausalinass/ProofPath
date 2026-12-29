@@ -40,9 +40,16 @@ internal static class RequestPipeline
         var traceId = Activity.Current?.TraceId.ToString() ?? context.TraceIdentifier;
         if (context.Request.Path.Equals("/health/ready", StringComparison.OrdinalIgnoreCase) && context.Response.StatusCode != StatusCodes.Status200OK)
             logger.LogWarning("Readiness check failed status={StatusCode} trace={TraceId}", context.Response.StatusCode, traceId);
-        logger.LogInformation("HTTP {Method} completed {StatusCode} in {ElapsedMs}ms trace={TraceId}", context.Request.Method, context.Response.StatusCode,
+        logger.LogInformation("HTTP {Method} completed {StatusCode} in {ElapsedMs}ms trace={TraceId}", LoggedMethod(context.Request.Method), context.Response.StatusCode,
             Stopwatch.GetElapsedTime(started).TotalMilliseconds, traceId);
     });
+
+    /// <summary>Returns a known method name for the log; the client controls this value, so any other text becomes OTHER.</summary>
+    private static string LoggedMethod(string method) => method.ToUpperInvariant() switch
+    {
+        "GET" => "GET", "HEAD" => "HEAD", "OPTIONS" => "OPTIONS", "POST" => "POST",
+        "PUT" => "PUT", "PATCH" => "PATCH", "DELETE" => "DELETE", _ => "OTHER"
+    };
 
     /// <summary>Redirects hosted traffic to HTTPS, except health probes that reach a portable host over plain HTTP.</summary>
     public static void UseHostedHttps(this WebApplication app, IConfiguration configuration)

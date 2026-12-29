@@ -8938,5 +8938,17 @@
     "hash": "f5ed21e7985274c1fc96b7e85688b5225bccd922079f682c4f34d11c9f34cc2a",
     "count": 2,
     "reason": "Existing assembly namespace or synthetic local rehearsal identifier; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/RequestLogTests.cs",
+    "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
+    "count": 1,
+    "reason": "Existing assembly namespace or log category; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/tests/ProofPath.Api.Tests/RequestLogTests.cs",
+    "hash": "2b005a4b3f684515d75feb91779579142f6afb77496a1c67566e885acd1b1220",
+    "count": 1,
+    "reason": "Existing assembly namespace or log category; not user-visible branding."
   }
 ]

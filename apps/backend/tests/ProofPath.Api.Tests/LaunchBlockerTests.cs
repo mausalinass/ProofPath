@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -121,10 +122,10 @@ public sealed class LaunchBlockerTests(ApiFixture fixture)
         {
             var database = scope.ServiceProvider.GetRequiredService<ProofPathDbContext>();
             var profile = await database.CandidateProfiles.SingleAsync(item => database.Users.Any(user => user.Id == item.UserId && user.Email == email));
-            var account = new ConnectedAccount { Id = Guid.NewGuid(), CandidateProfileId = profile.Id, Provider = "GitHub", ExternalAccountId = Random.Shared.NextInt64(1, long.MaxValue),
+            var account = new ConnectedAccount { Id = Guid.NewGuid(), CandidateProfileId = profile.Id, Provider = "GitHub", ExternalAccountId = RandomNumberGenerator.GetInt32(1, int.MaxValue),
                 ExternalLogin = "synthetic", Status = ConnectedAccountStatus.Active, OwnershipVerifiedAt = DateTime.UtcNow, ConnectedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow };
             database.ConnectedAccounts.Add(account);
-            database.GitHubInstallations.Add(new GitHubInstallation { Id = Guid.NewGuid(), ConnectedAccountId = account.Id, InstallationId = Random.Shared.NextInt64(1, long.MaxValue),
+            database.GitHubInstallations.Add(new GitHubInstallation { Id = Guid.NewGuid(), ConnectedAccountId = account.Id, InstallationId = RandomNumberGenerator.GetInt32(1, int.MaxValue),
                 TargetLogin = "synthetic", CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow });
             await database.SaveChangesAsync();
         }
