@@ -15,6 +15,7 @@ public sealed class AbuseAdmission(TimeProvider clock)
     private readonly object gate = new();
     private const int Capacity = 4096;
 
+    /// <summary>Counts an operation for an identity within a period; returns false, with the wait in seconds, once over the limit.</summary>
     public bool TryEnter(string operation, string identity, int limit, TimeSpan period, out int retryAfter)
     {
         var key = operation + ":" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity.Trim().ToUpperInvariant())));
@@ -42,6 +43,7 @@ public sealed class AbuseProtection(RequestDelegate next)
     private static readonly SemaphoreSlim AuthenticationSlots = new(8, 8);
     private static readonly string[] AuthenticationActions = ["login", "register", "forgot-password", "reset-password", "confirm-email"];
 
+    /// <summary>Applies the global, address, account and work limits before the request reaches its endpoint.</summary>
     public async Task InvokeAsync(HttpContext context, AbuseAdmission admission)
     {
         var path = context.Request.Path.Value?.TrimEnd('/').ToLowerInvariant() ?? "";
@@ -93,6 +95,7 @@ public sealed class AbuseProtection(RequestDelegate next)
         finally { AuthenticationSlots.Release(); }
     }
 
+    /// <summary>Answers 429 with the seconds to wait.</summary>
     private static Task Reject(HttpContext context, int seconds)
     {
         context.Response.Headers.RetryAfter = seconds.ToString(System.Globalization.CultureInfo.InvariantCulture);

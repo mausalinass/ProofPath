@@ -8,6 +8,7 @@ import { api } from '../api/client'
 import type { Profile, ProfileInput } from '../api/client'
 import { ErrorNotice, Loading } from '../components/Feedback'
 
+/** Loads the profile and shows its form. */
 export function ProfilePage() {
   const query = useQuery({ queryKey: ['profile'], queryFn: api.profile })
   if (query.isPending) return <Loading message={t('Loading your professional profile…')} />
@@ -15,6 +16,7 @@ export function ProfilePage() {
   return <ProfileForm initial={query.data} />
 }
 
+/** Editable profile form. */
 function ProfileForm({ initial }: { initial: Profile | null }) {
   const client = useQueryClient()
   const connection = useQuery({ queryKey: ['github-status'], queryFn: github.status })
@@ -34,6 +36,7 @@ function ProfileForm({ initial }: { initial: Profile | null }) {
       void client.invalidateQueries({ queryKey: ['home'] })
     },
   })
+  /** Saves the profile without reloading the page. */
   function submit(event: FormEvent) {
     event.preventDefault()
     mutation.mutate()

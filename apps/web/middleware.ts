@@ -3,6 +3,7 @@ import { stagingRequestHeaders } from './staging-proxy.mjs';
 
 export const config = { runtime: 'nodejs' };
 
+/** Forwards requests to staging with its server-side credential; answers 503 when it is not configured. */
 export default function middleware(request: Request) {
   try {
     const headers = stagingRequestHeaders(request.headers, process.env.PROGRESS_CODESPACES_TOKEN);

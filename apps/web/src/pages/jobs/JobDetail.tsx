@@ -13,6 +13,7 @@ import { MatchPanel } from './MatchPanel'
 
 const terminal = ['Completed', 'PartiallyCompleted', 'Failed', 'Cancelled']
 
+/** One job across its stages: extraction, requirement review, match and tracking. */
 export function JobDetail({ job, refresh }: { job: JobSummary; refresh: () => void }) {
   const safeSourceUrl = (() => {
     try {

@@ -1,5 +1,6 @@
 import type { JobInput } from '../../api/jobs'
 
+/** Trims the optional job fields, turning blanks into null. */
 export function cleaned(value: JobInput): JobInput {
   return {
     ...value,

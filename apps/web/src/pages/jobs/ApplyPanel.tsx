@@ -1,5 +1,6 @@
 import { t } from '../../i18n'
 
+/** Link to apply on the employer's site. */
 export function ApplyPanel({ sourceUrl }: { sourceUrl?: string | null }) {
   const safeSourceUrl = sourceUrl ?? null
   return (

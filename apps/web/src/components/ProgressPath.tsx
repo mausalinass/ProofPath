@@ -1,11 +1,13 @@
 import { t } from '../i18n'
 import { useEffect, useRef } from 'react'
+/** Illustrated path that lights up as the visitor scrolls. */
 export function ProgressPath() {
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const section = root.current!,
       path = section.querySelector<SVGPathElement>('.lit')!
     let frame = 0
+    /** Draws the path according to the scroll position. */
     function paint() {
       frame = 0
       const top = section.getBoundingClientRect().top + window.scrollY
@@ -20,6 +22,7 @@ export function ProgressPath() {
       path.style.strokeDashoffset = String(1000 * (1 - progress))
       section.dataset.progress = String(progress)
     }
+    /** Schedules at most one redraw per frame. */
     function update() {
       if (!frame) frame = requestAnimationFrame(paint)
     }

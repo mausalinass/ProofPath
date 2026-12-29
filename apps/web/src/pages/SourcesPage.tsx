@@ -8,6 +8,7 @@ import { CollageArt } from '../components/CollageArt'
 import { ErrorNotice, Loading } from '../components/Feedback'
 import { navigate } from '../navigation'
 
+/** Adds the user's evidence sources: résumé and GitHub. */
 export function SourcesPage() {
   const client = useQueryClient()
   const connection = useQuery({ queryKey: ['github-status'], queryFn: github.status })
@@ -23,6 +24,7 @@ export function SourcesPage() {
       navigate('/onboarding/resume?resume=' + encodeURIComponent(result.id))
     },
   })
+  /** Accepts a chosen file only when it is a non-empty PDF or DOCX of up to 10 MB. */
   function pick(value?: File) {
     upload.reset()
     setError('')

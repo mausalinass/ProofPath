@@ -8,6 +8,7 @@ import { ErrorNotice } from '../components/Feedback'
 import { AuthScene } from '../components/AuthScene'
 import { navigate } from '../navigation'
 
+/** Sign-in and registration form. */
 export function AuthPage({ signup }: { signup: boolean }) {
   const queryClient = useQueryClient()
   const [values, setValues] = useState({
@@ -37,6 +38,7 @@ export function AuthPage({ signup }: { signup: boolean }) {
       }
     },
   })
+  /** Checks that both passwords match when registering, then sends the form. */
   function submit(event: FormEvent) {
     event.preventDefault()
     if (signup && confirmation !== values.password) {

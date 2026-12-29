@@ -8,6 +8,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class ResumeEndpoints
 {
+    /// <summary>Maps the resume upload, download, review and confirmation routes.</summary>
     public static IEndpointRouteBuilder MapResumeEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/resumes").RequireAuthorization();
@@ -60,6 +61,7 @@ public static class ResumeEndpoints
         });
         return endpoints;
     }
+    /// <summary>User-facing text for a resume error code.</summary>
     private static string Message(string code) => code switch
     {
         "MULTIPART_REQUIRED" or "SINGLE_FILE_REQUIRED" => "Send exactly one PDF or DOCX file.",

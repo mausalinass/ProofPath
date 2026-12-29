@@ -5,6 +5,7 @@ import { ErrorNotice, Loading } from '../../components/Feedback'
 import type { JobInput } from '../../api/jobs'
 import { api } from '../../api/client'
 
+/** Summary of the candidate evidence available for comparison. */
 export function CandidateSnapshot({ title }: { title: string | null }) {
   const profile = useQuery({ queryKey: ['profile'], queryFn: api.profile })
   return (
@@ -42,6 +43,7 @@ export function CandidateSnapshot({ title }: { title: string | null }) {
   )
 }
 
+/** Form to add or edit a job description. */
 export function JobForm({
   title,
   input,

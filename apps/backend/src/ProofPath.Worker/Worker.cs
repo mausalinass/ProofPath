@@ -5,6 +5,7 @@ namespace ProofPath.Worker;
 
 public sealed class Worker(IServiceScopeFactory scopes, ILogger<Worker> logger) : BackgroundService
 {
+    /// <summary>Cleans up private files and processes queued analyses one at a time until shutdown.</summary>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         while (!stoppingToken.IsCancellationRequested)
@@ -58,6 +59,7 @@ public sealed class Worker(IServiceScopeFactory scopes, ILogger<Worker> logger) 
         }
     }
 
+    /// <summary>Cancels the running analysis as soon as its lease is no longer current.</summary>
     private async Task MonitorLeaseAsync(AnalysisLease lease, CancellationTokenSource work)
     {
         try

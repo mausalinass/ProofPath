@@ -23,6 +23,7 @@ const scanMessages: Record<string, string> = {
   GITHUB_INVALID_RESPONSE: 'GitHub returned an unexpected response. Contact support if this persists.',
   GITHUB_REQUEST_REJECTED: 'GitHub rejected the analysis request. Contact support if this persists.',
 }
+/** Text explaining why a GitHub connection did not complete. */
 function connectionMessage(code: string) {
   const messages: Record<string, string> = {
     GITHUB_INSTALLATION_ALREADY_LINKED: t(
@@ -39,6 +40,7 @@ function connectionMessage(code: string) {
     ? messages[code]
     : t('GitHub could not verify your authorization. Start again in a moment.')
 }
+/** Connects GitHub, selects up to five repositories, analyzes them and shows the evidence found. */
 export function GitHubPage() {
   const client = useQueryClient(),
     [search, setSearch] = useState(''),
@@ -112,6 +114,7 @@ export function GitHubPage() {
     () => repos.data?.filter((item) => item.fullName.toLowerCase().includes(search.toLowerCase())) ?? [],
     [repos.data, search],
   )
+  /** Adds or removes a repository from the pending selection. */
   function toggleRepository(gitHubId: number, checked: boolean) {
     setSelectionTouched(true)
     setSelected(checked ? [...selected, gitHubId] : selected.filter((id) => id !== gitHubId))

@@ -15,6 +15,7 @@ const applicationStages: ApplicationStage[] = [
   'Withdrawn',
 ]
 
+/** Loads the application tracking of a job. */
 export function TrackingPanel({ jobId }: { jobId: string }) {
   const tracking = useQuery({ queryKey: ['job-tracking', jobId], queryFn: () => jobs.tracking(jobId) })
   if (tracking.isPending) return <Loading message={t('Loading application tracking…')} />
@@ -22,6 +23,7 @@ export function TrackingPanel({ jobId }: { jobId: string }) {
   return <TrackingForm key={tracking.data.updatedAt} jobId={jobId} initial={tracking.data} />
 }
 
+/** Editable application stage and notes. */
 function TrackingForm({ jobId, initial }: { jobId: string; initial: JobTracking }) {
   const [stage, setStage] = useState<ApplicationStage>(initial.stage)
   const [notes, setNotes] = useState(initial.notes ?? '')

@@ -7,9 +7,12 @@ namespace ProofPath.Infrastructure.Identity;
 // Optional portable sender. Credentials and recipients never go to the frontend or logs.
 public sealed class ResendAccountEmailSender(HttpClient client, IConfiguration configuration) : IAccountEmailSender
 {
+    /// <inheritdoc />
     public Task SendVerificationAsync(string email, string link, CancellationToken ct) => SendAsync(email, "Verify your email", link, ct);
+    /// <inheritdoc />
     public Task SendPasswordResetAsync(string email, string link, CancellationToken ct) => SendAsync(email, "Reset your password", link, ct);
 
+    /// <summary>Sends an email with one link through Resend; synthetic staging mail goes to the owner's inbox.</summary>
     private async Task SendAsync(string email, string action, string link, CancellationToken ct)
     {
         var testRecipient = configuration["Email:StagingRecipient"];

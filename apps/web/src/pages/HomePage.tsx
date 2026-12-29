@@ -9,6 +9,7 @@ import { resumes } from '../api/resumes'
 import { jobs } from '../api/jobs'
 import { ErrorNotice, Loading } from '../components/Feedback'
 
+/** Dashboard with profile progress, evidence and next steps. */
 export function HomePage() {
   const client = useQueryClient(),
     [filter, setFilter] = useState('all')

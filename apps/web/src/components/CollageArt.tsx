@@ -1,4 +1,5 @@
 import { t } from '../i18n'
+/** Decorative collage artwork. */
 export function CollageArt({
   kind,
   className = '',

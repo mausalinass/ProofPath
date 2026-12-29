@@ -6,6 +6,7 @@ import { useMutation } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { ErrorNotice } from '../components/Feedback'
 
+/** Form to verify an email, request a password reset or set a new password. */
 export function AccountActionPage({ action }: { action: 'verify' | 'forgot' | 'reset' }) {
   const query = new URLSearchParams(window.location.search)
   const [email, setEmail] = useState(query.get('email') ?? '')
@@ -18,6 +19,7 @@ export function AccountActionPage({ action }: { action: 'verify' | 'forgot' | 'r
       else await api.resetPassword(email, token, password)
     },
   })
+  /** Sends the form without reloading the page. */
   function submit(event: FormEvent) {
     event.preventDefault()
     mutation.mutate()

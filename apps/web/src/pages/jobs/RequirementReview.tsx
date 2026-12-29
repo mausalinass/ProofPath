@@ -17,6 +17,7 @@ const labels: Record<string, string> = {
   Contextual: 'Context only',
 }
 
+/** Loads the extracted requirements of a job for review. */
 export function RequirementReview({ job, refresh }: { job: JobSummary; refresh: () => void }) {
   const review = useQuery({
     queryKey: ['job-review', job.id, job.descriptionVersion],
@@ -36,6 +37,7 @@ export function RequirementReview({ job, refresh }: { job: JobSummary; refresh: 
   )
 }
 
+/** Lets the user correct, save and confirm the extracted requirements. */
 export function ReviewEditor({ review, onChanged }: { review: JobReview; onChanged?: () => void }) {
   const [draft, setDraft] = useState<RequirementDraftSet>(review.draft)
   const [acknowledged, setAcknowledged] = useState(false)
@@ -66,6 +68,7 @@ export function ReviewEditor({ review, onChanged }: { review: JobReview; onChang
         .filter((group) => group.items.length),
     [draft],
   )
+  /** Replaces one requirement in the draft. */
   function change(index: number, value: RequirementDraft) {
     setDraft({ requirements: draft.requirements.map((item, itemIndex) => (itemIndex === index ? value : item)) })
     setAcknowledged(false)
@@ -151,6 +154,7 @@ export function ReviewEditor({ review, onChanged }: { review: JobReview; onChang
   )
 }
 
+/** Editable fields of one requirement with its source quote. */
 function RequirementRow({
   item,
   index,

@@ -13,6 +13,7 @@ public static class KeyRingProtection
 {
     private static readonly XNamespace ProtectionNamespace = "http://schemas.asp.net/2015/03/dataProtection";
 
+    /// <summary>Encrypts the session key ring with the configured certificate; throws when encryption is required but not configured.</summary>
     public static void Configure(IDataProtectionBuilder builder, IConfiguration configuration)
     {
         var path = configuration["DataProtection:CertificatePath"];
@@ -26,6 +27,7 @@ public static class KeyRingProtection
         builder.ProtectKeysWithCertificate(certificate).UnprotectKeysWithAnyCertificate(certificate);
     }
 
+    /// <summary>Loads the key-encryption certificate; throws unless it has a private RSA key of at least 3072 bits.</summary>
     public static X509Certificate2 Load(IConfiguration configuration)
     {
         var path = configuration["DataProtection:CertificatePath"];
@@ -55,6 +57,7 @@ public static class KeyRingProtection
         return result;
     }
 
+    /// <summary>Writes a private SQL file that encrypts the plain keys of synthetic staging; it does not change the database.</summary>
     public static async Task PrepareStagingSqlAsync(IServiceProvider services, IConfiguration configuration, IHostEnvironment environment)
     {
         if (environment.EnvironmentName != "Staging" || configuration["Deployment:EnvironmentName"] != "staging" ||

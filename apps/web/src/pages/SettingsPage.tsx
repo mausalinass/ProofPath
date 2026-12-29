@@ -10,6 +10,7 @@ import { resumes } from '../api/resumes'
 import { ErrorNotice, Loading } from '../components/Feedback'
 import { navigate } from '../navigation'
 
+/** Language, motion, GitHub access and account deletion settings. */
 export function SettingsPage({ session }: { session: Session }) {
   const client = useQueryClient()
   const language = useLanguage()

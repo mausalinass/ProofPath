@@ -12,6 +12,7 @@ import './JobsPage.css'
 
 const blank: JobInput = { company: '', title: '', description: '', sourceUrl: '' }
 
+/** Lists, filters and adds saved jobs, and opens the detail of the selected one. */
 export function JobsPage() {
   const queryClient = useQueryClient()
   const listing = useQuery({

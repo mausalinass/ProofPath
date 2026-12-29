@@ -11,6 +11,7 @@ public sealed class PostgresAnalysisQueue(ProofPathDbContext database, IEnumerab
     // A handler has a four-minute timeout; the five-minute lease also covers persistence.
     private static readonly TimeSpan LeaseDuration = TimeSpan.FromMinutes(5);
 
+    /// <summary>Queues an analysis once per resource version; only failed or cancelled repository scans are queued again.</summary>
     public async Task<Guid> EnqueueAsync(string userId, AnalysisKind kind, Guid resourceId, string inputVersion, CancellationToken ct)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
@@ -34,6 +35,7 @@ public sealed class PostgresAnalysisQueue(ProofPathDbContext database, IEnumerab
             job.ResourceId == resourceId && job.InputVersion == inputVersion).Select(job => job.Id).SingleAsync(ct);
     }
 
+    /// <summary>Releases expired leases, then leases the oldest available job; safe with several workers.</summary>
     public async Task<AnalysisLease?> ClaimAsync(CancellationToken ct)
     {
         var now = DateTime.UtcNow;
@@ -58,6 +60,7 @@ public sealed class PostgresAnalysisQueue(ProofPathDbContext database, IEnumerab
             job.InputVersion, token, expires, job.Attempts);
     }
 
+    /// <summary>Stores the result and its derived data in one transaction, only while the lease is current.</summary>
     public async Task<bool> CompleteAsync(AnalysisLease lease, AnalysisOutput output, CancellationToken ct)
     {
         using var parsed = JsonDocument.Parse(output.ResultJson);
@@ -73,6 +76,7 @@ public sealed class PostgresAnalysisQueue(ProofPathDbContext database, IEnumerab
         await transaction.CommitAsync(ct); return true;
     }
 
+    /// <summary>Records a failure and schedules another attempt when it is retryable and attempts remain.</summary>
     public async Task<bool> FailAsync(AnalysisLease lease, string errorCode, bool retryable, CancellationToken ct, DateTimeOffset? retryNotBefore = null)
     {
         // Error codes are operational constants, never exception messages or provider response bodies.
@@ -106,16 +110,20 @@ public sealed class PostgresAnalysisQueue(ProofPathDbContext database, IEnumerab
         return true;
     }
 
+    /// <inheritdoc />
     public Task<bool> IsCurrentAsync(AnalysisLease lease, CancellationToken ct) => Current(lease, DateTime.UtcNow).AnyAsync(ct);
 
+    /// <summary>Query of the job, matched only while this lease still holds it.</summary>
     private IQueryable<AnalysisJob> Current(AnalysisLease lease, DateTime now) => database.AnalysisJobs.Where(job =>
         job.Id == lease.Id && job.CandidateProfileId == lease.CandidateProfileId && job.State == AnalysisState.Processing &&
         job.LeaseToken == lease.Token && job.LeaseExpiresAt > now);
 
+    /// <inheritdoc />
     public Task<AnalysisStatus?> GetAsync(string userId, Guid id, CancellationToken ct) => database.AnalysisJobs.AsNoTracking()
         .Where(job => database.CandidateProfiles.Any(profile => profile.Id == job.CandidateProfileId && profile.UserId == userId) && job.Id == id).Select(job => new AnalysisStatus(job.Id, job.Kind,
             job.ResourceId, job.State, job.Attempts, job.ErrorCode, job.Retryable, job.CreatedAt, job.UpdatedAt)).SingleOrDefaultAsync(ct);
 
+    /// <summary>Cancels a user's pending, running or failed job.</summary>
     public async Task<bool> CancelAsync(string userId, Guid id, CancellationToken ct)
     {
         var now = DateTime.UtcNow;
@@ -126,6 +134,7 @@ public sealed class PostgresAnalysisQueue(ProofPathDbContext database, IEnumerab
                 .SetProperty(job => job.UpdatedAt, now).SetProperty(job => job.Retryable, false), ct) == 1;
     }
 
+    /// <summary>Requeues a user's failed job when its failure was retryable.</summary>
     public async Task<bool> RetryAsync(string userId, Guid id, CancellationToken ct)
     {
         var now = DateTime.UtcNow;

@@ -4,10 +4,12 @@ namespace ProofPath.Infrastructure;
 
 public static class PortableStagingProfile
 {
+    /// <summary>Tells whether the app runs on a portable (non-AWS) staging host.</summary>
     public static bool IsEnabled(IConfiguration configuration) =>
         string.Equals(configuration["Deployment:Platform"], "Railway", StringComparison.OrdinalIgnoreCase) ||
         string.Equals(configuration["Deployment:Platform"], "Codespaces", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>Throws unless a portable host is closed-registration, synthetic-data staging with a single HTTPS origin.</summary>
     public static void Validate(IConfiguration configuration, string environmentName)
     {
         if (!IsEnabled(configuration)) return;

@@ -15,9 +15,11 @@ public static class SyntheticStagingAccounts
     public static Task SyncTestAPasswordAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment)
         => SyncPasswordAsync(services, config, environment, "A", TestAEmail, TestBEmail);
 
+    /// <summary>Sets the configured password of synthetic account B, keeping its data and account A unchanged.</summary>
     public static Task SyncTestBPasswordAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment)
         => SyncPasswordAsync(services, config, environment, "B", TestBEmail, TestAEmail);
 
+    /// <summary>Sets one synthetic account's password in a transaction that rolls back if any other data changes.</summary>
     private static async Task SyncPasswordAsync(IServiceProvider services, IConfiguration config, IHostEnvironment environment,
         string label, string email, string otherEmail)
     {
@@ -56,9 +58,11 @@ public static class SyntheticStagingAccounts
             throw new InvalidOperationException("Preservation check failed; password synchronization rolled back.");
         await transaction.CommitAsync();
 
+        // Snapshot of the other account, used to prove it did not change.
         async Task<string> OtherIdentityAsync() => System.Text.Json.JsonSerializer.Serialize(await database.Users.AsNoTracking()
             .Where(u => u.Email == otherEmail).Select(u => new { u.Id, u.PasswordHash, u.SecurityStamp, u.ConcurrencyStamp, u.AccessFailedCount, u.LockoutEnd }).SingleAsync());
 
+        // Snapshot of the account's saved data, used to prove it did not change.
         async Task<string> SavedDataAsync()
         {
             var profiles = await database.CandidateProfiles.AsNoTracking().Where(p => p.UserId == user.Id).OrderBy(p => p.Id).ToArrayAsync();

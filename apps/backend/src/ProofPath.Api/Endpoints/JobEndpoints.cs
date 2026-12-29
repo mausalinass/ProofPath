@@ -6,6 +6,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class JobEndpoints
 {
+    /// <summary>Maps the job, requirement review and skill catalog routes.</summary>
     public static IEndpointRouteBuilder MapJobEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/jobs").RequireAuthorization();
@@ -33,6 +34,7 @@ public static class JobEndpoints
         { await workspace.ConfirmAsync(user.UserId(), id, request.Revision, ct); return Results.NoContent(); });
         return endpoints;
     }
+    /// <summary>User-facing text for a job error code.</summary>
     private static string Message(string code) => code switch
     {
         "JOB_DESCRIPTION_LENGTH" => "Enter a job description between 100 and 50,000 characters.",

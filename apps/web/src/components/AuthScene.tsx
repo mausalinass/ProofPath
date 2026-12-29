@@ -1,5 +1,6 @@
 import { t } from '../i18n'
 import { ProgressPath } from './ProgressPath'
+/** Illustration shown next to the account forms. */
 export function AuthScene() {
   return (
     <aside className="auth-art">

@@ -24,6 +24,7 @@ import './App.css'
 import './Progress.css'
 import './ApprovedScreens.css'
 
+/** Application shell: picks the page for the current path, guards private pages and draws the navigation. */
 export default function App() {
   const location = usePath(),
     path = location.split('?')[0]
@@ -67,6 +68,7 @@ export default function App() {
       )
   }, [path, language])
   useEffect(() => {
+    /** Turns clicks on same-site links into in-app navigation, leaving modified clicks and downloads to the browser. */
     function follow(event: globalThis.MouseEvent) {
       const target = event.target instanceof Element ? event.target : null
       const anchor = target?.closest('a')

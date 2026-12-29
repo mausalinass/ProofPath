@@ -19,6 +19,7 @@ const themes = [
   'MENTORING',
 ]
 const contexts = ['SkillsSection', 'ExperienceStatement', 'ProjectStatement', 'Education', 'Certification', 'Other']
+/** Translates an option label. */
 const label = (text: string) => t(text)
 const errors: Record<string, string> = {
   PROVIDER_NOT_CONFIGURED:
@@ -35,6 +36,7 @@ const errors: Record<string, string> = {
     'The extraction was incomplete. Upload a shorter résumé or contact the workspace administrator.',
 }
 
+/** Uploads résumés and lists their versions. */
 export function ResumePage() {
   const client = useQueryClient()
   const fileInput = useRef<HTMLInputElement>(null)
@@ -147,6 +149,7 @@ export function ResumePage() {
   )
 }
 
+/** One résumé version with its processing status and review. */
 function ResumeVersion({ resume }: { resume: ResumeSummary }) {
   const client = useQueryClient()
   const job = useQuery({
@@ -232,6 +235,7 @@ function ResumeVersion({ resume }: { resume: ResumeSummary }) {
   )
 }
 
+/** Editable source reference and quote that back an extracted item. */
 function Citation({
   item,
   blocks,
@@ -280,6 +284,7 @@ function Citation({
   )
 }
 
+/** Lets the user correct and confirm the facts extracted from a résumé. */
 export function ReviewEditor({ review }: { review: ResumeReview }) {
   const client = useQueryClient()
   const [draft, setDraft] = useState<ResumeDraft>(review.draft)
@@ -302,6 +307,7 @@ export function ReviewEditor({ review }: { review: ResumeReview }) {
     },
   })
   const busy = save.isPending || confirm.isPending
+  /** Replaces the draft and requires a new save and confirmation. */
   function update(value: ResumeDraft) {
     setDraft(value)
     setDirty(true)
@@ -309,6 +315,7 @@ export function ReviewEditor({ review }: { review: ResumeReview }) {
     save.reset()
     confirm.reset()
   }
+  /** Changes some fields of one fact. */
   function fact(index: number, patch: Partial<FactDraft>) {
     update({ ...draft, facts: draft.facts.map((value, i) => (i === index ? { ...value, ...patch } : value)) })
   }

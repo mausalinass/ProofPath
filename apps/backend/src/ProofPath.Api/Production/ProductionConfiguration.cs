@@ -2,6 +2,7 @@ namespace ProofPath.Api.Production;
 
 public static class ProductionConfiguration
 {
+    /// <summary>Stops a hosted deployment from starting with unsafe or incomplete configuration.</summary>
     public static void Validate(IConfiguration configuration, IHostEnvironment environment)
     {
         ProofPath.Infrastructure.PortableStagingProfile.Validate(configuration, environment.EnvironmentName);
@@ -55,6 +56,7 @@ public static class ProductionConfiguration
             Require(!string.IsNullOrWhiteSpace(configuration[key]) && !string.Equals(configuration[key], "REPLACE", StringComparison.Ordinal), $"Configure {key} securely for production.");
     }
 
+    /// <summary>Throws with the given message when the condition is not met.</summary>
     private static void Require(bool condition, string message)
     {
         if (!condition) throw new InvalidOperationException(message);

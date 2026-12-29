@@ -9,6 +9,7 @@ import { MatchResultView } from './MatchResultView'
 
 const recommendationStatuses: RecommendationStatus[] = ['Open', 'InProgress', 'Completed', 'Dismissed']
 
+/** Calculates and shows the match of a job with its recommendations and score history. */
 export function MatchPanel({ jobId, sourceUrl }: { jobId: string; sourceUrl?: string | null }) {
   const queryClient = useQueryClient()
   const requestedMatch = new URLSearchParams(window.location.search).get('match')
@@ -110,6 +111,7 @@ export function MatchPanel({ jobId, sourceUrl }: { jobId: string; sourceUrl?: st
   )
 }
 
+/** Ranked recommendations with an editable status. */
 function RecommendationPanel({
   jobId,
   items,
@@ -171,6 +173,7 @@ function RecommendationPanel({
   )
 }
 
+/** Timeline of saved scores. */
 function ScoreHistory({ items, loading }: { items: ScoreHistoryPoint[]; loading: boolean }) {
   return (
     <section className="score-history" aria-labelledby="score-history-title">

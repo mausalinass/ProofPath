@@ -13,6 +13,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class CandidateEndpoints
 {
+    /// <summary>Maps the profile, home summary and account deletion routes.</summary>
     public static IEndpointRouteBuilder MapCandidateEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1").RequireAuthorization();

@@ -5,6 +5,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class AnalysisEndpoints
 {
+    /// <summary>Maps the status, cancel and retry routes of the user's analyses.</summary>
     public static IEndpointRouteBuilder MapAnalysisEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/analysis-jobs").RequireAuthorization();

@@ -7,6 +7,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class GitHubEndpoints
 {
+    /// <summary>Maps the GitHub connection, repository selection, scan and evidence routes.</summary>
     public static IEndpointRouteBuilder MapGitHubEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/github").RequireAuthorization();
@@ -73,9 +74,11 @@ public static class GitHubEndpoints
         group.MapGet("/evidence", (ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) => workspace.EvidenceAsync(user.UserId(), ct));
         return endpoints;
     }
+    /// <summary>Tells whether the request comes from browser navigation rather than an API client.</summary>
     private static bool WantsHtml(HttpRequest request) => request.Headers.Accept.Any(value =>
         value?.Contains("text/html", StringComparison.OrdinalIgnoreCase) == true);
 
+    /// <summary>Redirects a failed GitHub callback to the GitHub page with a known error code.</summary>
     private static IResult CallbackError(string code)
     {
         // Fixed same-origin destination; never echo provider descriptions, state, or authorization codes.
@@ -85,6 +88,7 @@ public static class GitHubEndpoints
         return Results.Redirect("/onboarding/github?github_error=" + safe);
     }
 
+    /// <summary>User-facing text for a GitHub error code.</summary>
     private static string Message(string code) => code switch
     {
         "GITHUB_NOT_CONFIGURED" => "GitHub App credentials are not configured for this environment.",

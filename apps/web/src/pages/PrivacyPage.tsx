@@ -1,5 +1,6 @@
 import { t } from '../i18n'
 import { BRAND_NAME } from '../brand'
+/** Privacy notice. */
 export function PrivacyPage() {
   return (
     <section className="approved-privacy">

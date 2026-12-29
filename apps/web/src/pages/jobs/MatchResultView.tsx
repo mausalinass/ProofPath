@@ -2,6 +2,7 @@ import { systemText } from '../../i18n/systemText'
 import { t, formatDate } from '../../i18n'
 import type { MatchView } from '../../api/jobs'
 
+/** Shows a match result: overview, details or both. */
 export function MatchResultView({
   match,
   historyCount,

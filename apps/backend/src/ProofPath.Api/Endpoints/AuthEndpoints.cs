@@ -11,6 +11,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class AuthEndpoints
 {
+    /// <summary>Maps the account routes: registration, sessions, email verification and password recovery.</summary>
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder endpoints, string prefix = "/api/auth")
     {
         endpoints.MapPost($"{prefix}/register", async (
@@ -211,8 +212,11 @@ public static class AuthEndpoints
         return endpoints;
     }
 
+    /// <summary>Encodes an identity token for use in a link.</summary>
     private static string EncodeToken(string token) => WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+    /// <summary>Tells whether the email is present and within the length limit.</summary>
     private static bool IsValidEmailInput(string? email) => email is { Length: <= 256 } && !string.IsNullOrWhiteSpace(email);
+    /// <summary>Decodes a token taken from a link; returns false when it is malformed.</summary>
     private static bool TryDecodeToken(string? value, out string token)
     {
         token = "";

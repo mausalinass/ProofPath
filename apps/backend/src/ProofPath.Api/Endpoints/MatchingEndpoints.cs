@@ -5,6 +5,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class MatchingEndpoints
 {
+    /// <summary>Maps the routes that calculate and read job matches.</summary>
     public static IEndpointRouteBuilder MapMatchingEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/jobs/{jobId:guid}/matches").RequireAuthorization();

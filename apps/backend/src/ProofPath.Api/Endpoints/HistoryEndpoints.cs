@@ -6,6 +6,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class HistoryEndpoints
 {
+    /// <summary>Maps the paginated analysis and match history routes.</summary>
     public static IEndpointRouteBuilder MapHistoryEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/profile/history").RequireAuthorization();
@@ -20,6 +21,7 @@ public static class HistoryEndpoints
         return endpoints;
     }
 
+    /// <summary>Validates the page size and cursor, then returns one page with the cursor of the next.</summary>
     private static async Task<IResult> ReadPageAsync<T>(int? limit, string? cursor,
         Func<HistoryPosition?, int, Task<T[]>> read, Func<T, HistoryPosition> getPosition)
     {

@@ -23,6 +23,7 @@ type Match = {
   coverage: number
 }
 type Page<T> = { items: T[]; nextCursor: string | null }
+/** Past analyses and match results, loaded page by page. */
 export function HistoryPage() {
   const [tab, setTab] = useState<'matches' | 'evaluations'>('matches')
   const result = useInfiniteQuery({

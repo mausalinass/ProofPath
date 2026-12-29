@@ -13,6 +13,7 @@ export type Home = { profile: Profile | null; profileComplete: boolean; nextActi
 
 export class ApiError extends Error {
   status: number
+  /** Creates an API failure with its HTTP status and a message for the user. */
   constructor(status: number, message: string) {
     super(message)
     this.status = status
@@ -20,6 +21,7 @@ export class ApiError extends Error {
 }
 
 const base = import.meta.env.VITE_API_URL ?? ''
+/** Calls the API with the session cookie, adding the CSRF token to writes; throws ApiError on failure. */
 export async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const headers: Record<string, string> = {}
   if (method !== 'GET') {

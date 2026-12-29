@@ -15,6 +15,7 @@ public sealed class DatabaseTenantContext(IHttpContextAccessor httpContext) : Db
             ? user.FindFirstValue(ClaimTypes.NameIdentifier) ?? ""
             : "";
 
+    /// <summary>Creates the command that sets the current user for row-level security.</summary>
     private DbCommand CreateCommand(DbConnection connection)
     {
         var command = connection.CreateCommand();
@@ -26,12 +27,14 @@ public sealed class DatabaseTenantContext(IHttpContextAccessor httpContext) : Db
         return command;
     }
 
+    /// <summary>Sets the current user on every opened connection.</summary>
     public override void ConnectionOpened(DbConnection connection, ConnectionEndEventData eventData)
     {
         using var command = CreateCommand(connection);
         command.ExecuteNonQuery();
     }
 
+    /// <summary>Sets the current user on every opened connection.</summary>
     public override async Task ConnectionOpenedAsync(DbConnection connection, ConnectionEndEventData eventData,
         CancellationToken cancellationToken = default)
     {

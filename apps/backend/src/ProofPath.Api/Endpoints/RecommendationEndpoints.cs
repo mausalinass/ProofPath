@@ -6,6 +6,7 @@ namespace ProofPath.Api.Endpoints;
 
 public static class RecommendationEndpoints
 {
+    /// <summary>Maps the application tracking, recommendation, rescan and score history routes.</summary>
     public static IEndpointRouteBuilder MapRecommendationEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/v1/jobs/{jobId:guid}").RequireAuthorization();

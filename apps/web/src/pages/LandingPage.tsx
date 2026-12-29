@@ -1,6 +1,7 @@
 import { t } from '../i18n'
 import { CollageArt } from '../components/CollageArt'
 import { ProgressPath } from '../components/ProgressPath'
+/** Public presentation of the product. */
 export function LandingPage() {
   const destination = import.meta.env.DEV || import.meta.env.VITE_REGISTRATION_ENABLED === 'true' ? '/signup' : '/login'
   return (

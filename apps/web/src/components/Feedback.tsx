@@ -1,4 +1,5 @@
 import { t } from '../i18n'
+/** Error message, one line per problem, with an optional retry button. */
 export function ErrorNotice({ message, retry }: { message: string; retry?: () => void }) {
   return (
     <div className="notice error" role="alert">
@@ -17,6 +18,7 @@ export function ErrorNotice({ message, retry }: { message: string; retry?: () =>
     </div>
   )
 }
+/** Loading message announced to assistive technology. */
 export function Loading({ message = 'Loading your workspace…' }: { message?: string }) {
   return (
     <p className="notice" role="status">
