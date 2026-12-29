@@ -48,10 +48,13 @@ export function open(sealed, passphrase) {
   }
 }
 
+/** Keep the lines that explain a failure, or the start of the text when none does. */
+const failure = text => (text.split(/\r?\n/).filter(line => /error|fatal|denied/i.test(line)).join('\n') || text.trim()).slice(0, 600);
+
 /** Run Docker with optional input and return its raw output; errors never include the environment. */
 function docker(args, { input, env } = {}) {
   const result = spawnSync('docker', args, { input, env: { ...process.env, ...env }, maxBuffer: MAX_BYTES, windowsHide: true });
-  if (result.status !== 0) throw new Error(`docker ${args[0]} failed: ${String(result.stderr ?? result.error).trim().slice(-600)}`);
+  if (result.status !== 0) throw new Error(`docker ${args[0]} failed: ${failure(String(result.stderr ?? result.error))}`);
   return result.stdout;
 }
 
@@ -99,6 +102,9 @@ export async function downloadFiles({ origin, bucket, key }, request = fetch) {
   }
 }
 
+/** Drop the hosted provider's internal column marker, which standard PostgreSQL rejects; everything else is kept. */
+export const portableSchema = sql => sql.replace(/^ALTER TABLE ONLY \S+ ALTER COLUMN \S+ SET \(pg_attver=\d+\);\r?$/gm, '');
+
 /** Pack a dump and files into one encrypted backup. */
 export const pack = ({ dump, rows, files }, passphrase) =>
   seal(Buffer.from(JSON.stringify({ createdAt: new Date().toISOString(), rows, dumpSha256: sha256(dump), dump: dump.toString('base64'), files })), passphrase);
@@ -116,7 +122,9 @@ export async function verify(sealed, passphrase) {
     const sql = text => docker(['exec', '-i', name, 'psql', '-XAtq', '-v', 'ON_ERROR_STOP=1', '-h', '127.0.0.1', '-U', 'postgres'], { input: text }).toString().trim();
     await ready(name);
     sql(ROLES.map(role => `CREATE ROLE ${role} NOLOGIN;`).join('\n') + '\nDROP SCHEMA public CASCADE;');
-    docker(['exec', '-i', name, 'pg_restore', '--exit-on-error', '--no-owner', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'postgres'], { input: dump });
+    const schema = docker(['exec', '-i', name, 'pg_restore', '--no-owner', '--section=pre-data', '--file=-'], { input: dump }).toString();
+    sql(portableSchema(schema));
+    docker(['exec', '-i', name, 'pg_restore', '--exit-on-error', '--no-owner', '--section=data', '--section=post-data', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'postgres'], { input: dump });
     const rows = sql(COUNTS).split(/\r?\n/);
     if (rows.join() !== backup.rows.join()) throw new Error('Restored row counts differ from the source.');
     const keys = sql(`SELECT "StorageKey" FROM public."Resumes" ORDER BY 1`).split(/\r?\n/).filter(Boolean);

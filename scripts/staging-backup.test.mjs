@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import test from 'node:test';
-import { downloadFiles, dumpDatabase, open, pack, seal, verify } from './staging-backup.mjs';
+import { downloadFiles, dumpDatabase, open, pack, portableSchema, seal, verify } from './staging-backup.mjs';
 
 const passphrase = 'synthetic-passphrase-only';
 const key = 'a'.repeat(32);
@@ -23,6 +23,11 @@ test('a sealed backup hides its content and rejects a wrong passphrase or any ch
   sealed[sealed.length - 1] ^= 1;
   assert.throws(() => open(sealed, passphrase), /damaged/);
   assert.throws(() => open(Buffer.from('other file'), passphrase), /not a Progress backup/);
+});
+
+test('drops only the hosted column marker from the schema', () => {
+  const kept = 'ALTER TABLE ONLY public."Jobs" ALTER COLUMN "Id" SET STATISTICS 10;\nALTER TABLE ONLY public."Jobs" ALTER COLUMN "Id" SET (n_distinct=5);\n';
+  assert.equal(portableSchema(kept + 'ALTER TABLE ONLY public."Jobs" ALTER COLUMN "Id" SET (pg_attver=134525264);\n'), kept + '\n');
 });
 
 test('downloads every page of private files without following redirects', async () => {
