@@ -259,20 +259,8 @@
   },
   {
     "path": "apps/backend/Dockerfile.api",
-    "hash": "0f9c9ae335d0c3929dfeeef41751ff1e9103afa053445e0f1f1f407dafcf0990",
-    "count": 3,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/Dockerfile.api",
     "hash": "a9311de2f914361cb3f626af8cb3f70f4a4d68ae80a250eaed9f7cf3d774297b",
     "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/Dockerfile.worker",
-    "hash": "3f77ad3f3b477fe2573bf30bfc22cda26fe495f5fec32bfc1c5a326ade141917",
-    "count": 3,
     "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
   },
   {
@@ -6624,18 +6612,6 @@
     "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
   },
   {
-    "path": "apps/web/e2e/collage.spec.ts",
-    "hash": "69bf60d3325847a2f2f11ca945e93d10c2376c6fa7f107c3c05ce25b55cfa35b",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/web/e2e/sprint3-5.spec.ts",
-    "hash": "ef7f5d4d30fb8ecd7c7c22d94bde3de114fb60544eaa1b00cfffba1152399f0f",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
     "path": "apps/web/playwright.config.ts",
     "hash": "78a60e9735b8721b0f8fd639bd710a8d9bb496e97edf9833ad74fc5d233012db",
     "count": 1,
@@ -8286,12 +8262,6 @@
     "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
   },
   {
-    "path": "docs/Portable_Staging_Migration.md",
-    "hash": "2d42ade511e028e5f49b267b1b082fcf510bcd292dd41faebea53bb06bb8d6de",
-    "count": 1,
-    "reason": "Reviewed portable-staging technical namespace, assembly, existing database-role/cookie identity or fixed GitHub repository reference. Public brand remains Progress."
-  },
-  {
     "path": "infra/portable/railway/.railway/railway.ts",
     "hash": "26b515a5f8854da91ed2eecd51f6ec2b9d77ae6edd9a835e34d3ea914b36c94a",
     "count": 1,
@@ -8614,5 +8584,41 @@
     "hash": "892c68fd337433e4086678fa636063aa7d3b73fea0b10416673f15831147b4e5",
     "count": 1,
     "reason": "Existing internal namespace compatibility for bounded abuse protection; not user-visible branding."
+  },
+  {
+    "path": "apps/web/staging-proxy.mjs",
+    "hash": "149d1560d82956742a4e1cc1a98a0bd2419dd95af5ff7b60b449102cd7f28205",
+    "count": 1,
+    "reason": "Existing session-cookie names, repository identifier or staging tooling reference; not user-visible branding."
+  },
+  {
+    "path": "docs/Vercel_Codespaces_Staging_Status.md",
+    "hash": "9a99fe2b69a535b166320dd71c35b6c9bc3645c2ec369e42c79888510bb835be",
+    "count": 1,
+    "reason": "Existing session-cookie names, repository identifier or staging tooling reference; not user-visible branding."
+  },
+  {
+    "path": "docs/Vercel_Codespaces_Staging_Status.md",
+    "hash": "fd3bfc657589edb9b7426831c65efacab8f233e1f89f2252ef875558be4a2f42",
+    "count": 1,
+    "reason": "Existing session-cookie names, repository identifier or staging tooling reference; not user-visible branding."
+  },
+  {
+    "path": "scripts/staging-cookie-bridge.test.mjs",
+    "hash": "b40cefeadd9d6e0c36e5fdd1b7267cfe5e750f1e3a447654573976073ec4f583",
+    "count": 3,
+    "reason": "Existing session-cookie names, repository identifier or staging tooling reference; not user-visible branding."
+  },
+  {
+    "path": "scripts/staging-cookie-bridge.test.mjs",
+    "hash": "b9e2fcc3fe8e217b458f6ab4af8244850eb59b0a171ea6b805345b996391961d",
+    "count": 3,
+    "reason": "Existing session-cookie names, repository identifier or staging tooling reference; not user-visible branding."
+  },
+  {
+    "path": "scripts/staging-cookie-bridge.test.mjs",
+    "hash": "5b1d8dbb4f25a654c23edbade8d3cfc4151aa9b8f543051bb8a997c1eff70af8",
+    "count": 1,
+    "reason": "Existing session-cookie names, repository identifier or staging tooling reference; not user-visible branding."
   }
 ]
