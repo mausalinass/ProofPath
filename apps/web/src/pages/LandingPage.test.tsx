@@ -8,7 +8,9 @@ describe('LandingPage', () => {
   it('explains the product and provides clear entry points', () => {
     setLanguage('es')
     render(<LandingPage />)
-    expect(screen.getByRole('heading', { name: /Tu próximo paso.*empieza con lo.*que ya construiste/ })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: /Tu próximo paso.*empieza con lo.*que ya construiste/ }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Construir mi perfil/ })).toHaveAttribute('href', '/signup')
     expect(screen.getByRole('link', { name: /Conocer la privacidad/ })).toHaveAttribute('href', '/privacy')
   })
