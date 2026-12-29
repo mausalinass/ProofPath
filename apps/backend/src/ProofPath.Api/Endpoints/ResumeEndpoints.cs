@@ -73,12 +73,12 @@ public static class ResumeEndpoints
         "UNSAFE_DOCX_CONTAINER" => "Save a DOCX without macros, embedded objects or external templates.",
         "MALWARE_DETECTED" => "The security scan rejected this file. Export a fresh copy from a trusted source.",
         "FILE_SECURITY_UNAVAILABLE" => "The security scanner is temporarily unavailable. Try again shortly.",
-        "FILE_TOO_LARGE" => "Choose a rÃ©sumÃ© smaller than 10 MB.",
-        "PROFILE_REQUIRED" => "Complete your professional profile before uploading a rÃ©sumÃ©.",
+        "FILE_TOO_LARGE" => "Choose a résumé smaller than 10 MB.",
+        "PROFILE_REQUIRED" => "Complete your professional profile before uploading a résumé.",
         "REVIEW_CONFLICT" => "This review changed in another tab. Reload before saving.",
         "EXTRACTION_ALREADY_CONFIRMED" => "This version is already confirmed. Upload a new version to replace it.",
         "INVALID_REVIEW" => "Review the fields and keep valid source citations. Scores and strength cannot be edited.",
-        _ => "The rÃ©sumÃ© could not be accepted. Use a valid text-based PDF or DOCX without macros, embedded files or encryption."
+        _ => "The résumé could not be accepted. Use a valid text-based PDF or DOCX without macros, embedded files or encryption."
     };
     [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
     public sealed record ReviewRequest(int Revision, ResumeDraft Draft);
