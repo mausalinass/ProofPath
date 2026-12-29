@@ -13,7 +13,7 @@ public static class GitHubEndpoints
         group.AddEndpointFilter(async (context, next) =>
         {
             try { return await next(context); }
-            catch (GitHubProblem problem) { return Results.Problem(Message(problem.Code), statusCode: problem.Status, extensions: new Dictionary<string, object?> { ["code"] = problem.Code }); }
+            catch (GitHubProblem problem) { return EndpointSupport.CodedProblem(problem.Code, Message(problem.Code), problem.Status); }
             catch (AnalysisFailure failure)
             {
                 if (failure.RetryNotBefore is { } retryAt)
@@ -25,13 +25,12 @@ public static class GitHubEndpoints
                     "GITHUB_APP_CREDENTIALS" => 503,
                     _ => 502
                 };
-                return Results.Problem(Message(failure.Code), statusCode: status,
-                    extensions: new Dictionary<string, object?> { ["code"] = failure.Code });
+                return EndpointSupport.CodedProblem(failure.Code, Message(failure.Code), status);
             }
         });
-        group.MapGet("/status", (ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) => workspace.StatusAsync(UserId(user), ct));
+        group.MapGet("/status", (ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) => workspace.StatusAsync(user.UserId(), ct));
         group.MapPost("/connect", async (ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) =>
-            Results.Ok(new { url = (await workspace.BeginConnectionAsync(UserId(user), ct)).ToString() }));
+            Results.Ok(new { url = (await workspace.BeginConnectionAsync(user.UserId(), ct)).ToString() }));
         group.MapGet("/callback", async (string? state, string? code, long? installation_id, string? setup_action, string? error,
             ClaimsPrincipal user, IGitHubWorkspace workspace, IConfiguration configuration, HttpRequest request, CancellationToken ct) =>
         {
@@ -40,9 +39,9 @@ public static class GitHubEndpoints
                 if (error is not null) throw new GitHubProblem("GITHUB_INSTALLATION_NOT_AUTHORIZED", 403);
                 if (string.IsNullOrWhiteSpace(state)) throw new GitHubProblem("GITHUB_STATE_INVALID");
                 if (code is null && installation_id is long installationId && setup_action is not null)
-                    return Results.Redirect((await workspace.AuthorizeInstallationAsync(UserId(user), state, installationId, setup_action, ct)).ToString());
+                    return Results.Redirect((await workspace.AuthorizeInstallationAsync(user.UserId(), state, installationId, setup_action, ct)).ToString());
                 if (code is null || setup_action is not null) throw new GitHubProblem("GITHUB_STATE_INVALID");
-                var next = await workspace.CompleteConnectionAsync(UserId(user), state, code, installation_id, ct);
+                var next = await workspace.CompleteConnectionAsync(user.UserId(), state, code, installation_id, ct);
                 if (next is not null) return Results.Redirect(next.ToString());
                 return Results.Redirect(configuration["Frontend:GitHubReturnUrl"] ?? "http://localhost:5173/onboarding/github?github=connected");
             }
@@ -56,22 +55,22 @@ public static class GitHubEndpoints
             }
         });
         group.MapPost("/disconnect", async (ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) =>
-        { await workspace.DisconnectAsync(UserId(user), ct); return Results.NoContent(); });
+        { await workspace.DisconnectAsync(user.UserId(), ct); return Results.NoContent(); });
         group.MapGet("/repositories", (bool? sync, ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) =>
-            workspace.RepositoriesAsync(UserId(user), sync == true, ct));
+            workspace.RepositoriesAsync(user.UserId(), sync == true, ct));
         group.MapPut("/repositories/selection", async (SelectionRequest request, ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) =>
         {
             if (request.RepositoryIds is null) return Results.BadRequest();
-            await workspace.SaveSelectionAsync(UserId(user), request.RepositoryIds, ct);
+            await workspace.SaveSelectionAsync(user.UserId(), request.RepositoryIds, ct);
             return Results.NoContent();
         });
         group.MapPut("/repositories/selection/{repositoryId:long}", async (long repositoryId, ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) =>
-        { await workspace.SetRepositorySelectionAsync(UserId(user), repositoryId, include: true, ct); return Results.NoContent(); });
+        { await workspace.SetRepositorySelectionAsync(user.UserId(), repositoryId, include: true, ct); return Results.NoContent(); });
         group.MapDelete("/repositories/selection/{repositoryId:long}", async (long repositoryId, ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) =>
-        { await workspace.SetRepositorySelectionAsync(UserId(user), repositoryId, include: false, ct); return Results.NoContent(); });
+        { await workspace.SetRepositorySelectionAsync(user.UserId(), repositoryId, include: false, ct); return Results.NoContent(); });
         group.MapPost("/scans", async (ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) =>
-        { var ids = await workspace.ScanAsync(UserId(user), ct); return Results.Accepted(value: new { analysisJobIds = ids }); });
-        group.MapGet("/evidence", (ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) => workspace.EvidenceAsync(UserId(user), ct));
+        { var ids = await workspace.ScanAsync(user.UserId(), ct); return Results.Accepted(value: new { analysisJobIds = ids }); });
+        group.MapGet("/evidence", (ClaimsPrincipal user, IGitHubWorkspace workspace, CancellationToken ct) => workspace.EvidenceAsync(user.UserId(), ct));
         return endpoints;
     }
     private static bool WantsHtml(HttpRequest request) => request.Headers.Accept.Any(value =>
@@ -86,7 +85,6 @@ public static class GitHubEndpoints
         return Results.Redirect("/onboarding/github?github_error=" + safe);
     }
 
-    private static string UserId(ClaimsPrincipal user) => user.FindFirstValue(ClaimTypes.NameIdentifier)!;
     private static string Message(string code) => code switch
     {
         "GITHUB_NOT_CONFIGURED" => "GitHub App credentials are not configured for this environment.",

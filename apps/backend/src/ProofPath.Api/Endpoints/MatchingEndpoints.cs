@@ -19,22 +19,20 @@ public static class MatchingEndpoints
                     "JOB_NOT_FOUND" => "The job was not found.",
                     _ => "The match could not be calculated."
                 };
-                return Results.Problem(message, statusCode: problem.Status,
-                    extensions: new Dictionary<string, object?> { ["code"] = problem.Code });
+                return EndpointSupport.CodedProblem(problem.Code, message, problem.Status);
             }
         });
         group.MapPost("/", async (Guid jobId, ClaimsPrincipal user, IMatchingWorkspace workspace, CancellationToken ct) =>
         {
-            var result = await workspace.CalculateAsync(UserId(user), jobId, ct);
+            var result = await workspace.CalculateAsync(user.UserId(), jobId, ct);
             return Results.Created($"/api/v1/jobs/{jobId}/matches/{result.Id}", result);
         });
         group.MapGet("/", (Guid jobId, ClaimsPrincipal user, IMatchingWorkspace workspace, CancellationToken ct) =>
-            workspace.ListAsync(UserId(user), jobId, ct));
+            workspace.ListAsync(user.UserId(), jobId, ct));
         group.MapGet("/latest", async (Guid jobId, ClaimsPrincipal user, IMatchingWorkspace workspace, CancellationToken ct) =>
-            await workspace.LatestAsync(UserId(user), jobId, ct) is { } result ? Results.Ok(result) : Results.NotFound());
+            await workspace.LatestAsync(user.UserId(), jobId, ct) is { } result ? Results.Ok(result) : Results.NotFound());
         group.MapGet("/{matchId:guid}", async (Guid jobId, Guid matchId, ClaimsPrincipal user, IMatchingWorkspace workspace, CancellationToken ct) =>
-            await workspace.GetAsync(UserId(user), jobId, matchId, ct) is { } result ? Results.Ok(result) : Results.NotFound());
+            await workspace.GetAsync(user.UserId(), jobId, matchId, ct) is { } result ? Results.Ok(result) : Results.NotFound());
         return endpoints;
     }
-    private static string UserId(ClaimsPrincipal user) => user.FindFirstValue(ClaimTypes.NameIdentifier)!;
 }

@@ -18,7 +18,7 @@ public static class CandidateEndpoints
         var group = endpoints.MapGroup("/api/v1").RequireAuthorization();
         group.MapGet("/profile", async (ClaimsPrincipal user, CandidateProfileService profiles, CancellationToken ct) =>
         {
-            var profile = await profiles.GetAsync(user.FindFirstValue(ClaimTypes.NameIdentifier)!, ct);
+            var profile = await profiles.GetAsync(user.UserId(), ct);
             return profile is null ? Results.NotFound() : Results.Ok(profile);
         });
         group.MapPut("/profile", async (ProfileRequest request, ClaimsPrincipal user,
@@ -28,12 +28,12 @@ public static class CandidateEndpoints
                 request.WorkAuthorization, request.EducationSummary);
             var errors = input.Validate();
             if (errors.Count != 0) return Results.ValidationProblem(errors);
-            return Results.Ok(await profiles.SaveAsync(user.FindFirstValue(ClaimTypes.NameIdentifier)!,
+            return Results.Ok(await profiles.SaveAsync(user.UserId(),
                 input, ct));
         });
         group.MapGet("/home", async (ClaimsPrincipal user, CandidateProfileService profiles, ProofPathDbContext database, CancellationToken ct) =>
         {
-            var profile = await profiles.GetAsync(user.FindFirstValue(ClaimTypes.NameIdentifier)!, ct);
+            var profile = await profiles.GetAsync(user.UserId(), ct);
             return Results.Ok(new
             {
                 profile,
@@ -49,11 +49,10 @@ public static class CandidateEndpoints
             UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
             ProofPathDbContext database, IGitHubProvider github, CancellationToken ct) =>
         {
-            var user = await users.FindByIdAsync(principal.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var user = await users.FindByIdAsync(principal.UserId());
             if (user is null) return Results.Unauthorized();
             if (!request.Confirm || string.IsNullOrEmpty(request.Password) || !await users.CheckPasswordAsync(user, request.Password))
-                return Results.Problem("Confirm deletion and provide your current password.", statusCode: 400,
-                    extensions: new Dictionary<string, object?> { ["code"] = "ACCOUNT_CONFIRMATION_REQUIRED" });
+                return EndpointSupport.CodedProblem("ACCOUNT_CONFIRMATION_REQUIRED", "Confirm deletion and provide your current password.", 400);
             await using var transaction = await database.Database.BeginTransactionAsync();
             var profiles = await database.CandidateProfiles.FromSqlInterpolated($"""SELECT * FROM "CandidateProfiles" WHERE "UserId" = {user.Id} FOR UPDATE""").ToListAsync();
             var profileIds = profiles.Select(profile => profile.Id).ToArray();

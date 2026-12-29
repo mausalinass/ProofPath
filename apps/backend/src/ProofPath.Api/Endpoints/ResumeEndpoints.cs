@@ -14,11 +14,10 @@ public static class ResumeEndpoints
         group.AddEndpointFilter(async (context, next) =>
         {
             try { return await next(context); }
-            catch (ResumeProblem problem) { return Results.Problem(Message(problem.Code), statusCode: problem.Status, extensions: new Dictionary<string, object?> { ["code"] = problem.Code }); }
-            catch (InvalidDataException) { return Results.Problem("Choose one PDF or DOCX file up to 10 MB.", statusCode: 400,
-                extensions: new Dictionary<string, object?> { ["code"] = "INVALID_MULTIPART" }); }
+            catch (ResumeProblem problem) { return EndpointSupport.CodedProblem(problem.Code, Message(problem.Code), problem.Status); }
+            catch (InvalidDataException) { return EndpointSupport.CodedProblem("INVALID_MULTIPART", "Choose one PDF or DOCX file up to 10 MB.", 400); }
         });
-        group.MapGet("/", (ClaimsPrincipal user, IResumeWorkspace workspace, CancellationToken ct) => workspace.ListAsync(UserId(user), ct));
+        group.MapGet("/", (ClaimsPrincipal user, IResumeWorkspace workspace, CancellationToken ct) => workspace.ListAsync(user.UserId(), ct));
         group.MapPost("/", async (HttpRequest request, ClaimsPrincipal user, IResumeWorkspace workspace, CancellationToken ct) =>
         {
             if (!request.HasFormContentType) throw new ResumeProblem("MULTIPART_REQUIRED");
@@ -34,34 +33,33 @@ public static class ResumeEndpoints
                 if (bytes.Length + count > ResumeLimits.MaxBytes) throw new ResumeProblem("FILE_TOO_LARGE", 413);
                 bytes.Write(buffer, 0, count);
             }
-            var result = await workspace.UploadAsync(UserId(user), file.FileName, file.ContentType, bytes.ToArray(), ct);
+            var result = await workspace.UploadAsync(user.UserId(), file.FileName, file.ContentType, bytes.ToArray(), ct);
             return Results.Accepted($"/api/v1/analysis-jobs/{result.AnalysisJobId}", result);
         });
         group.MapGet("/{id:guid}", async (Guid id, ClaimsPrincipal user, IResumeWorkspace workspace, CancellationToken ct) =>
         {
-            var resume = (await workspace.ListAsync(UserId(user), ct)).SingleOrDefault(item => item.Id == id);
+            var resume = (await workspace.ListAsync(user.UserId(), ct)).SingleOrDefault(item => item.Id == id);
             return resume is null ? Results.NotFound() : Results.Ok(resume);
         });
         group.MapGet("/{id:guid}/download", async (Guid id, HttpContext context, IResumeWorkspace workspace, CancellationToken ct) =>
         {
-            var file = await workspace.DownloadAsync(UserId(context.User), id, ct);
+            var file = await workspace.DownloadAsync(context.User.UserId(), id, ct);
             context.Response.Headers.XContentTypeOptions = "nosniff";
             return file is null ? Results.NotFound() : Results.File(file.Content, file.ContentType, file.FileName, enableRangeProcessing: false);
         });
         group.MapGet("/{id:guid}/extraction", async (Guid id, ClaimsPrincipal user, IResumeWorkspace workspace, CancellationToken ct) =>
         {
-            var review = await workspace.ReviewAsync(UserId(user), id, ct);
+            var review = await workspace.ReviewAsync(user.UserId(), id, ct);
             return review is null ? Results.NotFound() : Results.Ok(review);
         });
         group.MapPut("/{id:guid}/extraction", (Guid id, ReviewRequest request, ClaimsPrincipal user, IResumeWorkspace workspace, CancellationToken ct) =>
-            workspace.SaveAsync(UserId(user), id, request.Revision, request.Draft, ct));
+            workspace.SaveAsync(user.UserId(), id, request.Revision, request.Draft, ct));
         group.MapPost("/{id:guid}/confirm", async (Guid id, ConfirmRequest request, ClaimsPrincipal user, IResumeWorkspace workspace, CancellationToken ct) =>
         {
-            await workspace.ConfirmAsync(UserId(user), id, request.Revision, ct); return Results.NoContent();
+            await workspace.ConfirmAsync(user.UserId(), id, request.Revision, ct); return Results.NoContent();
         });
         return endpoints;
     }
-    private static string UserId(ClaimsPrincipal user) => user.FindFirstValue(ClaimTypes.NameIdentifier)!;
     private static string Message(string code) => code switch
     {
         "MULTIPART_REQUIRED" or "SINGLE_FILE_REQUIRED" => "Send exactly one PDF or DOCX file.",

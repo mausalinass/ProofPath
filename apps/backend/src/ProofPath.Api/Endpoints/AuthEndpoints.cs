@@ -26,8 +26,7 @@ public static class AuthEndpoints
             var registrationEnabled = configuration.GetValue<bool?>("Auth:RegistrationEnabled")
                 ?? environment.IsDevelopment() || environment.IsEnvironment("Testing");
             if (!registrationEnabled)
-                return Results.Problem("Public registration is not enabled for this environment.", statusCode: 403,
-                    extensions: new Dictionary<string, object?> { ["code"] = "REGISTRATION_DISABLED" });
+                return EndpointSupport.CodedProblem("REGISTRATION_DISABLED", "Public registration is not enabled for this environment.", 403);
             if (string.IsNullOrWhiteSpace(request.Email))
             {
                 return Results.ValidationProblem(new Dictionary<string, string[]>
@@ -132,8 +131,7 @@ public static class AuthEndpoints
 
             var result = await signInManager.PasswordSignInAsync(user, request.Password, isPersistent: false, lockoutOnFailure: true);
             if (result.IsNotAllowed && await userManager.CheckPasswordAsync(user, request.Password))
-                return Results.Problem("Verify your email before signing in.", statusCode: 403,
-                    extensions: new Dictionary<string, object?> { ["code"] = "EMAIL_NOT_VERIFIED" });
+                return EndpointSupport.CodedProblem("EMAIL_NOT_VERIFIED", "Verify your email before signing in.", 403);
             if (!result.Succeeded)
             {
                 return Results.Problem("Invalid credentials.", statusCode: 401);

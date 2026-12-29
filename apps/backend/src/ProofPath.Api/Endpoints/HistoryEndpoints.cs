@@ -11,11 +11,11 @@ public static class HistoryEndpoints
         var group = endpoints.MapGroup("/api/v1/profile/history").RequireAuthorization();
         group.MapGet("/evaluations", (int? limit, string? cursor, ClaimsPrincipal user, CandidateHistory history, CancellationToken ct) =>
             ReadPageAsync(limit, cursor,
-                (before, count) => history.EvaluationsAsync(user.FindFirstValue(ClaimTypes.NameIdentifier)!, before, count, ct),
+                (before, count) => history.EvaluationsAsync(user.UserId(), before, count, ct),
                 item => new HistoryPosition(item.CreatedAt, item.Id)));
         group.MapGet("/matches", (int? limit, string? cursor, ClaimsPrincipal user, CandidateHistory history, CancellationToken ct) =>
             ReadPageAsync(limit, cursor,
-                (before, count) => history.MatchesAsync(user.FindFirstValue(ClaimTypes.NameIdentifier)!, before, count, ct),
+                (before, count) => history.MatchesAsync(user.UserId(), before, count, ct),
                 item => new HistoryPosition(item.CreatedAt, item.Id)));
         return endpoints;
     }

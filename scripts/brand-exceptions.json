@@ -559,12 +559,6 @@
   },
   {
     "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "8f4c1b2c759b2597248078208851022c898b272268bc62553ccccab98ccedac2",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
     "hash": "b52bcc436bc0a348835a50086c107064a57006f6c2529b8e488e0a0c2128cbf9",
     "count": 1,
     "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
@@ -620,36 +614,6 @@
   {
     "path": "apps/backend/src/ProofPath.Api/Program.cs",
     "hash": "454e4b638af286808a15d1b77268fe1380fab4373902d5ca33672c3f4a6293e4",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "9a07d7e15c0c722221eaf4fbefc6dbf211543183ce4a242f2fd5e7fe9008ec0a",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "b14bbfbf50e653ff847029ac061af47b7a3182f7e30d558e687f9e90caa22a90",
-    "count": 2,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "520d4f32373bf4fea0e74579994d31461f19bd27f0d28133ef95925c3321f638",
-    "count": 2,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "08825a5764ba09261c08a13ee9ad31c9fda08fcf17d4f76031a5d8497d148641",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "0d1bb823e2ebaa8a3df5192568924bf2319d28b341349d043ae285c473ba517d",
     "count": 1,
     "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
   },
@@ -1166,12 +1130,6 @@
   {
     "path": "apps/backend/src/ProofPath.Infrastructure/Jobs/JobWorkspace.cs",
     "hash": "5f2d4a3333a8576a3d1de80ba3b4ba69472e6c26f73c76995b3cf305cf65d010",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Infrastructure/Jobs/OpenAiJobRequirementProvider.cs",
-    "hash": "6b829e3985db3010fca899b0f503855876fc1f8ca16cfc037b58bc5d64ed7ca9",
     "count": 1,
     "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
   },
@@ -5527,12 +5485,6 @@
   },
   {
     "path": "apps/backend/src/ProofPath.Infrastructure/Resumes/OpenAiResumeProvider.cs",
-    "hash": "6b829e3985db3010fca899b0f503855876fc1f8ca16cfc037b58bc5d64ed7ca9",
-    "count": 1,
-    "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Infrastructure/Resumes/OpenAiResumeProvider.cs",
     "hash": "152da004e6061bb149a31b544c06ca7ed9df9709d0f634ee65b80aee14282047",
     "count": 1,
     "reason": "Stable technical namespace, authentication identity, test fixture or operator tooling"
@@ -8322,18 +8274,6 @@
     "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
   },
   {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "a03deb389645303a0059f8f2fd694e1a97c69099f151064c7c4724f4b65ac142",
-    "count": 1,
-    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
-  },
-  {
-    "path": "apps/backend/src/ProofPath.Api/Program.cs",
-    "hash": "ed7de4cece8588d61a6ce2c589950736b2f24ee040e9b23e57dff7119263b7f6",
-    "count": 1,
-    "reason": "Existing .NET assembly, persistence namespace or container build path required for compatibility"
-  },
-  {
     "path": "apps/backend/tests/ProofPath.Api.Tests/SyntheticStagingAccountsTests.cs",
     "hash": "03ba5432732739657993ea08ad4e4c28b6df963c2d9507f42ae05c2662dd88a8",
     "count": 1,
@@ -8734,5 +8674,167 @@
     "hash": "0e627bdaec7833d546f7f7a52761918649915a105250de580b05927dc142ae98",
     "count": 2,
     "reason": "Existing assembly namespace in characterization tests; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Endpoints/EndpointSupport.cs",
+    "hash": "6b713f6b9f488cb6b9876532ee58cd0f2b40fa53dbe43689d98c2a47865417d7",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/AccountServices.cs",
+    "hash": "8f4c1b2c759b2597248078208851022c898b272268bc62553ccccab98ccedac2",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/AccountServices.cs",
+    "hash": "e16dec261afff11f32989fe48f64bb168e0039aebfe5e131960d9ffee3052950",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/AccountServices.cs",
+    "hash": "9b2e38333d87742ef7612f41a18b2b09dacc6e44b267d3c897e61388d93541dd",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/AccountServices.cs",
+    "hash": "9a07d7e15c0c722221eaf4fbefc6dbf211543183ce4a242f2fd5e7fe9008ec0a",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/AccountServices.cs",
+    "hash": "52cba977493e497d0f2ab8db9c65782e2dbee5956f713bb64b07efcf35a65d06",
+    "count": 2,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/AccountServices.cs",
+    "hash": "06ff4c688522b7cd0be0b6a3178819e66ee616c707f38cc3609a461612255b9e",
+    "count": 2,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/HostEnvironmentExtensions.cs",
+    "hash": "9b2e38333d87742ef7612f41a18b2b09dacc6e44b267d3c897e61388d93541dd",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/MaintenanceCommands.cs",
+    "hash": "8003987fd08e65da1700dec4e69c72cb9793906025fefc36b937a04b1a2908a0",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/MaintenanceCommands.cs",
+    "hash": "e16dec261afff11f32989fe48f64bb168e0039aebfe5e131960d9ffee3052950",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/MaintenanceCommands.cs",
+    "hash": "9b2e38333d87742ef7612f41a18b2b09dacc6e44b267d3c897e61388d93541dd",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/MaintenanceCommands.cs",
+    "hash": "08825a5764ba09261c08a13ee9ad31c9fda08fcf17d4f76031a5d8497d148641",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/RequestPipeline.cs",
+    "hash": "e98866a221af30d4c240b4d457291209b6676fe7e77c19d6d85ae70eefdf31a2",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/RequestPipeline.cs",
+    "hash": "4e3aa11f68440150db90c636bd4aaff7216bf1e4e07d78952f57ff4f02ac5dc2",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/RequestPipeline.cs",
+    "hash": "9b2e38333d87742ef7612f41a18b2b09dacc6e44b267d3c897e61388d93541dd",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Startup/RequestPipeline.cs",
+    "hash": "0d1bb823e2ebaa8a3df5192568924bf2319d28b341349d043ae285c473ba517d",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/OpenAi/JsonSchema.cs",
+    "hash": "db6bdbb038bac727d0128494582ef0d0a7425bb89a0743b89cf7f75b77fa26f3",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/OpenAi/OpenAiStructuredExtraction.cs",
+    "hash": "6b829e3985db3010fca899b0f503855876fc1f8ca16cfc037b58bc5d64ed7ca9",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/OpenAi/OpenAiStructuredExtraction.cs",
+    "hash": "152da004e6061bb149a31b544c06ca7ed9df9709d0f634ee65b80aee14282047",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/OpenAi/OpenAiStructuredExtraction.cs",
+    "hash": "fec0e217a9f63f9d94877f4ef7fca453723b7deb539321acaf91139f6e14f1e7",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/OpenAi/OpenAiStructuredExtraction.cs",
+    "hash": "db6bdbb038bac727d0128494582ef0d0a7425bb89a0743b89cf7f75b77fa26f3",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Resumes/ProviderCircuit.cs",
+    "hash": "b13868e443a1d01473c287266451092f7efb08c98b7009e709d31f82ccf0519a",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Api/Program.cs",
+    "hash": "1ec5b53b60af4b595067f392b93c853e632ced333396abacad036ef3c439140e",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Jobs/OpenAiJobRequirementProvider.cs",
+    "hash": "79df83c261f3441b0c1c6d572941f6e85d2f6fb73013d55812695366fa2f4d82",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Jobs/OpenAiJobRequirementProvider.cs",
+    "hash": "934e8460b6b867dfcff68a1e2eafe5160956061bc2a9d5682ede5fcfb52d3c8e",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Resumes/OpenAiResumeProvider.cs",
+    "hash": "79df83c261f3441b0c1c6d572941f6e85d2f6fb73013d55812695366fa2f4d82",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
+  },
+  {
+    "path": "apps/backend/src/ProofPath.Infrastructure/Resumes/OpenAiResumeProvider.cs",
+    "hash": "934e8460b6b867dfcff68a1e2eafe5160956061bc2a9d5682ede5fcfb52d3c8e",
+    "count": 1,
+    "reason": "Existing assembly namespace, session cookie or logger identity moved unchanged during internal restructuring; not user-visible branding."
   }
 ]
