@@ -8950,5 +8950,29 @@
     "hash": "2b005a4b3f684515d75feb91779579142f6afb77496a1c67566e885acd1b1220",
     "count": 1,
     "reason": "Existing assembly namespace or log category; not user-visible branding."
+  },
+  {
+    "path": "scripts/staging-backup.mjs",
+    "hash": "17d547f214ae4b33d3a8ca41706399c18d351e8bf22bdc911555a39b8e3f6d05",
+    "count": 2,
+    "reason": "Existing database role name needed to restore permissions; not user-visible branding."
+  },
+  {
+    "path": "scripts/staging-backup.test.mjs",
+    "hash": "ea575615a24c98514615a386e98305613414742eb4df21afedae8f9c76a87ee5",
+    "count": 1,
+    "reason": "Existing database role name needed to restore permissions; not user-visible branding."
+  },
+  {
+    "path": "scripts/staging-backup.test.mjs",
+    "hash": "0a49e21a78cbbf4dae9f07b2f1625fb3cbd60ed35f910f3ca2305f8d7b673114",
+    "count": 1,
+    "reason": "Existing database role name needed to restore permissions; not user-visible branding."
+  },
+  {
+    "path": "scripts/staging-backup.test.mjs",
+    "hash": "16476585091441fa0fcf2f0f0c49a68ff3792286ff7be8294899de74ed3d18b7",
+    "count": 1,
+    "reason": "Existing database role name needed to restore permissions; not user-visible branding."
   }
 ]
